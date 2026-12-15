@@ -1,39 +1,13 @@
-# DCCExpressHubWeb
+# DCCExpressHub Web
 
-Public documentation website for **DCCExpressHub** (Windows/Linux model railway control).
+[Desktop and WebHub]( https://dccexpress.github.io/DCCExpressHubWeb/ ) · [English]( https://dccexpress.github.io/DCCExpressHubWeb/?lang=en ) · [Guide]( https://dccexpress.github.io/DCCExpressHubWeb/guide.html )
 
-## Website
+WebHub provides manual DCC-EX control and layout editing. Try demo mode without hardware. For USB use Chrome or Edge over HTTPS or localhost. Stop trains before disconnecting. Export layouts and locomotive profiles separately before clearing browser storage or changing origins.
 
-https://dccexpress.github.io/DCCExpressHubWeb/
+The Hungarian and English homepage links to the desktop releases and source. The desktop guide supports Hungarian, English and German.
 
-## Guide
+## Build
 
-The lightweight, responsive guide includes Hungarian, English and German with a language selector and browser-persisted preference.
+The static site works as checked in. To rebuild the controller, install dependencies in the matching DCCExpressHub alpha13 web-ui checkout alongside this repository and run `node browser-src/build.mjs`. Set HUB_UI to override the web-ui path. Run `node tests.cjs` to check the engine and locomotive profiles.
 
-Main categories:
-
-- Basics and command stations
-- Windows and Linux
-- Layout editing and shortcuts
-- Layout elements and their properties
-- Manual locomotive, turnout and accessory control
-- Automatic/manual operating modes (details intentionally pending)
-
-## Structure
-
-- `index.html` – documentation homepage
-- `assets/site.css` – WhiteSmoke-based theme and responsive layout
-- `assets/guide.js` – categorized content in three languages
-- `404.html` – not found page
-
-No build framework is required. Use a static local HTTP server to preview.
-
-## Historic serial installer
-
-The old ESP32 installer and Web Serial configurator were removed from `main`; the complete earlier version is preserved in the `serial` branch.
-
-https://github.com/DCCExpress/DCCExpressHubWeb/tree/serial
-
-## Publishing
-
-The repository's GitHub Pages workflow is manually triggered. Pushes to `main` do not automatically publish the site unless the workflow configuration is changed.
+Publish the two assets referenced by studio/index.html together with that file. Keep sitemap.xml in sync with public URLs.
