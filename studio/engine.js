@@ -83,6 +83,20 @@ function validPicture(pic) {
 function inverted(p, cab) {
   return p.locos.find((l) => l[1] === cab)?.[3] === true;
 }
+function validateRoster(p, required=false) {
+  check(
+    Array.isArray(p.locos) && (!required || p.locos.length>0) && p.locos.length<=200 && p.locos.every(Array.isArray) &&
+      unique(p.locos.map((a) => a[1])) &&
+      p.locos.every(
+        ([n, id, pic, invert = false]) =>
+          nameOK(n) &&
+          int(id, 1, 10239) &&
+          validPicture(pic) &&
+          typeof invert === "boolean",
+      ),
+    "Ellenőrizd a nevet, a képet és az egyedi DCC-címet (1–10239).",
+  );
+}
 function validate(p) {
   check(
     p.version === 1 &&
@@ -96,18 +110,7 @@ function validate(p) {
       p[k].every((a) => Array.isArray(a)),
       "Hibás táblázat.",
     );
-  check(
-    p.locos.length &&
-      unique(p.locos.map((a) => a[1])) &&
-      p.locos.every(
-        ([n, id, pic, invert = false]) =>
-          nameOK(n) &&
-          int(id, 1, 10239) &&
-          validPicture(pic) &&
-          typeof invert === "boolean",
-      ),
-    "Ellenőrizd a nevet, a képet és az egyedi DCC-címet (1–10239).",
-  );
+  validateRoster(p, true);
   let names = p.blocks.map((a) => a[0]);
   check(
     unique(names) &&

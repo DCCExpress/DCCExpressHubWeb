@@ -25,7 +25,7 @@ import {GamepadProvider} from "@/context/GamepadContext";
 import AppModal from "@/components/common/AppModal";
 import LocoPanel from "@/layout/LocoPanel";
 import {LitePropertyPanel,items,ElementPreview} from "hub-panels";
-import {example,validate} from "studio-engine";
+import {validate} from "studio-engine";
 import {bus,connect,togglePower} from "./link";
 import {Roster,download,storage,decode} from "./Roster";
 import {useTranslation} from "react-i18next";
@@ -44,7 +44,8 @@ const error=e=>notifications.show({color:"red",message:e.message||String(e)});
 function read(key,fallback){
  try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
 }
-bus.project=read(storage,example());try{validate(bus.project)}catch{bus.project=example()}
+const emptyProject=()=>({version:1,locos:[],functionBindings:[]});
+bus.project=read(storage,emptyProject());try{validate(bus.project)}catch{bus.project=emptyProject()}
 function restore(value){
  if(!value||!Array.isArray(value.layers))throw Error(tr("Hub JSON pályafájlt válassz.","Choose a Hub layout JSON file."));
  const data=structuredClone(value);
@@ -267,5 +268,3 @@ function Desk(){
  </Stack></CommandCenterContext.Provider>
 }
 createRoot(document.getElementById("root")).render(<MantineProvider defaultColorScheme="dark"><Notifications position="bottom-center"/><EditorSettingsProvider><GamepadProvider><Desk/></GamepadProvider></EditorSettingsProvider></MantineProvider>)
-
-

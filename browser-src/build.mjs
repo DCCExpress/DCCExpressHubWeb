@@ -45,9 +45,9 @@ await build({
  },
  load(id){if(id.endsWith("HubPanels.tsx"))return hubPanels()},
  transform(code,id){id=id.replaceAll("\\","/");
-  if(id.endsWith("studio/engine.js"))return code+"\nexport {Link,example,validate,images,inverted};";
+  if(id.endsWith("studio/engine.js"))return code+"\nexport {Link,validateRoster as validate,images,inverted};";
   if(id.endsWith("CommandCenterContext.tsx"))return code.replace("const CommandCenterContext =","export const CommandCenterContext =");
-  if(id.endsWith("LocoDialogContent.tsx"))return code
+  if(id.endsWith("LocoDialogContent.tsx"))return code.replace('t("locodialog.noselectedloco")','tr("Válassz vagy adj hozzá egy mozdonyt","Select or add a locomotive")').concat('\nimport {tr} from "browser-lang";')
    .replace(/<Tabs.Tab value="extended"[\s\S]*?<\/Tabs.List>/,"</Tabs.List>")
    .replace(/<Tabs.Panel value="actions"[\s\S]*?<\/Tabs>/,"</Tabs>");
   if(id.endsWith("LocoGeneralTab.tsx"))return code.replace("</FileButton>",'</FileButton><PresetImages choose={image=>onPatch({image})}/>')+'\nimport {PresetImages} from "browser-roster";';

@@ -41,7 +41,7 @@ export function Backups({state}){
  if(!Array.isArray(functionBindings))throw Error(tr("Hibás funkciólista","Invalid function list"));
  const next=locos.map(decode);
  if(!confirm(tr("Lecseréled a szerkesztett listát? A Mentés gombbal véglegesítheted.","Replace the list in the editor? Click Save to confirm.")))return;
- state.setLocos(next);state.setFunctionBindings(functionBindings);state.setSelectedId(next[0].id);
+ state.setLocos(next);state.setFunctionBindings(functionBindings);state.setSelectedId(next[0]?.id??"");
  }catch(e){notifications.show({message:e.message,color:"red"})}
  }}>{props=><Button variant="light" {...props}>{tr("Betöltés","Load")}</Button>}</FileButton></Group>
 }
