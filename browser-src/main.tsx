@@ -59,7 +59,7 @@ function restore(value){
 function initial(){
  const saved=read(pageKey,null);
  if(saved)try{return restore(saved)}catch(e){console.warn(e)}
- return restore(defaultLayout)
+ return new LayoutView()
 }
 function icon(Icon,label,cb,active=false,color="blue"){
  return <ActionIcon size="lg" aria-label={label} title={label} color={color} variant={active?"filled":"light"} onClick={cb}><Icon size={18}/></ActionIcon>
@@ -71,7 +71,7 @@ function Desk(){
  const [selectedElement,setSelectedElement]=useState(null),[selectionRevision,setSelectionRevision]=useState(0),[tool,setTool]=useState(pointer),[fit,setFit]=useState(0);
  const [rev,bump]=useState(0),[modal,open]=useState(""),[tick,refresh]=useState(0),[width,setWidth]=useState(innerWidth);
  const resetting=useRef(false);
- useEffect(()=>{if(!read(pageKey,null))setFit(n=>n+1)},[]);
+
  const [saveError,failed]=useState("");
  const invalidate=useCallback(()=>bump(n=>n+1),[]);
  const [turnoutSelectionMode,setTurnoutSelectionMode]=useState(false);
