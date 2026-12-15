@@ -1,3 +1,4 @@
+import {settings as connectionSettings,transport} from "./socket";
 import React,{useEffect,useState} from "react";
 import {Card,Group,Text,Stack,Badge,Button,Switch,Divider} from "@mantine/core";
 import {IconCpu,IconRefresh} from "@tabler/icons-react";
@@ -29,8 +30,8 @@ export function StationCard(){
  return <Card p="sm" withBorder><Stack gap={7}>
  <Group justify="space-between" gap={4}><Group gap={5}><IconCpu size={18}/><Text fw={700}>DCC-EX</Text></Group>
  <Badge color={bus.ready?"green":bus.port?"orange":"gray"} variant="light">{bus.ready?"Online":bus.port||bus.connecting?tr("Várakozás","Waiting"):"Offline"}</Badge></Group>
- {row(tr("Kapcsolat","Connection"),"USB · 115200 baud","cyan")}
- {!bus.ready?<Text size="xs" c="dimmed">{bus.port?tr("Várakozás a központ válaszára.","Waiting for a station reply."):tr("Az adatokhoz csatlakozz USB-n.","Connect via USB to read station properties.")}</Text>:<>
+ {row(tr("Kapcsolat","Connection"),transport(),"cyan")}
+ {!bus.ready?<Text size="xs" c="dimmed">{bus.port?tr("Várakozás a központ válaszára.","Waiting for a station reply."):tr("Az adatokhoz csatlakozz a központhoz.","Connect to read station properties.")}</Text>:<>
  {row("Firmware",s.firmware,"violet")}
  {row(tr("Processzor","Processor"),s.cpu,"indigo")}
  {row(tr("Motorvezérlő","Motor driver"),s.driver,"cyan")}
@@ -49,6 +50,6 @@ export function StationCard(){
  {s.sample&&!outdated?row(tr("Utolsó mérés","Last reading"),new Date(s.sample).toLocaleTimeString(),"gray"):<Text size="xs" c="dimmed">{tr("Nincs friss áramadat.","No recent current data.")}</Text>}
  </>}
  <Group grow>{bus.ready&&<Button size="compact-sm" variant="light" leftSection={<IconRefresh size={14}/>} onClick={()=>requestStation()}>{tr("Frissítés","Refresh")}</Button>}
- <Button size="compact-sm" variant="light" loading={bus.connecting} onClick={connect}>{bus.port?tr("Bontás","Disconnect"):tr("Csatlakozás","Connect")}</Button></Group>
+ <Button size="compact-sm" variant="light" loading={bus.connecting} onClick={connect}>{bus.port?tr("Bontás","Disconnect"):bus.retrying?tr("Mégse","Cancel"):tr("Csatlakozás","Connect")}</Button></Group>
  </Stack></Card>
 }

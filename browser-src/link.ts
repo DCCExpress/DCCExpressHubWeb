@@ -1,3 +1,4 @@
+import {SocketLink,settings,transport} from "./socket";
 import {readStation,clearStation} from "./station";
 import {tr} from "./lang";
 import {sensorInput,resetSensors,occupancy,view} from "./Timing";
@@ -5,7 +6,7 @@ import {wsClient} from "@/services/wsClient";
 import {Link,inverted} from "studio-engine";
 import {notifications} from "@mantine/notifications";
 const cache=new Map(), listeners=new Map();
-export const bus={port:null,connecting:false,ready:false,power:false,rows:[],last:"",update:()=>{},project:null,emergency:false};
+export const bus={dialog:()=>{},retrying:false,port:null,connecting:false,ready:false,power:false,rows:[],last:"",update:()=>{},project:null,emergency:false};
 function emit(type,data){listeners.get(type)?.forEach(fn=>fn(data,{type,data}))}
 function log(line){bus.last=line;bus.rows.unshift(line);if(bus.rows.length>80)bus.rows.pop();bus.update()}
 function state(id,speed,dir,functionsMask){
@@ -32,7 +33,7 @@ function frame(line){
  log("← <"+line+">");
  const [code,arg,,raw,mask]=line.split(/\s+/),id=Number(arg);
  if(info){
-   bus.ready=true;bus.update();resetSensors();send("Q");refresh();requestStation(false)
+   attempt=0;bus.ready=true;bus.update();resetSensors();send("Q");refresh();requestStation(false)
  }
  if(/^p[01](?: MAIN|$)/.test(line)){bus.power=line[1]==="1";bus.update()}
  if(code==="l"&&raw!==undefined&&mask!==undefined){
@@ -47,7 +48,7 @@ function frame(line){
 }
 function send(cmd){
  const port=bus.port;
- if(bus.connecting||port&&!bus.ready&&!["s","!","0 MAIN"].includes(cmd))return false;
+ if(bus.retrying||bus.connecting||port&&!bus.ready&&!["s","!","0 MAIN"].includes(cmd))return false;
  if(cmd!=="JI")log((port?"→ ":tr("DEMÓ · ","DEMO · "))+"<"+cmd+">");
  if(port)port.write("<"+cmd+">").catch(e=>port.close(e.message));
  return true
@@ -96,22 +97,47 @@ export function togglePower(){
  if(bus.port&&on&&!confirm(tr("Bekapcsolod a MAIN pályafeszültséget?","Turn on MAIN track power?")))return;
  if(send((on?"1":"0")+" MAIN")&&!bus.port){bus.power=on;bus.update()}
 }
+let attempt=0,timer:number,manual=false;
+function retry(){
+ if(manual||settings.mode!=="ws"||!settings.retry||attempt>=3)return;
+ attempt++;
+ bus.retrying=true;bus.update();
+ timer=window.setTimeout(()=>{bus.retrying=false;void openPort(true)},3000*attempt)
+}
 export async function connect(){
  if(bus.connecting)return;
- if(bus.port){if(confirm(tr("A bontás nem állítja meg a vonatokat. Bontod a kapcsolatot?","Disconnecting does not stop trains. Disconnect anyway?")))await bus.port.close();return}
- if(!navigator.serial){notifications.show({color:"orange",message:tr("Használj Chrome vagy Edge böngészőt HTTPS-en vagy localhoston.","Use Chrome or Edge over HTTPS or localhost.")});return}
+ if(bus.retrying){clearTimeout(timer);bus.retrying=false;bus.update();return}
+ if(!bus.port){bus.dialog();return}
+ if(confirm(tr("A bontás nem állítja meg a vonatokat. Bontod a kapcsolatot?","Disconnecting does not stop trains. Disconnect anyway?"))){
+  manual=true;await bus.port.close()
+ }
+}
+export async function openPort(reconnect=false){
+ if(bus.connecting||bus.port||bus.retrying)return;
+ const wifi=settings.mode==="ws";
+ if(!wifi&&!navigator.serial){notifications.show({color:"orange",message:tr("USB-hez használj Chrome vagy Edge böngészőt HTTPS-en vagy localhoston.","For USB use Chrome or Edge over HTTPS or localhost.")});return}
+ manual=false;if(!reconnect)attempt=0;
  bus.connecting=true;bus.update();
- const port=new Link(frame,reason=>{
+ const LinkType=wifi?SocketLink:Link;
+ const port=new LinkType(line=>{if(bus.port===port)frame(line)},reason=>{
    if(bus.port!==port)return;
-   clearStation();resetSensors();Object.assign(bus,{port:null,ready:false,power:null,emergency:false});rosterChanged();
-   log(tr("USB bontva · DEMÓ ","USB disconnected · DEMO ")+(reason||""));notifications.show({message:tr("A kapcsolat megszakadt. A vonatok tovább haladhatnak.","Connection lost. Trains may still be moving."),color:"orange"})
+   const lost=bus.ready;
+   clearStation();resetSensors();Object.assign(bus,{port:null,ready:false,power:null,emergency:false});cache.clear();
+   log(transport()+tr(" bontva "," disconnected ")+(reason||""));
+   if(!manual){
+    notifications.show({color:"orange",message:lost?tr("A kapcsolat megszakadt. A vonatok tovább haladhatnak.","Connection lost. Trains may still be moving."):reason});
+    if(lost||reconnect)retry()
+   }
  });
  try{
    await port.open();cache.clear();resetSensors();
    Object.assign(bus,{port,power:null,emergency:false,connecting:false});send("s");
    for(const ms of [1250,3500,6500])setTimeout(()=>{if(bus.port===port&&!bus.ready)send("s")},ms);
- }catch(e){if(e.name!=="NotFoundError")notifications.show({message:e.message,color:"red"})}
- finally{bus.connecting=false;bus.update()}
+   setTimeout(()=>{if(bus.port===port&&!bus.ready)port.close(tr("Nem érkezett DCC-EX válasz.","No DCC-EX reply."))},10000)
+ }catch(e){
+  if(e.name!=="NotFoundError")notifications.show({message:e.message,color:"red"});
+  if(reconnect)retry()
+ }finally{bus.connecting=false;bus.update()}
 }
 window.addEventListener("beforeunload",e=>{if(bus.port){e.preventDefault();e.returnValue=""}});
 

@@ -1,3 +1,5 @@
+import {Connection} from "./Connection";
+import {settings as connectionSettings,transport} from "./socket";
 import defaultLayout from "./default-layout.json";
 import {StationCard} from "./StationCard";
 import {tr} from "./lang";
@@ -73,6 +75,7 @@ function Desk(){
  const [rev,bump]=useState(0),[modal,open]=useState(""),[tick,refresh]=useState(0),[width,setWidth]=useState(innerWidth);
  const resetting=useRef(false);
 
+ bus.dialog=()=>open("connection");
  const [saveError,failed]=useState("");
  const invalidate=useCallback(()=>bump(n=>n+1),[]);
  const [turnoutSelectionMode,setTurnoutSelectionMode]=useState(false);
@@ -173,7 +176,7 @@ function Desk(){
   beforeLayoutChange();historyLayoutRef.current=next;setLayout(next);commit();setTool(pointer);handleSelectedElementChange(null);setFit(n=>n+1);setEdit(true)
  }
  function clearData(){
-  if(bus.port||bus.connecting)return;
+  if(bus.port||bus.retrying||bus.connecting)return;
   if(!confirm(tr("Törlöd a WebHub összes helyi adatát? A pálya, mozdonyok, képek, funkciók és beállítások elvesznek. Előbb exportáld, amit meg szeretnél tartani. A művelet nem vonható vissza.","Delete all local WebHub data? Your layout, locomotives, images, functions and settings will be lost. Export anything you want to keep first. This cannot be undone.")))return;
   try{
    resetting.current=true;
@@ -202,8 +205,8 @@ function Desk(){
  const dataCard=<Card withBorder p="sm"><Stack gap="xs">
  <Text fw={600}>{tr("Helyi adatok","Local data")}</Text>
  <Button variant="light" onClick={loadDefault}>{tr("Alapértelmezett pálya betöltése","Load default layout")}</Button>
- <Button color="red" variant="light" disabled={!!bus.port||bus.connecting} onClick={clearData}>{tr("Minden helyi adat törlése","Delete all local data")}</Button>
- {(bus.port||bus.connecting)&&<Text size="xs" c="dimmed">{tr("Törlés előtt állítsd meg a vonatokat és bontsd az USB-kapcsolatot.","Stop trains and disconnect USB before clearing data.")}</Text>}
+ <Button color="red" variant="light" disabled={!!bus.port||bus.retrying||bus.connecting} onClick={clearData}>{tr("Minden helyi adat törlése","Delete all local data")}</Button>
+ {(bus.port||bus.retrying||bus.connecting)&&<Text size="xs" c="dimmed">{tr("Törlés előtt állítsd meg a vonatokat és bontsd a kapcsolatot.","Stop trains and disconnect before clearing data.")}</Text>}
  </Stack></Card>
  async function load(file){
   if(!file)return;try{
@@ -229,8 +232,8 @@ function Desk(){
  const right=pan.rc?0:Math.min(pan.right,small?width-48:width*.34);
  function side(l){setPan(old=>({...old,[l?"lc":"rc"]:!old[l?"lc":"rc"],...(small?{[l?"rc":"lc"]:true}:{})}))}
  const resizer=l=><div className={"lite-panel-resizer lite-panel-resizer-"+(l?"left":"right")} onPointerDown={e=>resize(l?"left":"right",e)}><button title={l?tr("Mozdonypanel","Locomotive panel"):tr("Tulajdonságpanel","Properties panel")} onClick={()=>side(l)}>{(l?pan.lc:!pan.rc)?<IconChevronRight size={16}/>:<IconChevronLeft size={16}/>}</button></div>;
- const status=bus.connecting?tr("Kapcsolódás","Connecting"):bus.port?(bus.ready?"DCC-EX · 115200 baud":tr("USB · válaszra vár","USB · waiting for response")):tr("Demó · nincs USB","Demo · no USB");
- const ready=!bus.connecting&&(!bus.port||bus.ready);
+ const status=bus.retrying?tr("Újracsatlakozás","Reconnecting"):bus.connecting?tr("Kapcsolódás","Connecting"):bus.port?(bus.ready?transport():tr("Válaszra vár","Waiting for response")):tr("Demó · nincs kapcsolat","Demo · offline");
+ const ready=!bus.retrying&&!bus.connecting&&(!bus.port||bus.ready);
  const center={alive:ready,locked:!ready,type:"dcc-ex",powerInfo:{trackVoltageOn:!!bus.power,emergencyStop:bus.emergency}};
  const elements=layout.getAllElements();
  view.refresh=invalidate;view.ready=ready;
@@ -250,7 +253,7 @@ function Desk(){
  {icon(IconDownload,tr("Pálya exportálása","Export layout"),()=>download("Terepasztal.json",layout))}
  <FileButton accept=".json" onChange={load}>{props=><ActionIcon {...props} title={tr("Pálya betöltése","Load layout")} aria-label={tr("Pálya betöltése","Load layout")} size="lg" variant="light" color="cyan"><IconUpload size={18}/></ActionIcon>}</FileButton>
  <Divider orientation="vertical"/>
- <Button size="xs" variant="light" color={bus.port?"teal":"blue"} onClick={connect} loading={bus.connecting} leftSection={<IconUsb size={17}/>}>{bus.port?tr("Bontás","Disconnect"):"USB"}</Button>
+ <Button size="xs" variant="light" color={bus.port?"teal":"blue"} onClick={connect} loading={bus.connecting} leftSection={<IconUsb size={17}/>}>{bus.port?tr("Bontás","Disconnect"):bus.retrying?tr("Mégse","Cancel"):connectionSettings.mode==="ws"?"WebSocket":"USB / WS"}</Button>
  <Button size="xs" variant={bus.power?"filled":"light"} color={bus.power?"green":"gray"} onClick={togglePower} disabled={!ready} leftSection={<IconPower size={17}/>}>{tr("Pályafeszültség","Track power")} {bus.power===null?"?":bus.power?tr("BE","ON"):tr("KI","OFF")}</Button>
  <Button size="xs" variant="light" color="violet" onClick={()=>open("loco")} leftSection={<IconTrain size={17}/>}>{tr("MOZDONYOK","LOCOMOTIVES")}</Button>
  {icon(IconLayoutSidebar,tr("Mozdonypanel","Locomotive panel"),()=>side(true),!!left)}
@@ -275,6 +278,7 @@ function Desk(){
  <Badge color={bus.ready?"green":"yellow"} variant="light">{status}</Badge>
  <Text size="xs" c={saveError?"red":"dimmed"} truncate style={{flex:1}} onClick={()=>open("log")}>{saveError||bus.last||tr("Helyi mentés · Részletek","Local storage · Details")}</Text>
  <Text size="xs" c="dimmed">{elements.length} {tr("elem",elements.length===1?"element":"elements")} · {locos.length} {tr("mozdony",locos.length===1?"locomotive":"locomotives")}</Text></Group></Card>
+ {modal==="connection"&&<Connection close={()=>open("")}/>}
  {modal==="loco"&&<Roster update={setProject} close={()=>open("")}/>}
  <AppModal opened={modal==="add"} onClose={()=>open("")} title={i18next.t("ui.addLayoutElement")} size="lg" returnFocus={false} centered draggable styles={{content:{height:"min(620px, calc(100dvh - 32px))",display:"flex",flexDirection:"column"},body:{flex:1,minHeight:0,overflow:"hidden"}}}>
  <ScrollArea h="100%" type="auto">{palette}</ScrollArea></AppModal>
