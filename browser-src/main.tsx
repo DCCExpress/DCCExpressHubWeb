@@ -1,3 +1,4 @@
+import defaultLayout from "./default-layout.json";
 import {StationCard} from "./StationCard";
 import {tr} from "./lang";
 import {Timing,view} from "./Timing";
@@ -58,7 +59,7 @@ function restore(value){
 function initial(){
  const saved=read(pageKey,null);
  if(saved)try{return restore(saved)}catch(e){console.warn(e)}
- return new LayoutView()
+ return restore(defaultLayout)
 }
 function icon(Icon,label,cb,active=false,color="blue"){
  return <ActionIcon size="lg" aria-label={label} title={label} color={color} variant={active?"filled":"light"} onClick={cb}><Icon size={18}/></ActionIcon>
@@ -69,6 +70,8 @@ function Desk(){
  const [pan,setPan]=useState(()=>read(panelKey,{left:305,right:335,lc:innerWidth<880,rc:innerWidth<720}));
  const [selectedElement,setSelectedElement]=useState(null),[selectionRevision,setSelectionRevision]=useState(0),[tool,setTool]=useState(pointer),[fit,setFit]=useState(0);
  const [rev,bump]=useState(0),[modal,open]=useState(""),[tick,refresh]=useState(0),[width,setWidth]=useState(innerWidth);
+ const resetting=useRef(false);
+ useEffect(()=>{if(!read(pageKey,null))setFit(n=>n+1)},[]);
  const [saveError,failed]=useState("");
  const invalidate=useCallback(()=>bump(n=>n+1),[]);
  const [turnoutSelectionMode,setTurnoutSelectionMode]=useState(false);
@@ -168,6 +171,24 @@ function Desk(){
  function replace(next){
   beforeLayoutChange();historyLayoutRef.current=next;setLayout(next);commit();setTool(pointer);handleSelectedElementChange(null);setFit(n=>n+1);setEdit(true)
  }
+ function clearData(){
+  if(bus.port||bus.connecting)return;
+  if(!confirm(tr("Törlöd a WebHub összes helyi adatát? A pálya, mozdonyok, képek, funkciók és beállítások elvesznek. Előbb exportáld, amit meg szeretnél tartani. A művelet nem vonható vissza.","Delete all local WebHub data? Your layout, locomotives, images, functions and settings will be lost. Export anything you want to keep first. This cannot be undone.")))return;
+  try{
+   resetting.current=true;
+   for(const k of Object.keys(localStorage)){
+    if([storage,"lang","web.track.view","dcc-express.editor.settings"].includes(k)||
+      ["hub.web.","dcc-express.loco-","dcc-express-lite.gamepad-","dcc-express-lite.selected-gamepad."].some(prefix=>k.startsWith(prefix)))localStorage.removeItem(k)
+   }
+   location.replace(location.pathname)
+  }catch(e){resetting.current=false;error(e)}
+ }
+ const dataCard=<Card withBorder p="sm"><Stack gap="xs">
+ <Text fw={600}>{tr("Helyi adatok","Local data")}</Text>
+ <Button variant="light" onClick={()=>{if(confirm(tr("Lecseréled az aktuális pályát az alapértelmezett pályára? A mozdonyok és a beállítások megmaradnak.","Replace the current layout with the default layout? Locomotives and settings will be kept.")))replace(restore(defaultLayout))}}>{tr("Alapértelmezett pálya betöltése","Load default layout")}</Button>
+ <Button color="red" variant="light" disabled={!!bus.port||bus.connecting} onClick={clearData}>{tr("Minden helyi adat törlése","Delete all local data")}</Button>
+ {(bus.port||bus.connecting)&&<Text size="xs" c="dimmed">{tr("Törlés előtt állítsd meg a vonatokat és bontsd az USB-kapcsolatot.","Stop trains and disconnect USB before clearing data.")}</Text>}
+ </Stack></Card>
  async function load(file){
   if(!file)return;try{
    if(file.size>5000000)throw Error(tr("Túl nagy pálya.","Layout too large."));
@@ -185,7 +206,7 @@ function Desk(){
  useEffect(()=>{if(small)setPan(p=>p.lc||p.rc?p:{...p,lc:edit,rc:!edit})},[small,edit]);
  useEffect(()=>{
   if(!edit)return;
-  const saveOnExit=()=>save();window.addEventListener("pagehide",saveOnExit);
+  const saveOnExit=()=>{if(!resetting.current)save()};window.addEventListener("pagehide",saveOnExit);
   return()=>window.removeEventListener("pagehide",saveOnExit)
  },[layout,edit,save]);
  const left=pan.lc?0:Math.min(pan.left,small?width-48:width*.32);
@@ -228,9 +249,9 @@ function Desk(){
  {resizer(false)}
  {!!right&&<Card withBorder p="sm" className="lite-property-panel">
  {edit?<><Group justify="space-between" mb="xs"><Title order={5}>{selectedElement?tr("Tulajdonságok","Properties"):tr("Pályaelemek","Layout elements")}</Title>{icon(IconSettings,tr("Megjelenítés","Display"),()=>open("settings"))}</Group>
- {selectedElement||elements.filter(e=>e.selected).length>1?<LitePropertyPanel {...{selectedElement,layout,turnoutSelectionMode,setTurnoutSelectionMode,setBusy,invalidate,selectionRevision}} setLayout={apply} onBeforeLayoutChange={beforeLayoutChange} onLayoutEdited={commit}/>:<ScrollArea style={{flex:1,minHeight:0}}><Stack gap="xs"><Text size="xs" c="dimmed">{tr("Válassz elemet, majd kattints a rácsra. R – forgatás · Esc – kijelölés · Delete – törlés","Choose an element, then click the grid. R – rotate · Esc – select · Delete – remove")}</Text><Button leftSection={<IconPlus size={16}/>} onClick={()=>open("add")}>{tr("Pályaelem hozzáadása","Add layout element")}</Button><Button variant="light" color="red" onClick={()=>{if(confirm(tr("Üres pályát kezdesz?","Start a blank layout?")))replace(new LayoutView())}}>{tr("Új pálya","New layout")}</Button></Stack></ScrollArea>}</>:
+ {selectedElement||elements.filter(e=>e.selected).length>1?<LitePropertyPanel {...{selectedElement,layout,turnoutSelectionMode,setTurnoutSelectionMode,setBusy,invalidate,selectionRevision}} setLayout={apply} onBeforeLayoutChange={beforeLayoutChange} onLayoutEdited={commit}/>:<ScrollArea style={{flex:1,minHeight:0}}><Stack gap="xs"><Text size="xs" c="dimmed">{tr("Válassz elemet, majd kattints a rácsra. R – forgatás · Esc – kijelölés · Delete – törlés","Choose an element, then click the grid. R – rotate · Esc – select · Delete – remove")}</Text><Button leftSection={<IconPlus size={16}/>} onClick={()=>open("add")}>{tr("Pályaelem hozzáadása","Add layout element")}</Button><Button variant="light" color="red" onClick={()=>{if(confirm(tr("Üres pályát kezdesz?","Start a blank layout?")))replace(new LayoutView())}}>{tr("Új pálya","New layout")}</Button>{dataCard}</Stack></ScrollArea>}</>:
  <><Title order={5} mb="sm">{tr("Beállítások","Settings")}</Title>
- <ScrollArea style={{flex:1,minHeight:0}}><Stack gap="sm"><Timing/><StationCard/></Stack></ScrollArea></>}
+ <ScrollArea style={{flex:1,minHeight:0}}><Stack gap="sm"><Timing/><StationCard/>{dataCard}</Stack></ScrollArea></>}
  </Card>}
  </div>
  <Card withBorder className="lite-status-bar" px="xs" py={4}><Group gap="xs" wrap="nowrap">
@@ -246,3 +267,5 @@ function Desk(){
  </Stack></CommandCenterContext.Provider>
 }
 createRoot(document.getElementById("root")).render(<MantineProvider defaultColorScheme="dark"><Notifications position="bottom-center"/><EditorSettingsProvider><GamepadProvider><Desk/></GamepadProvider></EditorSettingsProvider></MantineProvider>)
+
+
