@@ -25,8 +25,8 @@ import {GamepadProvider} from "@/context/GamepadContext";
 import AppModal from "@/components/common/AppModal";
 import LocoPanel from "@/layout/LocoPanel";
 import {LitePropertyPanel,items,ElementPreview} from "hub-panels";
-import {validate} from "studio-engine";
-import {bus,connect,togglePower} from "./link";
+import {example,validate} from "studio-engine";
+import {bus,connect,togglePower,rosterChanged} from "./link";
 import {Roster,download,storage,decode} from "./Roster";
 import {useTranslation} from "react-i18next";
 import {language} from "./lang";
@@ -184,9 +184,24 @@ function Desk(){
    location.replace(location.pathname)
   }catch(e){resetting.current=false;error(e)}
  }
+ function loadDefault(){
+  if(!confirm(tr("Lecseréled az aktuális pályát? A hiányzó mintamozdonyokat is hozzáadjuk. A már használt DCC-címeken a saját mozdonyaid maradnak.","Replace the layout and add missing sample locomotives? Existing locomotives at matching DCC addresses will be kept.")))return;
+  try{
+   const next=restore(defaultLayout);
+   const used=new Set(project.locos.map(l=>l[1]));
+   const missing=example().locos.filter(l=>!used.has(l[1]));
+   if(missing.length){
+    const updated={...project,locos:[...project.locos,...missing]};
+    validate(updated);
+    localStorage.setItem(storage,JSON.stringify(updated));
+    bus.project=updated;setProject(updated);rosterChanged()
+   }
+   replace(next)
+  }catch(e){error(e)}
+ }
  const dataCard=<Card withBorder p="sm"><Stack gap="xs">
  <Text fw={600}>{tr("Helyi adatok","Local data")}</Text>
- <Button variant="light" onClick={()=>{if(confirm(tr("Lecseréled az aktuális pályát az alapértelmezett pályára? A mozdonyok és a beállítások megmaradnak.","Replace the current layout with the default layout? Locomotives and settings will be kept.")))replace(restore(defaultLayout))}}>{tr("Alapértelmezett pálya betöltése","Load default layout")}</Button>
+ <Button variant="light" onClick={loadDefault}>{tr("Alapértelmezett pálya betöltése","Load default layout")}</Button>
  <Button color="red" variant="light" disabled={!!bus.port||bus.connecting} onClick={clearData}>{tr("Minden helyi adat törlése","Delete all local data")}</Button>
  {(bus.port||bus.connecting)&&<Text size="xs" c="dimmed">{tr("Törlés előtt állítsd meg a vonatokat és bontsd az USB-kapcsolatot.","Stop trains and disconnect USB before clearing data.")}</Text>}
  </Stack></Card>
