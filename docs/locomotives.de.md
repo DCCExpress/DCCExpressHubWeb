@@ -1,0 +1,93 @@
+# Locomotives – Loks einrichten
+
+Öffne LOCOS in der Symbolleiste des Layout Panels. Richte die Tasten am Beispiel der Csörgő 2182 ein. Am Beispiel der Szergej siehst du, wie die Zuglänge den Bremsversuch beeinflusst. Ein Klick öffnet das Bild in voller Auflösung.
+
+## Lokliste und Speichern
+
+Wähle links eine Lok oder klicke auf New locomotive. Der blaue Rahmen zeigt, welchen Eintrag du bearbeitest. Deaktiviere Active on layout, um eine Lok in der Liste zu behalten und im Fahrregler auszublenden. Delete entfernt den gewählten Eintrag. Klicke vor dem Schließen auf Save und warte auf die Bestätigung.
+
+![Links die Lokliste, rechts die sieben Reiter, unten Save und Close.](images/dlg-overview.png)
+
+## General · Adresse, Bild und Geschwindigkeit
+
+Name und Select image kennzeichnen die Lok im LocoPanel. Trage unter Address die tatsächliche DCC-Adresse des Decoders ein. Eine Änderung bestimmt, an welche Adresse der Hub Befehle sendet. Die Decoderadresse wird separat programmiert. Mirror spiegelt das Bild nur lokal. Invert DCC command direction vertauscht Vorwärts und Rückwärts bei Befehlen und Rückmeldungen.
+
+![Minimum ist die niedrigste stabile Fahrstufe, Medium der mittlere Wert, Cruising die Fahrstufe für Automatik und Bremsversuche und Maximum die manuelle Obergrenze. Alle Werte sind DCC-Fahrstufen.](images/loco-profile.png)
+
+## Functions · Funktionstasten und Schnellzugriff
+
+Suche die F-Nummer in der Decoderanleitung. Lege in dieser Zeile Name und Symbol fest. Wähle unter Loco Card bis zu fünf Tasten. Momentary wirkt beim Gedrückthalten, On connect aktiviert die Funktion beim Verbinden. Test sendet einen Befehl an die Lok. Oben wählst du Nummern, Symbole, Text oder Symbole mit Text.
+
+![Bei der Csörgő ist F2 das Horn. Prüfe die Belegung für jeden Decoder.](images/loco-keys.png)
+
+## Binding · Funktionen bei Flow-Ereignissen
+
+Klicke in Zeile F2 unter Binding auf die drei Punkte. Wähle Kürt (Horn), dann OK und Save. Liegt das Horn einer anderen Lok auf F5, ordne dort F5 dieselbe Rolle zu. Eine durch ein Flow-Ereignis ausgelöste Aktion kann so die Rolle Horn anfordern. Der Hub ermittelt die passende F-Nummer der Lok. Ereignis und Aktion verknüpfst du im Flow-Editor. Mehr dazu folgt in der geplanten Flow-Dokumentation.
+
+![Die ID 3 bezeichnet die Rolle Horn. Bei der Csörgő ist ihr F2 zugeordnet. Add legt eine neue Rolle an.](images/dlg-binding.png)
+
+## Advanced settings · Zugabmessungen
+
+Wähle Train type. Gib Loklänge und Gesamtlänge aller Wagen getrennt in Millimetern ein. Die Szergej misst 200 mm, die Wagen zusammen 160 mm. Der Zug ist also 360 mm lang. Maßgeblich ist der Pfeil Forward. Bei Pull zieht die Lok, bei Push schiebt sie. Miss dann bis zur Spitze des ersten Wagens.
+
+![Train clearance margin ist eine separate Reserve. Aktiviere Entire train electrically detectable nur, wenn auch das letzte Fahrzeug zuverlässig eine Belegung auslöst. Sonst können nach OFF noch Wagen im Block stehen.](images/dlg-train.png)
+
+## Mechanical counters · Strecke und Betriebsstunden
+
+Kilometre counter und Operating hours gehören zur einzelnen Lok. Calibrated maximum speed bestimmt die Umrechnung für die km/h-Anzeige. Sichtbarkeit, Größe und Nachkommastellen stellst du über das Zahnrad im LocoPanel ein. Last run / stopped at zeigt den zuletzt erfassten Zeitpunkt.
+
+![120 km/h kalibriert die Anzeige. Die DCC-Fahrstufen stellst du unter General ein.](images/loco-values.png)
+
+## Precision Braking · Fahrstraße wählen
+
+Der experimentelle Versuch sendet echte Fahrbefehle ohne Fahrstraßenreservierung. Verwende nur ein physisch getrenntes, freies und beaufsichtigtes Testgleis mit erreichbarem Nothalt. Speichere die Lokdaten. Prüfe unter Select Route Start, Zwischenblöcke, Richtung und Rückweg. Der Belegtmelder des Zielblocks dient als Bezugspunkt. Im Reed-Modus ist der Versuch gesperrt.
+
+![Von A1 nach C1 geht es über B1 oder B2. Vergleiche Via und prüfe unter Return die Rückfahrt.](images/dlg-route.png)
+
+## Zwei unterschiedliche Strecken
+
+Die mittlere Travel distance ist der Fahrweg zwischen OFF im Startblock und ON im Zielblock. Er kann von der Länge des Abschnitts B abweichen. Bei überlappender Belegung ist für diese Fahrstufe eine Geschwindigkeitskalibrierung in beiden Richtungen nötig. Miss nach dem Halt wie an den äußeren roten Pfeilen von der Einfahrgrenze bis zur Zugspitze. Gib in beiden Richtungen positive Millimeterwerte ein.
+
+![Im Beispiel legt der Zug zwischen den Ereignissen 2110 mm zurück. Miss in C von links und in A von rechts.](images/dlg-geometry.png)
+
+## Warum ist Start trial gesperrt?
+
+Desired front clearance ist der gewünschte Abstand zwischen Zugspitze und Blockende. Ein 360 mm langer Zug lässt im 400-mm-Block insgesamt 40 mm für beide Enden. Die gewünschten 200 mm vorn passen nicht. Prüfe beide Blöcke. Der Zug muss vor der Einfahrt die Reisegeschwindigkeit erreichen. Bestätige die Trennung nur, wenn die Bedingungen erfüllt sind.
+
+![Die Warnung betrifft den neuen Versuch. Ein früher bestätigtes Profil kann weiterhin sichtbar sein.](images/dlg-trial.png)
+
+## Messen und bestätigen
+
+ARRIVED bedeutet, dass der Zielmelder ausgelöst hat. Warte bis zum Stillstand und trage den Messwert ein. OK übernimmt ihn und setzt das Training fort. Rechne mit einer Rückfahrt. OK – Approved bestätigt das Ergebnis und beendet das Training. Abort verwirft den laufenden Versuch. Ein positiver Last error bedeutet zu weit gefahren, ein negativer zu früh gehalten. Prüfe auch den verbleibenden Abstand.
+
+![Das gespeicherte Profil der Szergej enthält je drei Versuche. Next hold ist die Verzögerung vor Fahrstufe null. Bei Fahrstufe 20 sind es vorwärts 2,881 s und rückwärts 6,960 s.](images/dlg-profile.png)
+
+## Decoder CV · Leseverlauf
+
+Prüfe Name und DCC-Adresse. CV8 hilft beim Erkennen des Herstellers, CV7 bei der Version. Stored baseline zeigt die gespeicherte Referenz, Last read den letzten Lesewert. Ein Strich steht für einen fehlenden Wert. Read history enthält die gespeicherten Auslesevorgänge dieser Lok. Bei Abbruch werden nur bereits empfangene Werte erfasst.
+
+![Für die Szergej liegen hier noch keine Lesewerte vor. Ein Klick auf eine Zeile öffnet die zugehörige CV.](images/dlg-history.png)
+
+## Program decoder · PROG und Bereiche auslesen
+
+Im PROG-Modus darf nur die gewählte Lok auf dem getrennten Programmiergleis stehen. Der Hub prüft vor dem Vorgang die Adresse. Read CV liest einen Wert, Read 10 common CVs zehn häufige Einstellungen. First CV und Last CV legen den Bereich einschließlich beider Grenzen fest. Prüfe die Anzahl auf Read range.
+
+![Der Bereich 1–29 umfasst 29 CVs. Write CV ändert den Decoder.](images/dlg-program.png)
+
+## POM · Hauptgleis und Bit-Editor
+
+POM verwendet die gewählte DCC-Adresse. Zum Lesen muss die Zentrale RailCom-Rückmeldungen unterstützen und RailCom am Decoder aktiviert sein. Ohne Antwort tritt eine Zeitüberschreitung auf. POM-Schreibvorgänge werden nicht automatisch geprüft. Ändere die Lokadresse nicht per POM. Der Pfeil am CV-Namen öffnet die Hilfe. Prüfe vor dem Schreiben die Decoderanleitung.
+
+![Beispieleingabe DEC 20 = HEX 0x14 = BIN 00010100. Die Bits b4 und b2 sind gesetzt. Der Wert wurde nicht in den Decoder geschrieben.](images/dlg-bits.png)
+
+## Statistics · Flottenvergleich
+
+Die vier Werte oben gelten für die gesamte Flotte. Wähle unter Fleet comparison Strecke oder Betriebsstunden. Daily zählt seit dem Serverstart, Total zeigt die Gesamtwerte. Hier ist das Diagramm nach Total km sortiert.
+
+![Bobó liegt mit 549,11 km vor der Szergej mit 540,67 km.](images/dlg-rank.png)
+
+## Einzelne Lok prüfen
+
+Scrolle unter das Diagramm und suche die Lok anhand von Name und Adresse. Die vier Spalten zeigen Sitzungs- und Gesamtwerte nebeneinander. Fleet total umfasst alle aufgeführten Loks, auch inaktive.
+
+![In Zeile #12 stehen 22,4 Betriebsstunden. Alle sechs Loks zusammen haben 62,42 Stunden.](images/dlg-numbers.png)

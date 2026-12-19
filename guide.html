@@ -7,8 +7,15 @@
   <meta name="theme-color" content="#f5f5f5">
   <link rel="canonical" href="https://dccexpress.github.io/DCCExpressHubWeb/guide.html">
   <title>DCCExpressHub — Guide</title>
-  <link rel="stylesheet" href="./assets/site.css">
+  <script src="./assets/theme.js"></script>
+<link rel="stylesheet" href="./assets/site.css">
+  <script src="./assets/locomotives.js" defer></script>
+  <script src="./assets/loco-panel.js" defer></script>
+  <script src="./assets/quick-route.js" defer></script>
+  <script src="./assets/sequential.js" defer></script>
+  <script src="./assets/handbook.js" defer></script>
   <script src="./assets/guide.js" defer></script>
+<link rel="stylesheet" href="./assets/theme.css">
 </head>
 <body>
   <header class="site-header">
@@ -25,6 +32,8 @@
   <div class="wrap page-shell" id="home">
     <aside class="sidebar">
       <div class="sidebar-label" id="contents-label">Tartalom</div>
+      <input type="search" id="search" aria-controls="hits">
+      <div id="hits" aria-live="polite" hidden></div>
       <nav id="guide-nav" aria-label="Guide sections"></nav>
     </aside>
     <main class="main-content">
@@ -33,14 +42,22 @@
         <h1 id="hero-title">DCCExpressHub</h1>
         <p class="hero-text" id="hero-description"></p>
         <div class="hero-actions">
-          <a class="button primary" href="https://github.com/DCCExpress/DCCExpressHub/releases" target="_blank" rel="noopener noreferrer" id="releases-link"></a>
+          <a class="button primary" id="begin" href="#start"></a>
+          <a class="button secondary" href="https://github.com/DCCExpress/DCCExpressHub/releases" target="_blank" rel="noopener noreferrer" id="releases-link"></a>
           <a class="button secondary" href="https://github.com/DCCExpress/DCCExpressHub#readme" target="_blank" rel="noopener noreferrer" id="readme-link"></a>
         </div>
       </section>
       <div class="notice" id="alpha-notice"></div>
+      <div class="notice" id="docs-notice"></div>
       <div id="guide-content" class="guide-content"></div>
       <footer class="footer"><span id="footer-note"></span><a href="https://github.com/DCCExpress/DCCExpressHubWeb" target="_blank" rel="noopener noreferrer">DCCExpressHubWeb ↗</a></footer>
     </main>
   </div>
+  <a id="back-top" href="#home" hidden>↑</a>
+  <dialog id="viewer" aria-labelledby="caption">
+    <div class="controls"><button id="zoom" aria-pressed="false"></button><button id="dismiss" autofocus></button></div>
+    <div id="stage"><div id="large-frame"><img id="large" alt=""></div></div>
+    <p id="caption"></p>
+  </dialog>
 </body>
 </html>

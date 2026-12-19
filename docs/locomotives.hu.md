@@ -1,0 +1,93 @@
+# Locomotives – Mozdonyok beállítása
+
+Nyisd meg a Layout Panel felső eszköztárán a LOCOS ablakot. A Csörgő 2182 példáján beállítjuk a vezérlőgombokat, majd a Szergejen megnézzük, hogyan hat a szerelvény hossza a fékpróbára. A képekre kattintva a mezőket eredeti felbontásban láthatod.
+
+## Mozdonylista és mentés
+
+Balra válassz mozdonyt, vagy kattints a New locomotive gombra. A kék keret mutatja, melyik gépet szerkeszted. Az Active on layout kapcsolóval a listában tarthatod a ritkábban használt gépeket akkor is, ha a vezérlőn nincs rájuk szükség. A Delete a kiválasztott bejegyzést törli. Bezárás előtt kattints a Save gombra, és várd meg a sikeres mentés jelzését.
+
+![Balra a mozdonylista, jobbra a hét fül, alul a Save és a Close gomb.](images/dlg-overview.png)
+
+## General · Cím, kép és sebesség
+
+A Name és a Select image alapján azonosítod a mozdonyt a LocoPanelen. Az Address mezőbe a dekóder tényleges DCC-címe kerül. A mező átírásával a Hub más címre küldi a parancsokat, a dekóder címét külön kell programozni. A Mirror csak helyben tükrözi a képet. Az Invert DCC command direction felcseréli az elküldött előre és hátra parancsokat, valamint a visszajelzett irány értelmezését.
+
+![Minimum a legkisebb stabil fokozat, Medium a közepes beállítás, Cruising az automatikus menetek és a fékpróba sebessége, Maximum a kézi felső határ. Mindegyik DCC-fokozat.](images/loco-profile.png)
+
+## Functions · Funkciók és gyorsgombok
+
+Keresd ki a dekóder leírásából a funkció F-számát. A sorban add meg a nevet és az ikont. A Loco Card oszlopban legfeljebb öt gombot választhatsz. A Momentary nyomva tartásig működik, az On connect csatlakozáskor aktiválja a funkciót. A Test parancsot küld a mozdonyra. A felső nézetválasztóval számot, ikont, feliratot vagy ikont és feliratot jeleníthetsz meg.
+
+![A Csörgőn az F2 a kürt. Másik dekódernél ellenőrizd a kiosztást.](images/loco-keys.png)
+
+## Binding · Kapcsolat a Flow eseményeivel
+
+Kattints az F2 sorában a Binding mező három pontjára. Válaszd a Kürt szerepet, majd OK és Save. Ha egy másik mozdonyon az F5 a kürt, ott az F5-höz rendeld ugyanezt a szerepet. Így egy Flow eseményére reagáló művelet a Kürt szerepet kérheti, a Hub pedig az adott géphez tartozó F-számot használja. Az eseményt és a műveletet a Flow szerkesztőben kapcsolod össze. Erről a készülő Flow-dokumentációban olvashatsz majd részletesen.
+
+![A 3 a Kürt azonosítója. A Csörgőn ehhez az F2 tartozik. Az Add új szerepet hoz létre.](images/dlg-binding.png)
+
+## Advanced settings · A szerelvény méretei
+
+Válaszd ki a Train type értékét. A mozdony hosszát és az összes kocsi együttes hosszát külön add meg milliméterben. A Szergej 200 mm, a kocsik együtt 160 mm, így a szerelvény 360 mm. A Forward nyílhoz viszonyíts. Pull esetén a mozdony húzza a kocsikat, Push esetén tolja őket. Toláskor az első kocsi elejéig mérj.
+
+![A Train clearance margin külön tartalék. Az Entire train electrically detectable csak akkor indokolt, ha az utolsó jármű is megbízhatóan foglaltságot jelez. Egyébként az OFF után még maradhat kocsi a blokkban.](images/dlg-train.png)
+
+## Mechanical counters · Kilométer és üzemóra
+
+A Kilometre counter és az Operating hours az adott gép számlálóértékei. A Calibrated maximum speed a km/h kijelzés számításához használt sebesség. A számlálók láthatóságát, méretét és tizedesjegyeit a LocoPanel fogaskerekénél állíthatod. A Last run / stopped at mezőben az utolsó rögzített időpontot keresd.
+
+![A 120 km/h a kijelzés kalibrációja. A DCC-fokozatokat a General fülön állítod.](images/loco-values.png)
+
+## Precision Braking · Útvonalválasztás
+
+A kísérleti próba valódi sebességparancsokat küld, és nem foglal útvonalat. Csak fizikailag elkülönített, szabad, felügyelt tesztpályán használd, elérhető vészleállítással. Mentsd a mozdony beállításait. A Select Route ablakban ellenőrizd a kezdőblokkot, a Via útvonalat, az irányt és a visszautat. A célblokk foglaltságérzékelője a viszonyítási pont. Reed üzemmódban a próba nem indítható.
+
+![A1 és C1 között B1-en és B2-n át is van út. A Via dönt, a Return oszlop jelzi a visszaút elérhetőségét.](images/dlg-route.png)
+
+## Két különböző távolság
+
+A középső Travel distance az induló blokk OFF és a célblokk ON jelzése között megtett út. Ez eltérhet a B szakasz hosszától. Ha a két foglaltság átfed, ehhez a sebességfokozathoz mindkét irányban kalibrált sebesség kell. Megállás után a szélső piros nyilak szerint mérj a célblokk belépési határától a vonat menetirány szerinti elejéig. Mindkét irányban pozitív milliméterértéket adj meg.
+
+![A példában 2110 mm a két esemény közötti út. C-ben balról, A-ban jobbról mérj.](images/dlg-geometry.png)
+
+## Miért szürke a Start trial?
+
+A Desired front clearance a vonat eleje és a blokk vége között kívánt hely. A képen 360 mm a szerelvény, 400 mm a blokk. Összesen 40 mm marad a két végén, így az elöl kért 200 mm nem fér el. Ellenőrizd mindkét blokkot. A vonatnak belépés előtt el kell érnie az utazósebességét. Az elkülönítést csak akkor igazold vissza, ha a feltételek tényleg teljesülnek.
+
+![A figyelmeztetés az új próba feltételeit vizsgálja. Egy korábban elfogadott profil ettől még látható marad.](images/dlg-trial.png)
+
+## Mérés és jóváhagyás
+
+Az ARRIVED a célérzékelő jelzése. Várd meg a teljes megállást, majd írd be a mért távolságot. Az OK rögzíti a mérést és folytatja a tanítást, ezért számíts visszamenetre. Az OK – Approved elfogadja az eredményt és lezárja a tanítást. Az Abort elveti a folyamatban lévő próbát. A pozitív Last error túlfutást, a negatív korai megállást jelez. Ellenőrizd a ténylegesen maradó helyet is.
+
+![A Szergej mentett profilja három-három próbából áll. A Next hold a nullás sebességparancs előtti késleltetés. DCC 20-nál előre 2,881 s, hátra 6,960 s.](images/dlg-profile.png)
+
+## Decoder CV · Kiolvasási előzmények
+
+Ellenőrizd a nevet és a DCC-címet. A CV8 a gyártó, a CV7 a verzió azonosításában segít. A Stored baseline a tárolt referencia, a Last read az utolsó kiolvasás. A gondolatjel hiányzó adatot jelent. A Read history a mozdonyhoz mentett kiolvasásokat listázza. Megszakításkor csak a már beérkezett értékek kerülnek az előzményekbe.
+
+![A Szergejhez itt még nincs mentett kiolvasás. Egy sorra kattintva az adott CV-t nyithatod meg.](images/dlg-history.png)
+
+## Program decoder · PROG és tartományolvasás
+
+PROG módban csak a kiválasztott mozdony legyen az elkülönített programozóvágányon. A Hub művelet előtt ellenőrzi a címet. A Read CV egy értéket kér le. A Read 10 common CVs a tíz gyakori CV-t olvassa. A First CV és Last CV határozza meg a tartományt, mindkét szélső értékkel együtt. A Read range gombon ellenőrizd a darabszámot.
+
+![Az 1–29 tartomány 29 CV-t jelent. A Write CV ténylegesen módosítja a dekódert.](images/dlg-program.png)
+
+## POM · Fővágány és bitszerkesztő
+
+A POM a kiválasztott DCC-címet használja. Az olvasáshoz a központnak támogatnia kell a RailCom-visszajelzést, és azt a dekóderen is engedélyezni kell. Válasz nélkül időtúllépést kapsz. POM-ban nincs automatikus írásellenőrzés. Ne módosítsd így a mozdony címét. A CV neve melletti nyíl magyarázatot nyit. Írás előtt ellenőrizd a dekóder saját leírását.
+
+![A beírt példa DEC 20 = HEX 0x14 = BIN 00010100. A b4 és b2 aktív. Az értéket nem írtuk ki a dekóderre.](images/dlg-bits.png)
+
+## Statistics · A teljes mozdonypark
+
+A felső négy érték a teljes állományt összesíti. A Fleet comparison jobb felső kapcsolóival válassz távolságot vagy üzemidőt. A Daily a szerver indulása óta gyűjtött érték, a Total az összesített adat. Az ábrán a Total km szerinti sorrend látható.
+
+![A példában a Bobó 549,11 km-rel vezet, utána a Szergej következik 540,67 km-rel.](images/dlg-rank.png)
+
+## Egyetlen mozdony adatainak ellenőrzése
+
+Görgess a diagram alá, és keresd meg a mozdonyt a neve és címe alapján. A táblázat négy oszlopa egymás mellett mutatja az aktuális és összesített adatokat. Az alsó Fleet total sor minden felsorolt gépet tartalmaz, az inaktívakat is.
+
+![A #12 sorában 22,4 üzemóra szerepel. A 62,42 óra a hat mozdony együttes értéke.](images/dlg-numbers.png)

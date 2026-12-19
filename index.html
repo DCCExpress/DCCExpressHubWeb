@@ -9,15 +9,18 @@
 <link rel="canonical" href="https://dccexpress.github.io/DCCExpressHubWeb/">
 <link rel="alternate" hreflang="hu" href="https://dccexpress.github.io/DCCExpressHubWeb/">
 <link rel="alternate" hreflang="en" href="https://dccexpress.github.io/DCCExpressHubWeb/?lang=en">
+<link rel="alternate" hreflang="de" href="https://dccexpress.github.io/DCCExpressHubWeb/?lang=de">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DCCExpressHub – Modellvasút-vezérlés és DCC-EX WebHub">
 <meta property="og:description" content="Tervezz modellvasutat, vezess mozdonyokat és automatizálj vágányutakat a DCCExpressHubbal. Töltsd le a Desktop alkalmazást vagy próbáld ki a WebHubot USB-n.">
 <meta property="og:url" content="https://dccexpress.github.io/DCCExpressHubWeb/">
 <meta property="og:image" content="https://dccexpress.github.io/DCCExpressHubWeb/studio/hub-railway.webp">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"DCCExpressHub","url":"https://dccexpress.github.io/DCCExpressHubWeb/","inLanguage":["hu","en"],"description":"Tervezz modellvasutat, vezess mozdonyokat és automatizálj vágányutakat a DCCExpressHubbal. Töltsd le a Desktop alkalmazást vagy próbáld ki a WebHubot USB-n."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"DCCExpressHub","url":"https://dccexpress.github.io/DCCExpressHubWeb/","inLanguage":["hu","en","de"],"description":"Tervezz modellvasutat, vezess mozdonyokat és automatizálj vágányutakat a DCCExpressHubbal. Töltsd le a Desktop alkalmazást vagy próbáld ki a WebHubot USB-n."}</script>
 <link rel="icon" href="data:,">
+<script src="./assets/theme.js"></script>
 <link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="./assets/theme.css">
 </head>
 <body>
 <header><div class="brand"><svg
@@ -34,53 +37,71 @@
             d="M9 16h18M18 7v9M13 25l-5 5m15-5 5 5M12 28h12M12 20h3m6 0h3"
           /></svg
         ><span>DCCExpress<b>Hub</b></span></div>
-<div class="languages" role="group" aria-label="Magyar / English"><button lang="hu" aria-label="Magyar">HU</button><button lang="en" aria-label="English">EN</button></div></header>
+<div class="home-actions"><div class="languages" role="group" aria-label="Magyar / English / Deutsch"><button lang="hu" aria-label="Magyar">HU</button><button lang="en" aria-label="English">EN</button><button lang="de" aria-label="Deutsch">DE</button></div></div></header>
 <main>
 <section class="hero">
 <div class="copy">
 <section class="edition desktop">
-<small data-en="DESKTOP EDITION">ASZTALI VERZIÓ</small>
+<small data-en="DESKTOP EDITION" data-de="DESKTOP-VERSION">ASZTALI VERZIÓ</small>
 <h1>DCCExpressHub Desktop</h1>
-<p data-en="Run trains on a timetable, automate routes or try a shunting puzzle with your own wagons. The desktop app supports DCC-EX, Z21 with R-BUS and LocoNet.">Indíts vonatokat menetrend szerint, automatizáld a vágányutakat, vagy próbáld ki a tolatási kirakóst a saját vagonjaiddal. A támogatott rendszerek a DCC-EX, a Z21 R-BUS-szal és a LocoNet.</p>
-<nav><a class="launch" href="https://github.com/DCCExpress/DCCExpressHub/releases" target="_blank" rel="noopener" data-en="Download ↗">Letöltés ↗</a>
-<a class="source" href="https://github.com/DCCExpress/DCCExpressHub" target="_blank" rel="noopener" data-en="Source on GitHub ↗">Forráskód a GitHubon ↗</a></nav>
+<p data-en="Run trains on a timetable, automate routes or try a shunting puzzle with your own wagons. The desktop app supports DCC-EX, Z21 with R-BUS and LocoNet." data-de="Lass Züge nach Fahrplan fahren, automatisiere Fahrstraßen oder löse ein Rangierpuzzle mit deinen eigenen Wagen. Die Desktop-App unterstützt DCC-EX, Z21 mit R-BUS und LocoNet.">Indíts vonatokat menetrend szerint, automatizáld a vágányutakat, vagy próbáld ki a tolatási kirakóst a saját vagonjaiddal. A támogatott rendszerek a DCC-EX, a Z21 R-BUS-szal és a LocoNet.</p>
+<nav><a class="launch" href="https://github.com/DCCExpress/DCCExpressHub/releases" target="_blank" rel="noopener" data-en="Download ↗" data-de="Herunterladen ↗">Letöltés ↗</a>
+<a class="source" href="https://github.com/DCCExpress/DCCExpressHub" target="_blank" rel="noopener" data-en="Source on GitHub ↗" data-de="Quellcode auf GitHub ↗">Forráskód a GitHubon ↗</a>
+<a class="source guide-link" href="guide.html" data-en="Documentation" data-de="Dokumentation">Dokumentáció</a></nav>
 </section>
 <section class="edition web">
-<small data-en="WEB EDITION">BÖNGÉSZŐS VERZIÓ</small>
+<small data-en="WEB EDITION" data-de="WEBVERSION">BÖNGÉSZŐS VERZIÓ</small>
 <h2>DCCExpressHub Web</h2>
-<p data-en="Draw your layout and drive trains in your browser. Try the simplified demo or connect your DCC-EX station via USB in Chrome or Edge. No installation needed.">Rajzold meg a pályádat és vezesd a vonatokat a böngésződben. Próbáld ki az egyszerűsített verziót demóban, vagy csatlakozz USB-n a DCC-EX központodhoz Chrome-ban vagy Edge-ben. Telepítés nem szükséges.</p>
-<nav><a class="launch webhub" href="studio/index.html" data-en="Try WebHub →">WebHub kipróbálása →</a></nav>
+<p data-en="Draw your layout and drive trains in your browser. Try the simplified demo or connect your DCC-EX station via USB in Chrome or Edge. No installation needed." data-de="Zeichne deinen Gleisplan und steuere deine Züge direkt im Browser. Probiere die vereinfachte Demo aus oder verbinde deine DCC-EX-Zentrale in Chrome oder Edge per USB. Eine Installation ist nicht nötig.">Rajzold meg a pályádat és vezesd a vonatokat a böngésződben. Próbáld ki az egyszerűsített verziót demóban, vagy csatlakozz USB-n a DCC-EX központodhoz Chrome-ban vagy Edge-ben. Telepítés nem szükséges.</p>
+<nav><a class="launch webhub" href="studio/index.html" data-en="Try WebHub →" data-de="WebHub ausprobieren →">WebHub kipróbálása →</a></nav>
 </section>
 </div>
-<figure><img src="studio/hub-railway.webp" width="1536" height="1024" fetchpriority="high" alt="Piros-ezüst villanymozdony kivilágított személykocsikkal, a háttérben kék vágányrajz és jelzők" data-alt="Red and silver electric locomotive pulling illuminated coaches against a blue track diagram with signals"></figure>
+<figure><img src="studio/hub-railway.webp" width="1536" height="1024" fetchpriority="high" alt="Piros-ezüst villanymozdony kivilágított személykocsikkal, a háttérben kék vágányrajz és jelzők" data-alt-de="Rot-silberne Elektrolok mit beleuchteten Reisezugwagen vor einem blauen Gleisplan mit Signalen" data-alt="Red and silver electric locomotive pulling illuminated coaches against a blue track diagram with signals"></figure>
 </section>
 <section class="features" style="row-gap:14px">
-<small style="grid-column:1/-1" data-en="DESKTOP FEATURES">AZ ASZTALI VERZIÓ FŐ FUNKCIÓI</small>
-<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h6l6-14h6M3 5h6l6 14h6M3 9V2M21 22v-7"/></svg><h2 data-en="Routes and timetables">Vágányutak és menetrend</h2><p data-en="Set up routes and schedule trains to depart automatically.">Állíts össze vágányutakat, és indítsd a vonatokat automatikusan, menetrend szerint.</p></article>
-<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><h2 data-en="Train tracking">Vonatkövetés</h2><p data-en="Track manual and automated trains using occupancy sensors or reed switches.">Kövesd a kézzel és automatikusan vezetett vonatokat foglaltságérzékelőkkel vagy reed kapcsolókkal.</p></article>
-<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v11H3zM7 6v11m10-11v11M1 17h22M8 19a1.5 1.5 0 1 1-3 0m14 0a1.5 1.5 0 1 1-3 0"/></svg><h2 data-en="Games on your layout">Játékok a terepasztalon</h2><p data-en="Shunt real wagons into the target order or compete with friends to earn the most from freight deliveries.">Tolatáskor rendezd a kocsikat a megadott sorrendbe, vagy versenyezz barátaiddal a városok közötti áruszállításban.</p></article>
+<small style="grid-column:1/-1" data-en="DESKTOP FEATURES" data-de="FUNKTIONEN DER DESKTOP-VERSION">AZ ASZTALI VERZIÓ FŐ FUNKCIÓI</small>
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h6l6-14h6M3 5h6l6 14h6M3 9V2M21 22v-7"/></svg><h2 data-en="Routes and timetables" data-de="Fahrstraßen und Fahrpläne">Vágányutak és menetrend</h2><p data-en="Set up routes and schedule trains to depart automatically." data-de="Lege Fahrstraßen fest und lass deine Züge automatisch nach Fahrplan abfahren.">Állíts össze vágányutakat, és indítsd a vonatokat automatikusan, menetrend szerint.</p></article>
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><h2 data-en="Train tracking" data-de="Zugverfolgung">Vonatkövetés</h2><p data-en="Track manual and automated trains using occupancy sensors or reed switches." data-de="Verfolge manuell und automatisch gesteuerte Züge mithilfe von Belegtmeldern oder Reedkontakten.">Kövesd a kézzel és automatikusan vezetett vonatokat foglaltságérzékelőkkel vagy reed kapcsolókkal.</p></article>
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v11H3zM7 6v11m10-11v11M1 17h22M8 19a1.5 1.5 0 1 1-3 0m14 0a1.5 1.5 0 1 1-3 0"/></svg><h2 data-en="Games on your layout" data-de="Spiele auf deiner Anlage">Játékok a terepasztalon</h2><p data-en="Shunt real wagons into the target order or compete with friends to earn the most from freight deliveries." data-de="Rangiere die Wagen in die vorgegebene Reihenfolge oder liefere mit deinen Freunden Güter zwischen Städten aus. Wer verdient am meisten?">Tolatáskor rendezd a kocsikat a megadott sorrendbe, vagy versenyezz barátaiddal a városok közötti áruszállításban.</p></article>
 </section>
 </main>
 <script>
 const texts=document.querySelectorAll('[data-en]'),image=document.querySelector('img'),alt=image.alt;
 texts.forEach(el=>el.dataset.hu=el.textContent);
 const huTitle=document.title,description=document.querySelector('meta[name=description]'),huDescription=description.content;
+const languages = document.querySelectorAll('.languages button');
+const metadata = {
+ hu: [huTitle, huDescription, alt],
+ en: ['DCCExpressHub – Model railway control and DCC-EX WebHub', 'Control model trains, automate routes and schedule trains with DCCExpressHub Desktop. Try the DCC-EX USB throttle and layout editor in your browser.', image.dataset.alt],
+ de: ['DCCExpressHub – Modellbahnsteuerung und DCC-EX WebHub', 'Steuere deine Modellbahn, automatisiere Fahrstraßen und erstelle Fahrpläne mit DCCExpressHub Desktop. Probiere den WebHub mit DCC-EX per USB im Browser aus.', image.dataset.altDe]
+};
 function choose(lang){
- document.title=lang==='en'?'DCCExpressHub – Model railway control and DCC-EX WebHub':huTitle;
- description.content=lang==='en'?'Control model trains, automate routes and schedule trains with DCCExpressHub Desktop. Try the DCC-EX USB throttle and layout editor in your browser.':huDescription;
- document.querySelector('link[rel=canonical]').href='https://dccexpress.github.io/DCCExpressHubWeb/'+(lang==='en'?'?lang=en':'');
+ [document.title, description.content, image.alt] = metadata[lang];
+ const canonical = document.querySelector('link[rel=canonical]');
+ canonical.href = document.querySelector('link[hreflang="'+lang+'"]').href;
+ document.querySelector('meta[property="og:url"]').content = canonical.href;
+ document.querySelector('meta[property="og:title"]').content = document.title;
+ document.querySelector('meta[property="og:description"]').content = description.content;
  document.documentElement.lang=lang;
  texts.forEach(el=>el.textContent=el.dataset[lang]);
- image.alt=lang==='en'?image.dataset.alt:alt;
- document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.lang===lang)));
+ languages.forEach(b=>b.setAttribute('aria-pressed',String(b.lang===lang)));
  try{localStorage.setItem('lang',lang)}catch{}
+ document.querySelector('.guide-link').href='guide.html?lang='+lang;
  document.querySelector('.webhub').href='studio/index.html?lang='+lang;
 }
-let initial='hu';
-try{initial=localStorage.getItem('lang')}catch{}
-const requested=new URLSearchParams(location.search).get('lang');
-choose((requested||initial)==='en'?'en':'hu');
-document.querySelectorAll('button').forEach(b=>b.onclick=()=>{choose(b.lang);history.replaceState(null,'',location.pathname+'?lang='+b.lang)});
-window.addEventListener('pageshow',e=>{if(e.persisted)try{choose(localStorage.getItem('lang')==='en'?'en':'hu')}catch{}});
+function restoreLanguage(){
+ const requested = new URLSearchParams(location.search).get('lang');
+ let saved;
+ try{saved=localStorage.getItem('lang')}catch{}
+ choose([requested,saved,'hu'].find(lang=>Object.hasOwn(metadata,lang)));
+}
+restoreLanguage();
+languages.forEach(button=>button.onclick=()=>{
+ const url=new URL(location.href);
+ url.searchParams.set('lang',button.lang);
+ history.replaceState(null,'',url);
+ choose(button.lang);
+});
+window.addEventListener('pageshow',e=>{if(e.persisted)restoreLanguage()});
 </script>
 </body></html>

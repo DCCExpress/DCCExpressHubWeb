@@ -7,3 +7,95 @@
 .footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.79rem;color:var(--muted);margin-top:36px;padding-top:20px;border-top:1px solid var(--border)}
 @media(max-width:880px){.page-shell{grid-template-columns:1fr;gap:23px;padding-top:25px}.sidebar{position:static}.sidebar nav{display:flex;overflow:auto;white-space:nowrap;margin-top:7px;padding-bottom:6px}.sidebar nav a{border-left:0;border-bottom:2px solid transparent;padding:7px 11px}.sidebar-note{display:none}}
 @media(max-width:510px){.wrap{width:calc(100% - 28px)}.brand-suffix,.language-picker span,.github-link{display:none}.head-actions{gap:5px}.hero h1{font-size:2.45rem}.topbar{min-height:59px}}
+
+.guide-section figure { margin: 1rem 0 1.5rem; }
+.guide-section figure img { display:block; width:100%; height:auto; border-radius:8px; cursor:zoom-in; }
+.guide-section figcaption { margin-top:.5rem; font-size:.9rem; line-height:1.5; }
+.page-shell .sidebar { min-width:0; }
+
+:is(#sequential, #loco-panel, #locomotives) figure { padding: .8rem; background: var(--figure-bg,#eef4f5); border-radius: 12px; }
+:is(#sequential, #loco-panel, #locomotives) figure img { width: auto; max-width: 100%; margin: auto; }
+:is(#sequential, #loco-panel, #locomotives) figcaption { color: var(--caption,#355361); text-align:center; }
+:is(#sequential, #loco-panel, #locomotives) .subsection + .subsection { border-top: 1px solid var(--border); padding-top: 1.25rem; }
+:is(#sequential, #loco-panel, #locomotives) .subsection p { line-height: 1.7; }
+
+:is(#loco-panel, #locomotives) figure img { width:100%; max-width:var(--shot-width); }
+:is(#loco-panel, #locomotives) figure a { display:block; width:fit-content; max-width:100%; margin:auto; }
+#loco-panel .subsection:nth-child(2) figure { max-width:410px; margin-inline:auto; }
+
+.loco-links { display:flex; flex-wrap:wrap; gap:.45rem; margin:1.25rem 0 2rem; }
+.loco-links a { color:#145853; background:#e7f4f2; border:1px solid #bddcd7; padding:.4rem .8rem; border-radius:.5rem; font-weight:600; font-size:.9rem; text-decoration:none; }
+.loco-links a:is(:hover,:focus-visible) { color:white; background:#126a64; }
+#locomotives .subsection { scroll-margin-top:12px; }
+
+:root[data-theme=dark] {
+  --figure-bg:var(--surface); --caption:var(--muted); --bg:#081222; --surface:#122339; --surface-alt:#142a40; --border:#2c4159;
+  --text:#edf5ff; --muted:#b7c9dd; --accent:#63e6cb; --link:#92cbff;
+}
+[data-theme=dark] .site-header {background:#081222f2}
+[data-theme=dark] :is(.brand-mark,.primary) {color:#061626}
+[data-theme=dark] .primary:hover {background:#a2f5e5}
+[data-theme=dark] .notice {background:#0e2d36;color:#d0ede9;border-color:#29565b;border-left-color:var(--accent)}
+#alpha-notice {margin-bottom:12px}
+#docs-notice {background:#fff7d1;color:#624800;border-color:#e9cf73;border-left-color:#d6a000}
+[data-theme=dark] #docs-notice {background:#352d12;color:#ffe58a;border-color:#766225;border-left-color:#ffd43b}
+[data-theme=dark] .subsection+.subsection {border-color:var(--border)}
+[data-theme=dark] .key {background:var(--surface-alt);color:var(--text)}
+[data-theme=dark] .guide-section figure {background:var(--surface)}
+[data-theme=dark] .guide-section figcaption {color:var(--muted)}
+[data-theme=dark] .loco-links a {background:#11343e;color:#a6f2e5;border-color:#2d5a64}
+[data-theme=dark] .loco-links a:is(:hover,:focus-visible) {background:var(--accent);color:#061626}
+@media(max-width:680px){.brand-suffix,.language-picker span,.github-link{display:none}.head-actions,.topbar{gap:6px}}
+@media(max-width:390px){.brand-mark{display:none}.brand{font-size:.92rem}.language-picker select{padding-inline:4px}}
+.main-content { overflow-wrap:anywhere; }
+
+.sidebar {top:82px;display:flex;flex-direction:column;max-height:calc(100dvh - 98px)}
+.sidebar nav {overflow:auto;position:relative;overscroll-behavior:contain}
+.sidebar nav a {padding:6px 10px;font-size:.86rem}
+.sidebar nav a[aria-current] {background:var(--surface-alt);color:var(--accent);border-color:var(--accent);font-weight:700}
+#search {width:100%;margin-top:10px;padding:10px;border:1px solid var(--border);border-radius:8px;color:var(--text);background:var(--surface);font:inherit;font-size:.85rem}
+#hits:not([hidden]) {overflow:auto;max-height:54vh;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:.85rem}
+#hits a {display:block;padding:9px 5px;text-decoration:none}
+#hits a+a {border-top:1px solid var(--border)}
+#hits a:hover {text-decoration:underline}
+#hits:not([hidden]) + nav {display:none}
+#back-top {position:fixed;right:16px;bottom:15px;background:#126a64;color:white;border-radius:50%;width:42px;height:42px;text-align:center;font-size:24px;text-decoration:none;box-shadow:0 3px 14px #0003}
+.guide-section :is(.subsection,li)[id] {scroll-margin-top:16px}
+.guide-section .subsection:is(.caution,.hint) {border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;background:var(--surface-alt);padding:16px;margin:12px 0 20px}
+.guide-section .subsection.caution {border-left-color:#e69532;background:#fff2df}
+[data-theme=dark] .guide-section .subsection.caution {background:#32271f}
+.guide-section .subsection:is(.caution,.hint) p {color:var(--text)}
+.guide-section figure {background:var(--figure-bg,#eef4f5);border-radius:12px;padding:12px}
+.guide-section figure img {max-width:var(--shot-width,100%);margin:auto}
+.guide-section figcaption {color:var(--muted);text-align:center}
+body:has(#viewer[open]) {overflow:hidden}
+#viewer {width:fit-content;max-width:96vw;max-height:94dvh;padding:0;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text)}
+#viewer[open] {display:flex;flex-direction:column}
+#viewer::backdrop {background:#020a17dd}
+#viewer .controls {display:flex;justify-content:flex-end;gap:8px;padding:10px}
+#viewer button {background:var(--surface-alt);border:1px solid var(--border);color:var(--text);border-radius:7px;cursor:pointer;padding:5px 12px}
+#viewer button[aria-pressed=true] {background:#126a64;color:white}
+#stage {overflow:auto;max-width:94vw;background:#192331}
+#large {display:block;max-height:71dvh;max-width:94vw;margin:auto;cursor:zoom-in}
+#viewer.enlarged #large {max-height:none;max-width:none;cursor:zoom-out}
+#caption {font-size:.9rem;max-width:min(90vw,850px);padding:12px;margin:0 auto}
+@media(max-width:880px){
+ .sidebar {max-height:none}
+ .sidebar nav {flex-wrap:wrap;white-space:normal;max-height:170px}
+ .sidebar nav a {padding:6px 9px}
+ .brand-suffix {display:none}
+ #back-top {width:38px;height:38px;right:8px;bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Keep the outline aligned with the train in the 760 x 1560 control view. */
+#large-frame {width:fit-content;margin:auto}
+.loco-target {display:block;position:relative;width:fit-content;max-width:100%;margin:auto}
+#viewer.enlarged #large-frame {max-width:none}
+.loco-target::after {content:"";position:absolute;pointer-events:none;box-sizing:border-box;left:22%;top:1.75%;width:56%;height:8.45%;border:2px dashed #ffdc61;border-radius:7px}
+.loco-cue {max-width:380px;margin:0 auto 12px;text-align:center}
+.loco-cue .loco-target {width:100%;aspect-ratio:760/205;overflow:hidden;border-radius:8px}
+.loco-cue .loco-target::after {top:13.32%;height:64.3%}
+.guide-section figure .loco-cue .loco-target img {width:100%;max-width:100%;cursor:default}
+.loco-cue strong {display:block;margin:10px auto;font-size:.92rem;line-height:1.5}
+.loco-cue strong::after {content:"↓";display:block;color:var(--accent);font-size:1.45rem;line-height:1.2}

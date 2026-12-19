@@ -1,0 +1,7 @@
+
+:root[data-theme=dark] {color-scheme:dark; --switch-bg:#121f32; --switch-fg:#92efdf; --switch-border:#35495f}
+:root[data-theme=light] {color-scheme:light; --switch-bg:white; --switch-fg:#195671; --switch-border:#c9d6e1}
+.theme-switch {display:grid;place-items:center;flex:none;width:38px;height:38px;padding:0;border:1px solid var(--switch-border);border-radius:10px;background:var(--switch-bg);color:var(--switch-fg);cursor:pointer}
+.theme-switch:hover {background:#9df2e1;color:#102637;border-color:#299989}
+.theme-switch:focus-visible {outline:3px solid var(--switch-fg);outline-offset:2px}
+[data-theme=dark] .moon,[data-theme=light] .sun {display:none}
