@@ -65,3 +65,11 @@ figure{position:relative;width:100%;mask-image:none;margin-top:18px}
 [data-theme=light] .webhub:hover{background:#154f80}
 @media(max-width:420px){.home-actions{gap:5px}.languages button{padding:7px 6px}.brand{font-size:16px;gap:4px}}
 @media(max-width:355px){.brand svg{display:none}.brand{font-size:15px}.languages button{padding:7px 5px}}
+
+/* With the illustration parked in a template, give both editions equal space. */
+.hero { display:block }
+@media (min-width:851px) {
+  .hero .copy { grid-template: auto / repeat(2, minmax(0, 1fr)); gap:16px }
+  .edition { justify-content:flex-start }
+  .edition p { flex:1 }
+}
