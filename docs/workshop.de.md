@@ -10,7 +10,7 @@ Exportiere den vorhandenen Arbeitsbereich zuerst als ZIP. Der Pfeil nach unten e
 
 ## A1 und B1 verbinden
 
-Drücke E zum Bearbeiten. Setze unter + → Railway elements zwei Block-Elemente und nenne sie A1 und B1. Verbinde die Enden der Straight-Elemente. Setze Direction für die Bezugsrichtung und Track end am Stumpfgleis. Markiere ein Gleisstück und drehe es mit R.
+Drücke E zum Bearbeiten. Setze unter + → Railway elements zwei Block-Elemente und nenne sie A1 und B1. Verbinde die Enden der Straight-Elemente. Setze auf der gesamten Anlage genau ein Direction-Element für die Bezugsrichtung und Track end am Stumpfgleis. Markiere ein Gleisstück und drehe es mit R.
 
 ![Crossing ist eine Gleiskreuzung, Level crossing ein Bahnübergang. Beide ersetzen keine Weiche.](images/help-picker.png)
 

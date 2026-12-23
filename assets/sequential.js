@@ -7,145 +7,392 @@ const sequential = [
     "Sequenzfahrt"
   ],
   [
-    "Egy szekvenciában blokkonként adod meg, merre induljon tovább a vonat és hol várjon. A képeken látható menet első négy sora A1 → B1 → C1 → B2. A vonat C1-ben irányt vált, így ugyanazon az állomáson másik vágányon térhet vissza.",
-    "A sequence sets the departure direction and stops for each block. Follow the first four rows of the example, A1 → B1 → C1 → B2. The train reverses at C1 and returns on a different track.",
-    "Eine Sequenz legt für jeden Block die Abfahrtsrichtung und die Halte fest. Die ersten vier Zeilen im Beispiel führen von A1 über B1 und C1 nach B2. In C1 wechselt der Zug die Richtung und fährt auf einem anderen Gleis zurück."
+    "A Szergej A1-ből C1-be megy B1-en át. Ott 10 másodpercet vár, majd B2-n át tér vissza A1-be. Ehhez két útvonalat válassz. B1 és B2 csak az út része, külön sort egyiknek sem kell felvenned.",
+    "Take the Szergej from A1 to C1 via B1, wait 10 seconds, then return to A1 via B2. Choose two routes. B1 and B2 are already part of those routes and need no rows of their own.",
+    "Die Szergej fährt von A1 über B1 nach C1. Nach 10 Sekunden Aufenthalt geht es über B2 zurück nach A1. Dafür wählst du zwei Fahrstraßen. B1 und B2 liegen auf dem Weg und brauchen keine eigene Zeile."
   ],
   [
     [
-      "1. Új menet vagy meglévő szerkesztése",
-      "1. Create or edit a sequence",
-      "1. Sequenz anlegen oder bearbeiten"
+      "1. Nyisd meg a menetszerkesztőt",
+      "1. Open the sequence editor",
+      "1. Sequenzeditor öffnen"
     ],
     [
-      "A jobb oldali panelen nyisd meg a Movements → Sequential fület. A New új menetet nyit, a lila ceruza a mentett menetet szerkeszti. A kis nyíllal megnézheted a megállásokat. Az IDLE azt jelenti, hogy a menet éppen nem fut. A zöld háromszög már indítást kér.",
-      "Open Movements → Sequential on the right. Select New or use the purple pencil to edit a saved sequence. Expand the card with the chevron to review stops. IDLE means the sequence is not running. The green triangle requests a start.",
-      "Öffne rechts Movements → Sequential. Mit New legst du eine Sequenz an, mit dem violetten Stift bearbeitest du sie. Der Pfeil rechts zeigt die Halte. IDLE bedeutet, dass die Sequenz gerade nicht läuft. Das grüne Dreieck gibt den Startauftrag."
+      "A jobb oldali Automation panelen válaszd a Movements → Sequential fület, majd a New gombot. Az egyszeri félautomata menethez elég a Quick Route. Itt akkor érdemes tervet készíteni, ha ugyanazt az utat újra bejárnád, megállót iktatnál be vagy másik vágányon jönnél vissza.",
+      "In the Automation panel on the right, open Movements → Sequential and choose New. Use Quick Route for a single trip. Save a sequence to run the same plan again, schedule a stop or return on another track.",
+      "Öffne rechts unter Automation den Reiter Movements → Sequential und wähle New. Für eine einzelne Fahrt reicht Quick Route. Eine Sequenz lohnt sich für wiederkehrende Fahrten, geplante Halte oder die Rückfahrt über ein anderes Gleis."
     ],
     [
-      "2. Állítsd össze a blokklistát",
-      "2. Build the block list",
-      "2. Blockfolge festlegen"
+      "2. Adj nevet a menetnek",
+      "2. Name the run",
+      "2. Fahrt benennen"
     ],
     [
-      "Adj nevet a menetnek (Name), és kapcsold be az Enabled kapcsolót. A Block oszlopban válaszd ki az induló blokkot, a Depart oszlopban az innen induló vonat irányát. A következő sor a mentett útvonalak alapján kínál célokat. Az Add block új sort ad hozzá. A vonat a mozdony beállított utazósebességét használja.",
-      "Enter a Name and switch on Enabled. Choose the starting Block and set Depart to the direction the train leaves that block. The next row offers destinations based on saved routes. Add block appends a row. The train uses the locomotive’s configured cruising speed.",
-      "Gib unter Name einen Namen ein und schalte Enabled ein. Wähle den Startblock unter Block. Depart gibt die Richtung bei der Abfahrt aus diesem Block an. Die nächste Zeile bietet Ziele anhand der gespeicherten Fahrstraßen an. Add block fügt eine Zeile hinzu. Der Zug fährt mit der eingestellten Reisegeschwindigkeit der Lok."
+      "Írd be az A1 → C1 → A1 nevet. Ez csak felirat. Az útvonalakat az Add route gombbal választod ki. Az Enabled kapcsoló engedélyezi az indítást. A sebességet a Hub az induló mozdony beállításaiból veszi.",
+      "Enter A1 → C1 → A1 as the name. This is just a label. Choose the actual routes with Add route. Leave Enabled on to allow starting. The Hub uses the cruising speed of the locomotive that starts the run.",
+      "Gib A1 → C1 → A1 als Namen ein. Das ist nur die Beschriftung. Die Fahrstraßen wählst du mit Add route. Lass Enabled zum Starten eingeschaltet. Der Hub verwendet die Reisegeschwindigkeit der eingesetzten Lok."
     ],
     [
-      "3. Áthaladás vagy várakozás",
-      "3. Pass through or wait",
-      "3. Durchfahren oder warten"
+      "3. Odaút B1-en át",
+      "3. Outbound via B1",
+      "3. Hinfahrt über B1"
     ],
     [
-      "A Stop / wait mezőben a Pass tervezett megállás nélküli áthaladás. A Fixed wait a Fixed (s) mezőben megadott másodpercekig várakoztat. A Random wait a Min (s) és Max (s) közötti időt választ. A példában B1-ben 10 másodpercet vár a vonat. Ha C1-ben rögtön visszaindulnál, válassz Fixed wait értéket 0 másodperccel. Ilyenkor is megáll az irányváltáshoz.",
-      "In Stop / wait, Pass means no scheduled stop. Fixed wait uses the seconds in Fixed (s). Random wait picks a duration between Min (s) and Max (s). The example waits 10 seconds at B1. To reverse at C1 without a pause, select Fixed wait and enter 0 seconds. The train still stops to change direction.",
-      "Unter Stop / wait bedeutet Pass eine Durchfahrt ohne planmäßigen Halt. Fixed wait verwendet die Sekunden aus Fixed (s). Random wait wählt eine Zeit zwischen Min (s) und Max (s). Im Beispiel wartet der Zug in B1 zehn Sekunden. Für eine sofortige Rückfahrt ab C1 wähle Fixed wait mit 0 Sekunden. Zum Richtungswechsel hält der Zug trotzdem an."
+      "Írd a FROM mezőbe az A1, a TO mezőbe a C1 nevet. A Path oszlopban mindkét sor azonosnak tűnik. A Block path mutatja a különbséget. Az A1 → B1 → C1 sor végén kattints a Select gombra. A másik sor B2-n vinne át.",
+      "Enter A1 in FROM and C1 in TO. Both rows have the same endpoints under Path. Compare Block path and click Select on the A1 → B1 → C1 row. The other route would take you through B2.",
+      "Trage A1 unter FROM und C1 unter TO ein. Unter Path stehen in beiden Zeilen dieselben Endpunkte. Vergleiche Block path und klicke in der Zeile A1 → B1 → C1 auf Select. Die andere Fahrstraße führt über B2."
     ],
     [
-      "4. Egyszeri menet vagy ismétlés",
-      "4. Run once or repeat",
-      "4. Einmal fahren oder wiederholen"
+      "4. Visszaút B2-n át",
+      "4. Return via B2",
+      "4. Rückfahrt über B2"
     ],
     [
-      "Az utolsó blokkban a vonat megáll. Ismétléshez vezesd vissza a kezdőblokkba, majd kattints a Restart Sequence gombra. A példában a 11. sor újra A1. Az ismétlés az első sor várakozását is figyelembe veszi. Ha további blokkot adnál hozzá, előbb töröld az ismétlés sorát. A Save sequence menti a tervet.",
-      "The train stops in the last block. To repeat, end at the starting block and click Restart Sequence. In the example row 11 is A1 again. On restart the train observes the first row’s wait. Remove the restart row before adding more blocks. Save sequence stores the plan.",
-      "Im letzten Block hält der Zug. Für eine Wiederholung muss der letzte Block dem Startblock entsprechen. Im Beispiel ist Zeile 11 wieder A1. Wähle Restart Sequence. Beim Neustart gilt auch die Wartezeit der ersten Zeile. Entferne die Wiederholungszeile, bevor du weitere Blöcke hinzufügst. Save sequence speichert den Plan."
+      "Kattints újra az Add route gombra. A FROM már C1, mert ott ér véget az odaút. Írd be célként az A1-et és válaszd a C1 → B2 → A1 sort. Ha nincs találat, töröld a célszűrőt. Ha így sem látod a kívánt kapcsolatot, ellenőrizd a mentett útvonalakat a Routes ablakban.",
+      "Click Add route again. FROM is locked to C1, where the previous route ends. Enter A1 as the destination and select C1 → B2 → A1. If nothing matches, clear the destination filter. If the route is still missing, check the saved routes under Routes.",
+      "Klicke erneut auf Add route. FROM ist auf C1 festgelegt, denn dort endet die Hinfahrt. Gib A1 als Ziel ein und wähle C1 → B2 → A1. Bleibt die Liste leer, lösche den Zielfilter. Fehlt die Verbindung weiterhin, prüfe die gespeicherten Fahrstraßen unter Routes."
     ],
     [
-      "5. Indítás a megfelelő helyről",
-      "5. Choose where to start",
-      "5. Startpunkt wählen"
+      "5. Állítsd be a várakozásokat",
+      "5. Set the waits",
+      "5. Wartezeiten festlegen"
     ],
     [
-      "A zöld háromszög az első blokkhoz rendelt mozdonnyal indít. Ha máshol áll, a hárompontos menüben válassz indítási módot és mozdonyt. A Start from current block az aktuális blokktól folytatja a tervet. B1 többször szerepel, ezért válaszd ki, melyik előfordulástól induljon. A Go to starting block először az első blokkba vezeti a mozdonyt, majd elkezdi a menetet. Ehhez elérhető út kell a kezdőblokkig.",
-      "The green triangle starts with the locomotive assigned to the first block. If it is elsewhere, use the three-dot menu to choose a mode and locomotive. Start from current block joins the sequence at its present position. B1 appears several times, so choose the intended occurrence. Go to starting block first drives the locomotive to the first block and then starts the sequence. This requires a route to the start.",
-      "Das grüne Dreieck startet mit der Lok im ersten Block. Steht sie woanders, wähle im Dreipunktmenü die Startart und die Lok. Start from current block beginnt am aktuellen Standort. Da B1 mehrfach vorkommt, wähle die passende Zeile. Go to starting block fährt zunächst zum Startblock und beginnt dann die Sequenz. Dafür muss eine Fahrstraße zum Startblock vorhanden sein."
+      "A Before departure mezőben állíts be 15 másodpercet. Az első sor végén, az On arrival · C1 mellett adj meg 10-et. A visszaút végén maradjon 0. Hagyd kikapcsolva a Repeat sequence kapcsolót, így a vonat egyszer járja be a tervet és A1-ben befejezi a menetet. A 0 másodperc itt nem jelent továbbhaladást.",
+      "Set Before departure to 15 seconds. Set On arrival · C1 to 10 seconds on the first route and leave the return at 0. Leave Repeat sequence off. The train runs the plan once and finishes in A1. A final wait of 0 does not mean the train continues past A1.",
+      "Stelle Before departure auf 15 Sekunden und On arrival · C1 in der ersten Zeile auf 10 Sekunden. Am Ende der Rückfahrt bleiben 0 Sekunden. Lass Repeat sequence ausgeschaltet. Der Zug fährt einmal und beendet die Fahrt in A1. Auch bei 0 Sekunden hält er dort an."
     ],
     [
-      "6. A mentés le van tiltva",
-      "6. Save sequence is disabled",
-      "6. Speichern ist gesperrt"
+      "6. Megállás vagy áthaladás?",
+      "6. Stop or pass through?",
+      "6. Halt oder Durchfahrt?"
     ],
     [
-      "A narancssárga üzenetben keresd a sorszámokat és az irányt. A képen az 1–2. sorhoz nincs egybefüggő előremeneti út A1-ből A2-be. Ellenőrizd a Depart mezőt és a Routes alatt mentett útvonalakat. Válassz elérhető következő blokkot. Ha két külön útvonalat kapcsolsz össze, a közös blokkban állíts be megállást. A Pass csak akkor használható, ha egyetlen mentett útvonal lefedi a teljes megállás nélküli szakaszt.",
-      "Read the row numbers and direction in the orange warning. Rows 1–2 have no single forward route from A1 to A2. Check Depart and the saved entries under Routes. Choose a reachable next block. When joining two separate routes, schedule a stop in their shared block. Pass requires a single saved route covering the whole uninterrupted section.",
-      "Prüfe Zeilennummern und Richtung im orangefarbenen Hinweis. Für die Zeilen 1–2 fehlt eine durchgehende Fahrstraße vorwärts von A1 nach A2. Prüfe Depart und die unter Routes gespeicherten Fahrstraßen. Wähle einen erreichbaren Folgeblock. Verbinde zwei getrennte Fahrstraßen mit einem Halt im gemeinsamen Block. Für Pass muss eine einzige Fahrstraße den gesamten Abschnitt ohne Halt abdecken."
+      "A Fixed wait rögzített időt ad meg. A Random wait esetén alsó és felső határt állítasz be, például 5 és 20 másodpercet. A Pass through két sort egyetlen folyamatos menetté kapcsol. Ehhez pontosan egy mentett útvonalnak kell lefednie a két sort együtt, irányváltás nélkül. C1-ben megfordulunk, ezért itt maradjon Fixed wait. A köztes B1-ben nincs tervezett várakozás, de váltóállítás vagy foglaltság miatt megtorpanhat a vonat.",
+      "Fixed wait sets a duration. Random wait takes a minimum and maximum, for example 5 and 20 seconds. Pass through joins two rows into one continuous run. Exactly one saved route must cover the combined path without reversing. Keep Fixed wait at C1 because the train reverses there. B1 has no scheduled wait, but the train may pause for turnouts or a busy section.",
+      "Fixed wait gibt eine feste Dauer vor. Bei Random wait legst du Grenzen fest, etwa 5 und 20 Sekunden. Pass through verbindet zwei Zeilen zu einer Durchfahrt. Dafür muss genau eine gespeicherte Fahrstraße den gesamten Weg ohne Richtungswechsel abdecken. In C1 bleibt wegen der Umkehr Fixed wait eingestellt. In B1 ist kein Aufenthalt geplant. Beim Stellen der Weichen oder vor einem belegten Abschnitt kann der Zug trotzdem kurz halten."
     ],
     [
-      "7. Ha a vonat nem indul",
-      "7. If the train will not start",
-      "7. Wenn der Zug nicht anfährt"
+      "7. Mentsd és ellenőrizd a kártyát",
+      "7. Save and check the card",
+      "7. Speichern und Karte prüfen"
     ],
     [
-      "Ellenőrizd, hogy a menet engedélyezett-e, a mozdony pontosan egy blokkhoz tartozik-e, és nem vezérli-e már másik menet. Precíziós fékezésnél ellenőrizd a kalibrált utazósebességet és a blokkhosszakat is. Ha a menet már fut, a Traffic control → Why waiting? mutatja a várakozás okát. A SwitchMan alatt nézd meg, ki foglalja a váltót.",
-      "Check that the sequence is enabled, the locomotive has exactly one assigned block and another movement is not controlling it. With precision braking, check the calibrated cruising speed and block lengths too. If the sequence is running, look under Traffic control → Why waiting? for the reason. SwitchMan shows who holds a turnout lock.",
-      "Prüfe, ob die Sequenz aktiviert ist, die Lok genau einem Block zugeordnet ist und keine andere Fahrt sie steuert. Prüfe bei Präzisionsbremsung auch die kalibrierte Reisegeschwindigkeit und die Blocklängen. Läuft die Sequenz bereits, zeigt Traffic control → Why waiting? den Wartegrund. SwitchMan zeigt, wer die Weiche reserviert hat."
+      "Kattints a Save gombra, majd a kártya jobb szélén a nyílra. Olvasd össze a két útvonalat és a mellettük szereplő időket. Az IDLE azt jelenti, hogy a terv még nem fut. Indítás előtt ellenőrizd, hogy a 12-es mozdony valóban A1-ben áll, a hozzárendelés helyes, a visszajelzés működik és másik menet nem vezérli.",
+      "Click Save and expand the card with the arrow on the right. Check both paths and their waits. IDLE means the plan is not running. Before starting, verify that locomotive 12 is physically in A1, assigned there, detected correctly and not controlled by another run.",
+      "Klicke auf Save und klappe die Karte rechts mit dem Pfeil auf. Prüfe beide Wege und die Wartezeiten. IDLE bedeutet, dass die Fahrt ruht. Prüfe vor dem Start, ob Lok 12 tatsächlich in A1 steht, dort zugeordnet ist, korrekt erkannt wird und keine andere Fahrt sie steuert."
     ],
     [
-      "8. Menet befejezése",
-      "8. End a sequence",
-      "8. Fahrt beenden"
+      "8. Indulás előtt",
+      "8. Before departure",
+      "8. Vor der Abfahrt"
     ],
     [
-      "A zászló (Finish) a következő blokkban kéri a befejezést. A Stop megszakítja a menetet, ezért a vonat két blokk között is megállhat. Az Abort vészleállítást kér. Újraindítás előtt ellenőrizd a vonat tényleges helyét és a foglaltságjelzést.",
-      "Use the flag (Finish) to request an end at the next block. Stop interrupts the sequence and may leave the train between blocks. Abort requests an emergency stop. Before starting again, check the actual train position and occupancy feedback.",
-      "Die Flagge (Finish) fordert das Fahrtende im nächsten Block an. Stop unterbricht die Fahrt, auch zwischen zwei Blöcken. Abort fordert einen Nothalt an. Prüfe vor dem nächsten Start die tatsächliche Position und die Belegtmeldung."
+      "A zöld háromszögre kattintva elindítod a szekvenciát. A példában a vonat még 15 másodpercig A1-ben marad. A narancssárga WAITING alatt a Waiting before departure szöveg megerősíti, hogy tervezett várakozás zajlik. Nem kell még egyszer indítani vagy kézzel sebességet adni.",
+      "Click the green triangle to start the sequence. In this example the train stays in A1 for 15 seconds. The orange WAITING badge and Waiting before departure message identify a scheduled wait. There is no need to press Start again or set the throttle manually.",
+      "Klicke zum Start auf das grüne Dreieck. Der Zug bleibt zunächst 15 Sekunden in A1. Die orange Markierung WAITING und Waiting before departure zeigen eine geplante Wartezeit. Starte die Fahrt kein zweites Mal und gib nicht von Hand Fahrt."
+    ],
+    [
+      "9. Menet közben",
+      "9. Under way",
+      "9. Unterwegs"
+    ],
+    [
+      "A Running route 1/2 az első kiválasztott útvonalat jelenti. A vonat B1-en áthaladva is az első útvonalon marad. A második akkor kezdődik, amikor C1-ből elindul visszafelé. A zöld sor önmagában nem igazolja, hogy a teljes út szabad.",
+      "Running route 1/2 means the first selected route is active. Passing B1 does not advance this counter. The second route starts when the train leaves C1 on its return. A green row alone does not mean the entire route is clear.",
+      "Running route 1/2 bezeichnet die erste gewählte Fahrstraße. Beim Durchfahren von B1 bleibt der Zähler unverändert. Die zweite beginnt erst mit der Rückfahrt ab C1. Eine grüne Zeile allein bedeutet nicht, dass der gesamte Weg frei ist."
+    ],
+    [
+      "10. Megérkezés C1-be",
+      "10. Arrival in C1",
+      "10. Ankunft in C1"
+    ],
+    [
+      "C1-ben a vonat megáll. A Stopped at C1 · waiting 10 s üzenet a beállított tartózkodást jelzi. A szekvencia még fut. Az irányváltáshoz nem kell kézzel megfordítanod a mozdonyt a vezérlőn.",
+      "At C1 the train stops. Stopped at C1 · waiting 10 s confirms the scheduled dwell. The sequence is still active. You do not need to reverse the locomotive on the throttle.",
+      "In C1 hält der Zug. Stopped at C1 · waiting 10 s bestätigt den geplanten Aufenthalt. Die Sequenz bleibt aktiv. Du musst die Richtung am Fahrregler nicht selbst ändern."
+    ],
+    [
+      "11. Visszaút és befejezés",
+      "11. The return run and how to end it",
+      "11. Rückfahrt und Fahrtende"
+    ],
+    [
+      "A 2/2 jelzésnél a C1 → B2 → A1 sor aktív. Ha korábban fejeznéd be, a zászlóval kérj befejezést a következő blokknál. A négyzet (Stop) megszakítja a menetet, így a vonat két blokk között is maradhat. Az X (Abort) az aktív menetet vészleállítással szakítja meg. Veszély esetén azonnal használd az E-STOP-ot.",
+      "At 2/2 the C1 → B2 → A1 row is active. To finish early, use the flag to request a finish at the next block. The square (Stop) interrupts the run and may leave the train between blocks. The X (Abort) requests an emergency stop for the active movement. In danger use E-STOP immediately.",
+      "Bei 2/2 ist C1 → B2 → A1 aktiv. Mit der Fahne forderst du ein vorzeitiges Ende am nächsten Block an. Das Quadrat (Stop) unterbricht die Fahrt, auch zwischen Blöcken. Das X (Abort) fordert für die aktive Fahrt einen Nothalt an. Bei Gefahr sofort E-STOP verwenden."
+    ],
+    [
+      "12. Visszaérkezés A1-be",
+      "12. Back in A1",
+      "12. Zurück in A1"
+    ],
+    [
+      "A COMPLETED állapot lezárt menetet jelent. Ismétléshez nyisd meg a tervet a ceruzával, és kapcsold be a Repeat sequence lehetőséget. Ez akkor érhető el, ha az utolsó útvonal célja az első indulóblokk. Ha új sort adnál hozzá, előbb kapcsold ki az ismétlést.",
+      "COMPLETED means the run has ended. To repeat, edit the plan with the pencil and enable Repeat sequence. This is available when the last route ends where the first one starts. Turn off repeat before adding another route.",
+      "COMPLETED bedeutet, dass die Fahrt beendet ist. Öffne den Plan mit dem Stift und aktiviere für Wiederholungen Repeat sequence. Dafür muss die letzte Fahrstraße am ersten Startblock enden. Schalte die Wiederholung vor dem Hinzufügen weiterer Zeilen aus."
+    ],
+    [
+      "Egy kör vagy ismétlés?",
+      "One lap or repeat?",
+      "Einmal oder wiederholt?"
+    ],
+    [
+      "Csak sikeres egyszeri próba után kapcsold be az ismétlést. A visszatéréskor a szerelvénynek teljesen el kell férnie A1-ben, és a következő induláshoz is szabad útra lesz szüksége.",
+      "Try one successful lap before enabling repeat. The whole train must fit in A1 when it returns, and the next departure still needs clearance.",
+      "Teste zuerst einen vollständigen Durchlauf. Bei der Rückkehr muss der ganze Zug in A1 passen. Für die nächste Abfahrt braucht er erneut die Freigabe."
+    ],
+    [
+      "Másik indulási hely",
+      "Other ways to start",
+      "Andere Startmöglichkeiten"
+    ],
+    [
+      "A hárompontos menüben a Start from current block akkor hasznos, ha a mozdony már egy olyan blokkban áll, ahonnan folytatható a terv. A Go to starting block előbb az első blokkba viszi a mozdonyt. Ehhez a jelenlegi helyéről mentett útvonalnak kell vezetnie a kezdőblokkba.",
+      "Open the three dots. Use Start from current block when the locomotive is already at a point where the plan can continue. Go to starting block first drives it to the beginning. This requires a saved route from the current block to the start.",
+      "Öffne das Dreipunktmenü. Start from current block eignet sich, wenn die Lok bereits an einem möglichen Einstieg steht. Go to starting block fährt sie zuerst zum Startblock. Dafür muss eine gespeicherte Fahrstraße dorthin führen."
+    ],
+    [
+      "Ha egy blokk többször szerepel",
+      "When a block appears more than once",
+      "Wenn ein Block mehrfach vorkommt"
+    ],
+    [
+      "Válaszd ki a mozdonyt, majd a Start at sequence step mezőben nézd meg a sorszámot és a következő célt. Ha A1-ből egyszer C1, később C2 következik, a kívánt folytatás szerint válassz. Csak azután nyomd meg a Start gombot, hogy a tényleges helyet és irányt ellenőrizted.",
+      "Select the locomotive, then check the step number and next destination under Start at sequence step. If one visit to A1 leads to C1 and another to C2, choose the intended continuation. Check the actual position and direction before pressing Start.",
+      "Wähle die Lok und prüfe unter Start at sequence step die Nummer und das nächste Ziel. Führt eine Abfahrt ab A1 nach C1 und eine spätere nach C2, wähle die gewünschte Fortsetzung. Prüfe vor Start den tatsächlichen Standort und die Richtung."
+    ],
+    [
+      "Odamenet az első blokkhoz",
+      "Approach the starting block",
+      "Anfahrt zum Startblock"
+    ],
+    [
+      "Ha a vonat a terven kívül áll, a Go to starting block ablakban válaszd ki az odamenetre alkalmas mozdonyt. A Start már vonatmozgást kér. A Hub először A1-be vezeti a vonatot, majd az ott megadott indulási várakozás után kezdi az első útvonalat.",
+      "If the train is outside the plan, choose an eligible locomotive under Go to starting block. Start requests train movement immediately. The Hub drives the train to A1 first, then applies the departure wait before running the first route.",
+      "Steht der Zug außerhalb der Sequenz, wähle unter Go to starting block eine geeignete Lok. Start fordert bereits eine Fahrt an. Der Hub fährt zuerst nach A1 und wartet dort die eingestellte Abfahrtszeit ab, bevor die erste Fahrstraße beginnt."
+    ],
+    [
+      "Miért nem menthető az áthaladás?",
+      "Why is Save disabled for Pass through?",
+      "Warum ist Save bei Durchfahrt gesperrt?"
+    ],
+    [
+      "A példában C1-nél áthaladást választottunk, de ugyanott irányt is váltunk. Állítsd vissza a C1 érkezési sorát Fixed wait módra és írd be a 10 másodpercet. Ha egyenes továbbhaladásnál sem működik az összekapcsolás, válaszd ki egyben a teljes utat, vagy tervezz megállást a két útvonal közös blokkjába.",
+      "Here we chose Pass through at C1, where the train must reverse. Set the C1 arrival back to Fixed wait and enter 10 seconds. If joining fails even without reversing, select the entire path as one route or schedule a stop at the shared block.",
+      "Hier wurde in C1 eine Durchfahrt gewählt, obwohl der Zug dort die Richtung wechseln muss. Stelle die Ankunft in C1 auf Fixed wait zurück und gib 10 Sekunden ein. Falls die Verbindung auch ohne Richtungswechsel scheitert, wähle den gesamten Weg als eine Fahrstraße oder plane einen Halt im gemeinsamen Block ein."
+    ],
+    [
+      "Hiba · Nem indul el",
+      "Troubleshooting · Start blocked",
+      "Fehlersuche · Start gesperrt"
+    ],
+    [
+      "A képen a Hub nem ismeri A1 érzékelőjének állapotát. Az UNKNOWN nem jelent szabad blokkot. Ellenőrizd az érzékelő címét, a visszajelző kapcsolatot és a mozdony hozzárendelését. Ha precíziós fékezést használsz, mindkét irányban ellenőrizd a betanított utazósebességet és a blokkhosszakat is.",
+      "The Hub has no reading for A1. UNKNOWN does not mean clear. Check the detector address, feedback connection and locomotive assignment. With precision braking, also check the block lengths and calibration at cruising speed for both directions.",
+      "Dem Hub fehlt die Rückmeldung für A1. UNKNOWN bedeutet nicht frei. Prüfe Melderadresse, Rückmeldeverbindung und Lokzuordnung. Prüfe bei Präzisionsbremsung auch die Blocklängen und die Kalibrierung bei Reisegeschwindigkeit für beide Richtungen."
+    ],
+    [
+      "Figyelem · Váratlan foglaltság",
+      "Warning · Unexpected occupancy",
+      "Achtung · Unerwartete Belegung"
+    ],
+    [
+      "A szimulációban a C1 jelzését túl korán adtuk meg. Hiába szerepel C1 a tervben, a Hub még nem engedélyezte a belépést. Ilyenkor vészleállítás történhet. Ellenőrizd a vonatok valódi helyét, a váltókat és az érzékelők sorrendjét. Ne kapcsold át kézzel a jelzést a továbbhaladás kikényszerítéséhez.",
+      "In the simulation we reported C1 too early. Although C1 is on the plan, entry had not yet been granted. This can trigger an emergency stop. Check actual train positions, turnout settings and the order of detector events. Never toggle a detector to force the run to advance.",
+      "In der Simulation wurde C1 zu früh belegt gemeldet. C1 steht zwar im Plan, die Einfahrt war aber noch nicht freigegeben. Das kann einen Nothalt auslösen. Prüfe die tatsächlichen Zugpositionen, die Weichen und die Reihenfolge der Meldungen. Erzwinge die Weiterfahrt nicht durch manuelles Umschalten eines Melders."
     ]
   ],
   [
     [
-      "docs/images/sequence-list.png",
+      "docs/images/seq-open.png",
       [
-        "Az ENABLED a bekapcsolt menetek számát mutatja. A kék kettős nyíl ismétlődő menetet jelöl.",
-        "ENABLED counts enabled sequences. The blue double arrow marks a repeating sequence.",
-        "ENABLED zählt die aktivierten Sequenzen. Der blaue Doppelpfeil kennzeichnet eine Wiederholung."
+        "A Sequential melletti szám a mentett szekvenciák száma. A New új tervet nyit.",
+        "The number beside Sequential counts saved sequences. New opens a blank plan.",
+        "Die Zahl neben Sequential zeigt die gespeicherten Sequenzen. New öffnet einen leeren Plan."
       ],
-      460,
-      289
+      640,
+      581
     ],
     [
-      "docs/images/sequence-editor.png",
+      "docs/images/seq-new.png",
       [
-        "A1 és B1 után előre indulunk. C1-be még előre érkezünk, de a 3. sorban már Reverse kell a B2 felé induláshoz.",
-        "Leave A1 and B1 in Forward. The train still enters C1 in Forward, but row 3 needs Reverse to leave for B2.",
-        "Ab A1 und B1 gilt Forward. Der Zug erreicht C1 noch vorwärts. In Zeile 3 steht bereits Reverse für die Abfahrt nach B2."
+        "Az Add route balra lent nyitja meg az útvonalválasztót.",
+        "Add route at the bottom left opens the route picker.",
+        "Add route unten links öffnet die Fahrstraßenauswahl."
       ],
-      1049,
-      720
+      1680,
+      1168
     ],
     [
-      "docs/images/sequence-wait.png",
+      "docs/images/seq-pick.png",
       [
-        "A 2. sorban a Fixed wait aktív. A Min és Max csak véletlen várakozásnál szerkeszthető.",
-        "Row 2 uses Fixed wait. Min and Max are editable only for Random wait.",
-        "In Zeile 2 ist Fixed wait aktiv. Min und Max lassen sich nur bei Random wait ändern."
+        "A blokksor alatt a szakaszok és a szükséges váltóállások segítenek megkülönböztetni a változatokat.",
+        "Compare the sections and turnout settings below each block path if the block names alone look alike.",
+        "Unter der Blockfolge helfen die Abschnitte und Weichenstellungen, ähnliche Fahrstraßen zu unterscheiden."
       ],
-      680,
-      225
-    ],
-    null,
-    [
-      "docs/images/sequence-modes.png",
-      [
-        "B1-ből C1 felé a 2. sort válaszd. A 6. sorból ugyanonnan C2 felé indulnál.",
-        "Choose row 2 to leave B1 for C1. Row 6 leaves the same block for C2.",
-        "Für B1 → C1 wähle Zeile 2. In Zeile 6 geht es von B1 nach C2."
-      ],
-      620,
-      174
+      1920,
+      598
     ],
     [
-      "docs/images/sequence-warning.png",
+      "docs/images/seq-return.png",
       [
-        "A Reachable block mezőben válassz új célt. Az útvonalhiba önmagában nem jelent foglaltságot.",
-        "Pick a new destination in Reachable block. This route warning alone does not indicate occupancy.",
-        "Wähle unter Reachable block ein neues Ziel. Der Hinweis allein bedeutet keine Gleisbelegung."
+        "A visszaút irányát a kiválasztott útvonal adja. A példában a REVERSE jelölés narancssárga.",
+        "The selected route determines direction. The return route has an orange REVERSE badge.",
+        "Die gewählte Fahrstraße bestimmt die Richtung. Hier trägt die Rückfahrt das orangefarbene Kennzeichen REVERSE."
       ],
-      1049,
-      454
+      1920,
+      598
     ],
-    null,
-    null
+    [
+      "docs/images/seq-editor.png",
+      [
+        "A cím alatt a Path mutatja a teljes blokksort. Csak az utolsó útvonal cserélhető a ceruzával vagy törölhető a kukával. Korábbi módosításhoz haladj visszafelé.",
+        "Path shows every block. The pencil replaces the last route and the bin removes it. To change an earlier route, remove later ones first.",
+        "Path zeigt alle Blöcke. Der Stift ersetzt die letzte Fahrstraße, der Papierkorb entfernt sie. Für eine frühere Änderung entferne zuerst die nachfolgenden Zeilen."
+      ],
+      1680,
+      1168
+    ],
+    [
+      "docs/images/seq-waits.png",
+      [
+        "A várakozási módot az érkezési sorban válaszd ki. Irányváltáshoz a 0 másodperces fix megállás is használható.",
+        "Choose the wait type on the arrival row. A fixed stop of 0 seconds also allows a reversal.",
+        "Wähle die Warteart bei der Ankunft. Auch ein fester Halt von 0 Sekunden erlaubt einen Richtungswechsel."
+      ],
+      723,
+      560
+    ],
+    [
+      "docs/images/seq-details.png",
+      [
+        "A zöld háromszög az első blokkból indít. A lila ceruza a mentett tervet nyitja meg.",
+        "The green triangle starts from the first block. The purple pencil opens the saved plan.",
+        "Das grüne Dreieck startet im ersten Block. Der violette Stift öffnet den gespeicherten Plan."
+      ],
+      646,
+      832
+    ],
+    [
+      "docs/images/seq-waiting.png",
+      [
+        "A kiemelt Start · A1 sorhoz tartozik a 15 másodperc.",
+        "The 15 seconds belong to the highlighted Start · A1 row.",
+        "Die 15 Sekunden gehören zur hervorgehobenen Zeile Start · A1."
+      ],
+      646,
+      832
+    ],
+    [
+      "docs/images/seq-running.png",
+      [
+        "A szimulációban az első útvonal aktív. A kártyán a teljes A1 → B1 → C1 sor kiemelt.",
+        "In the simulation the entire A1 → B1 → C1 row is highlighted while the first route runs.",
+        "In der Simulation ist während der ersten Fahrt die ganze Zeile A1 → B1 → C1 markiert."
+      ],
+      646,
+      832
+    ],
+    [
+      "docs/images/seq-arrival.png",
+      [
+        "A narancssárga C1 és a kártya alján látható üzenet együtt mutatja, hol és miért áll a vonat.",
+        "The orange C1 and the message below explain where and why the train is stopped.",
+        "Das orange C1 und die Meldung unten zeigen, wo und warum der Zug steht."
+      ],
+      646,
+      832
+    ],
+    [
+      "docs/images/seq-back.png",
+      [
+        "A zászló, a négyzet és az X a három ponttól jobbra van. A felső Stop All és Abort All több menetet érinthet.",
+        "The flag, square and X are to the right of the three dots. Stop All and Abort All above can affect multiple runs.",
+        "Fahne, Quadrat und X stehen rechts neben den drei Punkten. Stop All und Abort All oben können mehrere Fahrten betreffen."
+      ],
+      646,
+      832
+    ],
+    [
+      "docs/images/seq-complete.png",
+      [
+        "Az egyszeri szimulált menet A1-ben ért véget. A terv megmarad a következő indításhoz.",
+        "The simulated single run ended in A1. The plan stays available for the next run.",
+        "Die simulierte Einzelfahrt endete in A1. Der Plan bleibt für die nächste Fahrt gespeichert."
+      ],
+      646,
+      832
+    ],
+    [
+      "docs/images/seq-repeat.png",
+      [
+        "Bekapcsolt ismétlésnél az Add route gomb inaktív.",
+        "Add route is disabled while repeat is on.",
+        "Bei aktiver Wiederholung ist Add route deaktiviert."
+      ],
+      763,
+      122
+    ],
+    [
+      "docs/images/seq-options.png",
+      [
+        "A három pont a zöld indítógomb mellett van. Az első lehetőség a tervbe kapcsolódik be, a második odavezet a kezdőponthoz.",
+        "The menu beside Play offers either joining the plan or driving to its start.",
+        "Das Menü neben dem Startknopf bietet den Einstieg in die Sequenz oder die Anfahrt zum Startblock."
+      ],
+      864,
+      632
+    ],
+    [
+      "docs/images/seq-from.png",
+      [
+        "A példában a 12-es mozdony A1-ben van. Az első lépés C1-be vezet.",
+        "Locomotive 12 is in A1. Step 1 leads to C1.",
+        "Lok 12 steht in A1. Schritt 1 führt nach C1."
+      ],
+      608,
+      659
+    ],
+    [
+      "docs/images/seq-approach.png",
+      [
+        "Indítás előtt ellenőrizd az odamenetet is. A Cancel bezárja az ablakot.",
+        "Check the approach too before starting. Cancel closes the dialog.",
+        "Prüfe vor dem Start auch die Anfahrt. Cancel schließt den Dialog."
+      ],
+      608,
+      445
+    ],
+    [
+      "docs/images/seq-pass.png",
+      [
+        "A figyelmeztetés megnevezi a hibás blokkot. Itt a menet tervén kell változtatni.",
+        "The warning names C1. Correct the plan before saving.",
+        "Die Warnung nennt C1. Korrigiere den Plan vor dem Speichern."
+      ],
+      1680,
+      1168
+    ],
+    [
+      "docs/images/seq-blocked.png",
+      [
+        "A #1001 ebben a példában az induló blokk érzékelője. A saját pályádon más lehet a cím.",
+        "Here #1001 is the starting block sensor. Your detector address may differ.",
+        "Hier ist #1001 der Melder des Startblocks. Auf deiner Anlage kann die Adresse abweichen."
+      ],
+      704,
+      493
+    ],
+    [
+      "docs/images/seq-fault.png",
+      [
+        "Az Acknowledge nyugtázza az üzenetet. A vészleállítás feloldása előtt keresd meg az okot.",
+        "Acknowledge dismisses the message. Resolve the cause before releasing the emergency stop.",
+        "Acknowledge bestätigt die Meldung. Beseitige die Ursache, bevor du den Nothalt aufhebst."
+      ],
+      704,
+      867
+    ]
   ]
 ];

@@ -1,0 +1,37 @@
+.brake-demo {margin:1rem 0 1.5rem;padding:clamp(10px,2vw,20px);background:#142331;color:#edf6ff;border-radius:14px;color-scheme:dark;font-size:1rem;line-height:1.45}
+.brake-demo :is(button,select){font:inherit;font-weight:600;background:#20384e;border:1px solid #67859e;color:#f1f8ff;padding:7px 12px;border-radius:8px;cursor:pointer}
+.brake-demo :is(button,select):hover{border-color:white}
+.brake-demo button:is([aria-pressed=true],.br-controls button:first-child){background:#a1e5ff;color:#102637}
+.brake-demo button:disabled{opacity:.55;cursor:default}
+.brake-demo :focus-visible{outline:3px solid #ffca88;outline-offset:2px}
+.brake-demo :is(.br-controls,.br-cases,.br-key,.br-stats){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.brake-demo .br-stats{margin-top:16px;justify-content:space-between;font-variant-numeric:tabular-nums;gap:4px}
+.brake-demo .br-stats strong{color:#70e1c2}
+.brake-demo svg{display:block;width:100%;margin:5px auto;font:600 21px system-ui}
+.brake-demo .br-key{justify-content:space-between;font-size:.94em}
+.brake-demo .br-key span:first-child{color:#7edaff}
+.brake-demo .br-key span:last-child{color:#ffcb7b}
+.brake-demo input{accent-color:#7edaff;width:100%;margin:0;cursor:pointer;min-width:0;height:26px}
+.brake-demo .br-time{display:block;margin:4px 0 10px;height:30px}
+.brake-demo .br-controls button{min-width:8rem}
+.brake-demo output{display:block;margin:14px 0;background:#20394e;border-left:3px solid #70e1c2;padding:10px 12px;border-radius:6px;min-height:4.4em;font-variant-numeric:tabular-nums}
+.brake-demo.br-warning output{color:#ffe1e7;background:#482833;border-color:#ff8492}
+.brake-demo.br-warning .br-stats strong{color:#ff97a3}
+.brake-demo .br-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+.brake-demo .br-field:not([hidden]){display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center;gap:3px;font-size:.94em}
+.brake-demo .br-field strong{color:#a1e5ff}
+.brake-demo .br-field input{grid-column:1/-1}
+.brake-demo .br-field select{max-width:100%;min-width:0;grid-column:1/-1;padding:5px}
+.brake-demo .br-field:last-child strong{color:#ffcb7b}
+.brake-demo .br-field:last-child input{accent-color:#ffcb7b}
+.brake-demo .br-note{color:#c1d6e8;font-size:.9em;margin-top:12px}
+@media(max-width:680px){
+  .brake-demo{font-size:.875rem}
+  .brake-demo svg{font-size:26px}
+  .brake-demo .br-fields{grid-template-columns:1fr;gap:5px}
+  .brake-demo .br-cases{display:grid;grid-template-columns:1fr 1fr}
+  .brake-demo .br-controls{gap:4px}
+  .brake-demo button{min-width:0;padding:8px 4px;font-size:.95em}
+  .brake-demo .br-controls button{min-width:0;flex:auto}
+  .brake-demo output{min-height:6em}
+}

@@ -10,7 +10,7 @@ Export an existing workspace to ZIP first. The down arrow exports and the up arr
 
 ## Connect A1 and B1
 
-Press E to edit. Under + → Railway elements place two Block elements and name them A1 and B1. Join the ends of the Straight pieces. Add a Direction marker for the track reference and Track end at a dead end. Select a misplaced piece and press R to rotate it.
+Press E to edit. Under + → Railway elements place two Block elements and name them A1 and B1. Join the ends of the Straight pieces. Use exactly one Direction marker across the entire layout for the track reference and Track end at a dead end. Select a misplaced piece and press R to rotate it.
 
 ![Crossing is a rail crossing. Level crossing is a road crossing. Neither replaces a turnout.](images/help-picker.png)
 

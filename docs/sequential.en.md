@@ -1,45 +1,117 @@
-# Sequential movement
+Sequential movement
 
-A sequence sets the departure direction and stops for each block. Follow the first four rows of the example, A1 → B1 → C1 → B2. The train reverses at C1 and returns on a different track.
+Take the Szergej from A1 to C1 via B1, wait 10 seconds, then return to A1 via B2. Choose two routes. B1 and B2 are already part of those routes and need no rows of their own.
 
-## 1. Create or edit a sequence
+## 1. Open the sequence editor
 
-Open Movements → Sequential on the right. Select New or use the purple pencil to edit a saved sequence. Expand the card with the chevron to review stops. IDLE means the sequence is not running. The green triangle requests a start.
+In the Automation panel on the right, open Movements → Sequential and choose New. Use Quick Route for a single trip. Save a sequence to run the same plan again, schedule a stop or return on another track.
 
-![ENABLED counts enabled sequences. The blue double arrow marks a repeating sequence.](images/sequence-list.png)
+![The number beside Sequential counts saved sequences. New opens a blank plan.](images/seq-open.png)
 
-## 2. Build the block list
+## 2. Name the run
 
-Enter a Name and switch on Enabled. Choose the starting Block and set Depart to the direction the train leaves that block. The next row offers destinations based on saved routes. Add block appends a row. The train uses the locomotive’s configured cruising speed.
+Enter A1 → C1 → A1 as the name. This is just a label. Choose the actual routes with Add route. Leave Enabled on to allow starting. The Hub uses the cruising speed of the locomotive that starts the run.
 
-![Leave A1 and B1 in Forward. The train still enters C1 in Forward, but row 3 needs Reverse to leave for B2.](images/sequence-editor.png)
+![Add route at the bottom left opens the route picker.](images/seq-new.png)
 
-## 3. Pass through or wait
+## 3. Outbound via B1
 
-In Stop / wait, Pass means no scheduled stop. Fixed wait uses the seconds in Fixed (s). Random wait picks a duration between Min (s) and Max (s). The example waits 10 seconds at B1. To reverse at C1 without a pause, select Fixed wait and enter 0 seconds. The train still stops to change direction.
+Enter A1 in FROM and C1 in TO. Both rows have the same endpoints under Path. Compare Block path and click Select on the A1 → B1 → C1 row. The other route would take you through B2.
 
-![Row 2 uses Fixed wait. Min and Max are editable only for Random wait.](images/sequence-wait.png)
+![Compare the sections and turnout settings below each block path if the block names alone look alike.](images/seq-pick.png)
 
-## 4. Run once or repeat
+## 4. Return via B2
 
-The train stops in the last block. To repeat, end at the starting block and click Restart Sequence. In the example row 11 is A1 again. On restart the train observes the first row’s wait. Remove the restart row before adding more blocks. Save sequence stores the plan.
+Click Add route again. FROM is locked to C1, where the previous route ends. Enter A1 as the destination and select C1 → B2 → A1. If nothing matches, clear the destination filter. If the route is still missing, check the saved routes under Routes.
 
-## 5. Choose where to start
+![The selected route determines direction. The return route has an orange REVERSE badge.](images/seq-return.png)
 
-The green triangle starts with the locomotive assigned to the first block. If it is elsewhere, use the three-dot menu to choose a mode and locomotive. Start from current block joins the sequence at its present position. B1 appears several times, so choose the intended occurrence. Go to starting block first drives the locomotive to the first block and then starts the sequence. This requires a route to the start.
+## 5. Set the waits
 
-![Choose row 2 to leave B1 for C1. Row 6 leaves the same block for C2.](images/sequence-modes.png)
+Set Before departure to 15 seconds. Set On arrival · C1 to 10 seconds on the first route and leave the return at 0. Leave Repeat sequence off. The train runs the plan once and finishes in A1. A final wait of 0 does not mean the train continues past A1.
 
-## 6. Save sequence is disabled
+![Path shows every block. The pencil replaces the last route and the bin removes it. To change an earlier route, remove later ones first.](images/seq-editor.png)
 
-Read the row numbers and direction in the orange warning. Rows 1–2 have no single forward route from A1 to A2. Check Depart and the saved entries under Routes. Choose a reachable next block. When joining two separate routes, schedule a stop in their shared block. Pass requires a single saved route covering the whole uninterrupted section.
+## 6. Stop or pass through?
 
-![Pick a new destination in Reachable block. This route warning alone does not indicate occupancy.](images/sequence-warning.png)
+Fixed wait sets a duration. Random wait takes a minimum and maximum, for example 5 and 20 seconds. Pass through joins two rows into one continuous run. Exactly one saved route must cover the combined path without reversing. Keep Fixed wait at C1 because the train reverses there. B1 has no scheduled wait, but the train may pause for turnouts or a busy section.
 
-## 7. If the train will not start
+![Choose the wait type on the arrival row. A fixed stop of 0 seconds also allows a reversal.](images/seq-waits.png)
 
-Check that the sequence is enabled, the locomotive has exactly one assigned block and another movement is not controlling it. With precision braking, check the calibrated cruising speed and block lengths too. If the sequence is running, look under Traffic control → Why waiting? for the reason. SwitchMan shows who holds a turnout lock.
+## 7. Save and check the card
 
-## 8. End a sequence
+Click Save and expand the card with the arrow on the right. Check both paths and their waits. IDLE means the plan is not running. Before starting, verify that locomotive 12 is physically in A1, assigned there, detected correctly and not controlled by another run.
 
-Use the flag (Finish) to request an end at the next block. Stop interrupts the sequence and may leave the train between blocks. Abort requests an emergency stop. Before starting again, check the actual train position and occupancy feedback.
+![The green triangle starts from the first block. The purple pencil opens the saved plan.](images/seq-details.png)
+
+## 8. Before departure
+
+Click the green triangle to start the sequence. In this example the train stays in A1 for 15 seconds. The orange WAITING badge and Waiting before departure message identify a scheduled wait. There is no need to press Start again or set the throttle manually.
+
+![The 15 seconds belong to the highlighted Start · A1 row.](images/seq-waiting.png)
+
+## 9. Under way
+
+Running route 1/2 means the first selected route is active. Passing B1 does not advance this counter. The second route starts when the train leaves C1 on its return. A green row alone does not mean the entire route is clear.
+
+![In the simulation the entire A1 → B1 → C1 row is highlighted while the first route runs.](images/seq-running.png)
+
+## 10. Arrival in C1
+
+At C1 the train stops. Stopped at C1 · waiting 10 s confirms the scheduled dwell. The sequence is still active. You do not need to reverse the locomotive on the throttle.
+
+![The orange C1 and the message below explain where and why the train is stopped.](images/seq-arrival.png)
+
+## 11. The return run and how to end it
+
+At 2/2 the C1 → B2 → A1 row is active. To finish early, use the flag to request a finish at the next block. The square (Stop) interrupts the run and may leave the train between blocks. The X (Abort) requests an emergency stop for the active movement. In danger use E-STOP immediately.
+
+![The flag, square and X are to the right of the three dots. Stop All and Abort All above can affect multiple runs.](images/seq-back.png)
+
+## 12. Back in A1
+
+COMPLETED means the run has ended. To repeat, edit the plan with the pencil and enable Repeat sequence. This is available when the last route ends where the first one starts. Turn off repeat before adding another route.
+
+![The simulated single run ended in A1. The plan stays available for the next run.](images/seq-complete.png)
+
+## One lap or repeat?
+
+Try one successful lap before enabling repeat. The whole train must fit in A1 when it returns, and the next departure still needs clearance.
+
+![Add route is disabled while repeat is on.](images/seq-repeat.png)
+
+## Other ways to start
+
+Open the three dots. Use Start from current block when the locomotive is already at a point where the plan can continue. Go to starting block first drives it to the beginning. This requires a saved route from the current block to the start.
+
+![The menu beside Play offers either joining the plan or driving to its start.](images/seq-options.png)
+
+## When a block appears more than once
+
+Select the locomotive, then check the step number and next destination under Start at sequence step. If one visit to A1 leads to C1 and another to C2, choose the intended continuation. Check the actual position and direction before pressing Start.
+
+![Locomotive 12 is in A1. Step 1 leads to C1.](images/seq-from.png)
+
+## Approach the starting block
+
+If the train is outside the plan, choose an eligible locomotive under Go to starting block. Start requests train movement immediately. The Hub drives the train to A1 first, then applies the departure wait before running the first route.
+
+![Check the approach too before starting. Cancel closes the dialog.](images/seq-approach.png)
+
+## Why is Save disabled for Pass through?
+
+Here we chose Pass through at C1, where the train must reverse. Set the C1 arrival back to Fixed wait and enter 10 seconds. If joining fails even without reversing, select the entire path as one route or schedule a stop at the shared block.
+
+![The warning names C1. Correct the plan before saving.](images/seq-pass.png)
+
+## Troubleshooting · Start blocked
+
+The Hub has no reading for A1. UNKNOWN does not mean clear. Check the detector address, feedback connection and locomotive assignment. With precision braking, also check the block lengths and calibration at cruising speed for both directions.
+
+![Here #1001 is the starting block sensor. Your detector address may differ.](images/seq-blocked.png)
+
+## Warning · Unexpected occupancy
+
+In the simulation we reported C1 too early. Although C1 is on the plan, entry had not yet been granted. This can trigger an emergency stop. Check actual train positions, turnout settings and the order of detector events. Never toggle a detector to force the run to advance.
+
+![Acknowledge dismisses the message. Resolve the cause before releasing the emergency stop.](images/seq-fault.png)

@@ -7,9 +7,9 @@ const quickRoute = [
     "Quick Route – Halbautomatische Fahrt"
   ],
   [
-    "Te választod ki a célblokkot, a Hub kezeli a váltókat, vezeti a vonatot és megállítja a célban.",
-    "Choose a destination block. The Hub handles the turnouts, drives the train and stops it at the destination.",
-    "Du wählst den Zielblock. Der Hub stellt die Weichen, steuert den Zug und hält ihn im Zielblock an."
+    "Te választod ki a célblokkot. A Quick Route automatikusan keres hozzá szabad útvonalat, kezeli a váltókat, és megállítja a vonatot a célban.",
+    "Choose a destination block. Quick Route automatically looks for a clear route, sets the turnouts and stops the train at the destination.",
+    "Du wählst den Zielblock. Quick Route sucht automatisch einen freien Fahrweg, stellt die Weichen und hält den Zug im Zielblock an."
   ],
   [
     [
@@ -41,6 +41,56 @@ const quickRoute = [
       "A zöld keret még nem jelent lefoglalt útvonalat. A Hub szakaszonként ellenőrzi, hogy szabad-e az út, és lefoglalja, majd beállítja a szükséges váltókat. Ha a következő szakasz foglalt, a vonat vár. Amikor szabad az út, a vonat a mozdonyhoz beállított utazósebességgel (Cruising Speed) halad, majd megáll a célblokkban.",
       "A green outline does not mean the route is reserved. The Hub checks each section for clearance, reserves the required turnouts and sets them. If the next section is occupied, the train waits. When the way is clear, the train runs at the locomotive’s configured Cruising Speed and stops in the destination block.",
       "Ein grüner Rahmen bedeutet noch keine reservierte Fahrstraße. Der Hub prüft abschnittsweise, ob der Fahrweg frei ist, reserviert die benötigten Weichen und stellt sie. Ist der nächste Abschnitt belegt, wartet der Zug. Bei freier Strecke fährt er mit der für die Lok eingestellten Reisegeschwindigkeit (Cruising Speed) und hält im Zielblock an."
+    ],
+    [
+      "4. Miért vár a vonat?",
+      "4. Why is the train waiting?",
+      "4. Warum wartet der Zug?"
+    ],
+    [
+      "A jobb oldali vágólapikonra kattintva nyisd meg a TaskMan panelt. A QR jelzi a félautomata menetet. A képen a 12-es mozdony célja C1, de egyelőre csak A1 és B1 között kapott engedélyt. A SwitchMan megmutatja, ki foglalja a váltókat. A Why waiting? sorban az S6.2 visszajelzést várja a Hub.",
+      "Click the clipboard icon on the right to open TaskMan. QR identifies the semi-automatic run. Locomotive 12 is bound for C1, but has only been cleared from A1 to B1 so far. SwitchMan shows who holds the turnouts. The Why waiting? line says the Hub expects feedback from S6.2.",
+      "Klicke rechts auf das Klemmbrett, um TaskMan zu öffnen. QR kennzeichnet die halbautomatische Fahrt. Lok 12 soll nach C1, hat aber zunächst nur die Freigabe von A1 bis B1. SwitchMan zeigt, wer die Weichen reserviert hat. Unter Why waiting? steht die erwartete Rückmeldung S6.2."
+    ],
+    [
+      "5. Melyik útvonalat választja a Quick Route?",
+      "5. Which route does Quick Route choose?",
+      "5. Welchen Weg wählt Quick Route?"
+    ],
+    [
+      "A1-ből C1-be B1-en és B2-n át is eljuthatsz. Ha B1 foglalt, de a B2 felé vezető út szabad és használható, a Hub B2 felé küldi a vonatot. Ha egyik út sem teljesen szabad, az első jelöltet adja át az indítási ellenőrzésnek. A vonat csak az engedélyezett szakaszon haladhat, így akár már induláskor várnia kell.",
+      "From A1 the train can reach C1 via B1 or B2. If B1 is occupied and the route via B2 is clear and usable, the Hub sends the train via B2. If no route is completely clear, the Hub submits the first candidate for departure checks. The train can only move on authorised sections, so it may have to wait before departure.",
+      "Von A1 aus erreicht der Zug C1 über B1 oder B2. Ist B1 belegt und der Weg über B2 frei und nutzbar, fährt der Zug über B2. Ist kein Weg vollständig frei, prüft der Hub den ersten Kandidaten für den Start. Der Zug darf nur auf freigegebenen Abschnitten fahren und muss deshalb unter Umständen schon vor der Abfahrt warten."
+    ],
+    [
+      "Hogyan dől el a sorrend?",
+      "How are routes ranked?",
+      "Wie wird die Reihenfolge bestimmt?"
+    ],
+    [
+      "A Hub a használható útvonalak közül a legkisebb pontszámút választja. Két szomszédos blokk közötti áthaladás 100 pont, minden előírt váltóállás további 1 pont. A példában mindkét út 202 pontos, mert két blokkátmenet és két váltóállás kell hozzá. Döntetlennél az Előre (Forward) megelőzi a Hátra (Reverse) irányt. Ha az irány is azonos, a jelöltek listájában előrébb álló út nyer.",
+      "The Hub chooses the lowest score among eligible routes. Each transition between adjacent blocks costs 100 points and each required turnout setting adds 1 point. Both routes in the example score 202 for two transitions and two turnout settings. Forward wins a tie over Reverse. If the directions also match, the first route in the candidate list wins.",
+      "Der Hub wählt unter den nutzbaren Fahrwegen den mit der niedrigsten Punktzahl. Jeder Übergang zwischen benachbarten Blöcken zählt 100 Punkte, jede erforderliche Weichenstellung einen weiteren Punkt. Im Beispiel ergeben zwei Übergänge und zwei Weichenstellungen für beide Wege je 202 Punkte. Bei Gleichstand hat Vorwärts (Forward) Vorrang vor Rückwärts (Reverse). Bei gleicher Richtung entscheidet die Reihenfolge der Kandidaten."
+    ],
+    [
+      "Mit ellenőriz a Hub a választás előtt?",
+      "What does the Hub check before choosing?",
+      "Was prüft der Hub vor der Auswahl?"
+    ],
+    [
+      "A Hub ellenőrzi az induló mozdony helyét, a köztes blokkok és a célblokk foglaltságát, a szükséges érzékelők jelzéseit és az első szakasz foglalásait. Bekapcsolt precíziós fékezésnél annak feltételeit is vizsgálja. A Dispatcher menet közben minden szakasz előtt újra ellenőrzi, hogy szabad-e az út.",
+      "The Hub checks the starting locomotive’s position, occupancy of intermediate blocks and the destination, required sensor feedback and reservations for the first leg. It also checks the precision braking requirements when enabled. The Dispatcher checks clearance again before each leg.",
+      "Der Hub prüft die Position der Lok im Startblock, die Belegung der Zwischenblöcke und des Zielblocks, die erforderlichen Rückmeldungen sowie die Reservierungen für den ersten Abschnitt. Bei aktivierter Präzisionsbremsung prüft er auch deren Voraussetzungen. Der Dispatcher prüft vor jedem Abschnitt erneut, ob der Weg frei ist."
+    ],
+    [
+      "Miért nyerhet a hosszabb út?",
+      "Why might a longer route win?",
+      "Warum kann der längere Weg gewinnen?"
+    ],
+    [
+      "Pontszám = (blokkok száma − 1) × 100 + az előírt váltóállások száma. Az induló és a célblokkot is számold bele. Egy közvetlen út öt váltóállással 105 pontot kap, egy köztes blokkon át vezető út két váltóállással 202-t. Ha mindkettő szabad és használható, a 105 pontos út nyer akkor is, ha hosszabb. A már megfelelően álló váltó is beleszámít. A várható menetidő, a sínelemek száma és a fizikai távolság nem befolyásolja a pontszámot.",
+      "Score = (number of blocks − 1) × 100 + number of required turnout settings. Include both the start and destination blocks. A direct route with five turnout settings scores 105. A route via one intermediate block with two settings scores 202. If both are clear and usable, the 105-point route wins even if it is longer. A turnout already in the correct position still counts. Estimated journey time, track piece count and physical distance do not affect the score.",
+      "Punktzahl = (Anzahl der Blöcke − 1) × 100 + Anzahl der erforderlichen Weichenstellungen. Zähle Start- und Zielblock mit. Ein direkter Weg mit fünf Weichenstellungen erhält 105 Punkte, ein Weg über einen Zwischenblock mit zwei Weichenstellungen 202 Punkte. Sind beide Wege frei und nutzbar, gewinnt der Weg mit 105 Punkten, auch wenn er länger ist. Eine bereits richtig gestellte Weiche zählt mit. Die erwartete Fahrzeit, die Anzahl der Gleisstücke und die tatsächliche Streckenlänge spielen bei der Bewertung keine Rolle."
     ]
   ],
   [
@@ -64,6 +114,29 @@ const quickRoute = [
       1033,
       232
     ],
+    [
+      "docs/images/qr-drive.png",
+      [
+        "A szimulációban a cél C1. A B1-ig vezető élénkzöld rész már le van foglalva, a folytatás zölddel jelzi a tervet.",
+        "In the simulation C1 is the destination. Bright lime marks the reservation up to B1. Green shows the planned continuation.",
+        "In der Simulation ist C1 das Ziel. Hellgrün markiert die Reservierung bis B1, Grün den geplanten weiteren Weg."
+      ],
+      1232,
+      336
+    ],
+    [
+      "docs/images/qr-status.png",
+      [
+        "Ha a vonat már áthaladt a jelzett szakaszon és az üzenet marad, ellenőrizd az érzékelőt és a tényleges váltóállást.",
+        "If the train has already passed the indicated section and the message persists, check its detector and the actual turnout position.",
+        "Ist der Zug bereits durch den Abschnitt gefahren und bleibt die Meldung bestehen, prüfe den Melder und die tatsächliche Weichenstellung."
+      ],
+      640,
+      779
+    ],
+    null,
+    null,
+    null,
     null
   ]
 ];

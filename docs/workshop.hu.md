@@ -10,7 +10,7 @@ Meglévő pályán előbb exportáld a munkaterületet ZIP-be. A lefelé mutató
 
 ## A1 és B1 összekötése
 
-Az E billentyűvel lépj szerkesztésbe. A + menü Railway elements lapjáról helyezz el két Block elemet, nevezd el őket A1-nek és B1-nek. A Straight elemek csatlakozó végei érjenek össze. A Direction jelölővel add meg a pálya referenciairányát. A zsákvágányt Track end zárja. A hibás irányt kijelölés után R-rel javíthatod.
+Az E billentyűvel lépj szerkesztésbe. A + menü Railway elements lapjáról helyezz el két Block elemet, nevezd el őket A1-nek és B1-nek. A Straight elemek csatlakozó végei érjenek össze. A teljes pályán pontosan egy Direction elemmel add meg a referenciairányt. A zsákvágányt Track end zárja. A hibás irányt kijelölés után R-rel javíthatod.
 
 ![A Crossing vágánykeresztezés, a Level crossing közúti átjáró. Egyik sem helyettesíti a váltót.](images/help-picker.png)
 

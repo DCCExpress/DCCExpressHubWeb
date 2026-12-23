@@ -1,0 +1,30 @@
+.feedback-demo {
+  --trace-start:calc(10.7em + 20px);
+  background:#142331; color:#f1f7fc; border-radius:14px; padding:clamp(10px,2vw,22px);
+  margin:1rem 0 1.5rem; font-size:1rem; line-height:1.45; color-scheme:dark;
+}
+.feedback-demo label {display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600}
+.feedback-demo input {margin:0;accent-color:#79d7ff;cursor:pointer}
+.feedback-demo input[type=checkbox] {width:20px;height:20px;flex:none}
+.feedback-demo .sensor-track {width:100%;display:block;margin:10px auto;font:bold 22px system-ui;text-anchor:middle}
+.feedback-demo .detector-row {display:grid;grid-template-columns:7.5em 3.2em minmax(0,1fr);align-items:center;gap:10px;margin:6px 0;color:#7ef5ca}
+.feedback-demo .detector-row + .detector-row {color:#ffca77}
+.feedback-demo .detector-row b {border-radius:6px;text-align:center;background:#30465b;color:#dae6f1;font-size:.88em;padding:3px}
+.feedback-demo .on b {background:#7ef5ca;color:#112235}
+.feedback-demo .detector-row + .on b {background:#ffca77}
+.feedback-demo .detector-row svg {background:#0d1b28;width:100%;height:34px;border-radius:4px}
+.feedback-demo input[type=range] {font:inherit;display:block;margin-left:calc(var(--trace-start) - 7px);width:calc(100% - var(--trace-start) + 14px);height:32px}
+.feedback-demo .sensor-actions {display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 14px}
+.feedback-demo button {font:inherit;font-weight:600;color:white;border:1px solid #7496b3;background:#21394e;min-width:8rem;border-radius:8px;cursor:pointer;padding:9px}
+.feedback-demo button:first-child {color:#132535;background:#a1e5ff}
+.feedback-demo button:hover {border-color:white}
+.feedback-demo :focus-visible {outline:3px solid #ffca77;outline-offset:2px}
+.feedback-demo output {display:block;border-top:1px solid #43596e;padding-top:12px;min-height:calc(3em * 1.45 + 14px)}
+@media(max-width:680px){
+  .feedback-demo {font-size:.875rem;--trace-start:calc(9.3em + 12px)}
+  .feedback-demo .sensor-track {font-size:25px}
+  .feedback-demo .detector-row {grid-template-columns:6.5em 2.8em minmax(0,1fr);gap:6px}
+  .feedback-demo .sensor-actions {gap:5px}
+  .feedback-demo button {min-width:0;padding:9px 5px;flex:auto;font-size:.93em}
+  .feedback-demo output {min-height:calc(5em * 1.45 + 14px)}
+}

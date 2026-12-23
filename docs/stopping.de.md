@@ -2,6 +2,14 @@
 
 Der Bremsversuch ermittelt das Bremsverhalten der Lok. Im Block legst du den Haltepunkt fest. Einfahrmelder und Reisegeschwindigkeit verbinden beides.
 
+## Ausprobieren · Wann soll die Bobó bremsen?
+
+Im Beispiel löst die Zugspitze den Melder an der Grenze von B1 aus. Drücke einmal Schritt. An der blauen Markierung sendet der Hub Fahrstufe null. Der Zug rollt noch weiter. Der nächste Schritt zeigt den Halt. Orange markiert das Ziel, der dicke Balken die Zuglänge. Vergleiche die Blöcke mit 400 und 600 mm bei gleichem Zug und probiere dann „Zu weit“ aus.
+
+## Warum gibt es zwei Bremswege?
+
+Der erlernte Bremsweg gibt an, wie weit die Zugspitze bei Fahrstufe null unmittelbar ab der Meldung in den Block einfahren würde. Der tatsächliche Bremsweg steht hier für eine angenommene Probefahrt. Die Zeichnung nimmt eine gleichmäßige Verzögerung an. Für jede Geschwindigkeit in mm/s wird ein passendes Messprofil vorausgesetzt. Prüfe auf der Anlage nach jeder Änderung der Reisegeschwindigkeit die Kalibrierung.
+
 ## 1. Passt der ganze Zug?
 
 Die Nutzlänge muss Lok, alle Wagen und Reserve aufnehmen. Hier beträgt das Minimum 200 + 160 + 10 = 370 mm. Ein 360-mm-Zug lässt im 400-mm-Block insgesamt 40 mm frei. An jedem Ende muss mindestens die halbe Reserve von 10 mm bleiben, also 5 mm.

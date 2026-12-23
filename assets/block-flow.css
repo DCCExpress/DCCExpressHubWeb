@@ -1,0 +1,38 @@
+.bf-demo>.bf-help{font-size:.92em;color:#c5d7e5;margin:10px 0}
+.bf-mode,.bf-sensors,.bf-events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.bf-config{display:flex;flex-wrap:wrap;gap:4px 14px;color:#a1e5ff;font-size:.9em;margin-bottom:12px}
+.bf-track{position:relative;overflow:hidden}
+.bf-demo .bf-track img{position:absolute;top:60%;transform:translate(-50%,-50%);width:10%;height:auto;margin:0;pointer-events:none}
+.bf-sensors,.bf-events{grid-template-columns:repeat(5,minmax(0,1fr));gap:0;text-align:center}
+.bf-sensors{background:#242d34;font-size:.95em}
+.bf-sensors span{padding:5px 0;color:#d4dfe8}
+.bf-sensors b,.bf-events strong{display:block}
+.bf-sensors .bf-on{background:#712929;color:white}
+.bf-events{margin:12px 0}
+.bf-events>div{background:#253749;border:1px solid #546b80;margin:0 2px;padding:8px 0;border-radius:8px;color:#c6d6e5}
+.bf-events span{display:block;font-size:.88em;line-height:1.45;min-height:1.45em}
+.bf-events .bf-active{background:#08613f;border-color:#80f0b4;color:white}
+.bf-demo ol{padding:0;margin:6px 0 0;font-size:.9em;min-height:20em}
+.bf-demo li{list-style:none;color:#c5d7e5;padding:4px 6px;display:flex;gap:12px;border-top:1px solid #405465;margin:0}
+.bf-demo time{font-variant-numeric:tabular-nums}
+.bf-demo .bf-current{background:#204660;color:#fff}
+@media(prefers-reduced-motion:no-preference){
+ .bf-track img{transition:left .65s linear}
+ .bf-active{animation:bf-glow .8s ease-out}
+}
+@keyframes bf-glow{from{box-shadow:0 0 12px #63e6be}to{box-shadow:none}}
+@media(max-width:680px){
+ .bf-demo .td-note{min-height:7em}
+ .bf-events,.bf-sensors{font-size:clamp(10px,3vw,14px)}
+ .bf-events>div{margin:0 1px;overflow-wrap:anywhere}
+ .bf-events span{min-height:2.9em}
+ .bf-config{font-size:.88em}
+}
+.bf-extra{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#203e56;border-radius:8px;margin-bottom:12px;cursor:pointer}
+.bf-extra input{width:18px;height:18px;flex:none;accent-color:#69ddad}
+.bf-extra:has(:disabled){opacity:.65;cursor:default}
+
+.bf-comparison{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px;text-align:center;font-size:.92em}
+.bf-comparison div{background:#203e56;border:1px solid #597184;border-radius:8px;padding:6px 2px;color:#cfe6f8}
+.bf-comparison b{display:block}
+.bf-comparison .bf-now{background:#08613f;border-color:#80f0b4;color:white}

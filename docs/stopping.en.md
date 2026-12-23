@@ -2,6 +2,14 @@
 
 The trial measures how the locomotive stops. The block defines where you want it to stop. The entry sensor and configured cruising speed connect the two.
 
+## Try it · When should Bobó start braking?
+
+In this example the train front triggers the detector at the B1 boundary. Press Step once. At the blue marker the Hub commands zero speed, but the train keeps rolling. Step again to see where it stops. Orange marks the target and the thick line shows the train’s footprint. Compare the 400 and 600 mm blocks with the same train, then try the overshoot example.
+
+## Why are there two braking distances?
+
+The calibrated distance tells you how far the train front would enter the block if the Hub commanded zero speed immediately on detection. The actual distance represents a hypothetical test run. The drawing assumes constant deceleration. Speed is in mm/s and each example assumes a matching measured profile. On the real layout, check the calibration whenever you change cruising speed.
+
 ## 1. Does the whole train fit?
 
 Usable block length must cover the locomotive, all wagons and the clearance margin. Here the minimum is 200 + 160 + 10 = 370 mm. A 360 mm train in a 400 mm block leaves 40 mm in total. Half the 10 mm margin, at least 5 mm, is required at each end.
