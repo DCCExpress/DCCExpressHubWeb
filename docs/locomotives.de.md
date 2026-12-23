@@ -28,7 +28,7 @@ Klicke in Zeile F2 unter Binding auf die drei Punkte. Wähle Kürt (Horn), dann 
 
 ## Advanced settings · Zugabmessungen
 
-Wähle Train type. Gib Loklänge und Gesamtlänge aller Wagen getrennt in Millimetern ein. Die Szergej misst 200 mm, die Wagen zusammen 160 mm. Der Zug ist also 360 mm lang. Maßgeblich ist der Pfeil Forward. Bei Pull zieht die Lok, bei Push schiebt sie. Miss dann bis zur Spitze des ersten Wagens.
+Wähle Train type. Gib unter Locomotive length (mm) die Länge der Lok ein und unter Total wagon length (mm) die Gesamtlänge aller Wagen ohne Lok. Für eine 200 mm lange Szergej mit zwei je 80 mm langen Wagen gibst du 200 und 160 ein. Der gesamte Zug ist 360 mm lang. In Richtung des Forward-Pfeils zieht (Pull) oder schiebt (Push) die Lok die Wagen. Die Längenangaben bleiben in beiden Fällen gleich.
 
 ![Train clearance margin ist eine separate Reserve. Aktiviere Entire train electrically detectable nur, wenn auch das letzte Fahrzeug zuverlässig eine Belegung auslöst. Sonst können nach OFF noch Wagen im Block stehen.](images/dlg-train.png)
 
@@ -38,7 +38,19 @@ Kilometre counter und Operating hours gehören zur einzelnen Lok. Calibrated max
 
 ![120 km/h kalibriert die Anzeige. Die DCC-Fahrstufen stellst du unter General ein.](images/loco-values.png)
 
-## Precision Braking · Fahrstraße wählen
+## Precision Braking · Muss ich den Decoder vor dem Bremsversuch einstellen?
+
+Für den ersten Bremsversuch kannst du die bisherigen Einstellungen meist beibehalten. Eine CV (Configuration Variable) ist eine nummerierte Einstellung im Decoder. Die Nummer bezeichnet die Einstellung, der zugehörige Wert bestimmt das Verhalten der Lok. Beim Bremsversuch misst du, wo die Zugspitze zum Stehen kommt. Aus der eingegebenen Entfernung berechnet der Hub, wie lange er nach der Einfahrmeldung warten soll, bevor er Fahrstufe null sendet. CV3 und CV4 helfen dir, das Verhalten der Lok zu verstehen.
+
+## CV3 – Reicht die Strecke zum Beschleunigen?
+
+CV3 (Acceleration) bestimmt, wie schnell die Lok beschleunigt. Bei einem größeren Wert braucht sie länger, um die Reisegeschwindigkeit zu erreichen, bei einem kleineren erreicht sie diese früher. Beschleunigt die Lok am Melder des Zielblocks noch, kann die Messung irreführend sein. Wähle zuerst eine längere Anlaufstrecke. Verringere CV3 nur, wenn die Lok auch bei anderen Fahrten schneller beschleunigen soll.
+
+## CV4 – Warum rollt die Lok bei Fahrstufe null noch weiter?
+
+CV4 (Deceleration) bestimmt, wie sanft die Lok abbremst. Bei gleicher Ausgangsgeschwindigkeit bremst sie mit einem größeren Wert meist sanfter und braucht mehr Strecke. Bei einem kleineren Wert bremst sie stärker und der Bremsweg wird kürzer. Fährt der Zug über den Haltepunkt hinaus, obwohl der Hub schon bei der Einfahrt in den Block Fahrstufe null sendet, senke die Reisegeschwindigkeit oder verringere CV4. Notiere zuerst den ursprünglichen Wert. Ändere jeweils nur eine Einstellung und wiederhole anschließend den Bremsversuch für jede genutzte Fahrtrichtung.
+
+## Fahrstraße für den Bremsversuch wählen
 
 Der experimentelle Versuch sendet echte Fahrbefehle ohne Fahrstraßenreservierung. Verwende nur ein physisch getrenntes, freies und beaufsichtigtes Testgleis mit erreichbarem Nothalt. Speichere die Lokdaten. Prüfe unter Select Route Start, Zwischenblöcke, Richtung und Rückweg. Der Belegtmelder des Zielblocks dient als Bezugspunkt. Im Reed-Modus ist der Versuch gesperrt.
 

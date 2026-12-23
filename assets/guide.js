@@ -117,6 +117,23 @@ function trackChapter(){
     nav.scrollTop=next.offsetTop-nav.clientHeight/2;
 }
 window.addEventListener('scroll',trackChapter,{passive:true});
+function addBrakingLinks() {
+  const cv4 = chapter => [...byId(chapter).querySelectorAll('.subsection h3')]
+    .find(heading => heading.textContent.startsWith('CV4 '))?.closest('.subsection');
+  const source = cv4('locomotives');
+  const example = cv4('stopping');
+  if (!source || !example) return;
+  const links = document.createElement('div');
+  links.className = 'loco-links';
+  for (const target of [example, byId('locomotives-decoder-cv')]) {
+    const link = document.createElement('a');
+    link.href = '#' + target.id;
+    link.textContent = target.querySelector('h3').textContent;
+    links.append(link);
+  }
+  source.append(links);
+}
+
 function addBlockLinks() {
   const section = byId('blocks');
   const links = document.createElement('div');
@@ -257,6 +274,7 @@ function prepareGuide(lang){
   addRouteDemo(lang);
   addFeedbackExample(lang);
   addBrakeDemo(lang);
+  addBrakingLinks();
   addBlockLinks();
   addBlockFlowDemo(lang);
   addSignalLinks(lang);

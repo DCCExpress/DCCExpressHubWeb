@@ -58,9 +58,9 @@ const locomotivesGuide = [
       "Advanced settings · Zugabmessungen"
     ],
     [
-      "Válaszd ki a Train type értékét. A mozdony hosszát és az összes kocsi együttes hosszát külön add meg milliméterben. A Szergej 200 mm, a kocsik együtt 160 mm, így a szerelvény 360 mm. A Forward nyílhoz viszonyíts. Pull esetén a mozdony húzza a kocsikat, Push esetén tolja őket. Toláskor az első kocsi elejéig mérj.",
-      "Choose Train type. Enter locomotive length and the combined length of all wagons separately in millimetres. Szergej measures 200 mm and its wagons 160 mm, giving 360 mm overall. Use the Forward arrow as the reference. Pull places the locomotive in front. With Push, measure to the leading end of the first wagon.",
-      "Wähle Train type. Gib Loklänge und Gesamtlänge aller Wagen getrennt in Millimetern ein. Die Szergej misst 200 mm, die Wagen zusammen 160 mm. Der Zug ist also 360 mm lang. Maßgeblich ist der Pfeil Forward. Bei Pull zieht die Lok, bei Push schiebt sie. Miss dann bis zur Spitze des ersten Wagens."
+      "Válaszd ki a Train type értékét. A Locomotive length (mm) mezőbe a mozdony hosszát írd, a Total wagon length (mm) mezőbe pedig az összes kocsi együttes hosszát, a mozdony nélkül. Ha a Szergej 200 mm hosszú, és két 80 mm-es kocsit kapcsolsz hozzá, a két mezőbe 200 és 160 kerül. A teljes szerelvény így 360 mm. A Forward nyíl irányában a mozdony Pull esetén húzza, Push esetén tolja a kocsikat. A hosszakat mindkét esetben ugyanúgy add meg.",
+      "Choose Train type. Enter the length of the locomotive in Locomotive length (mm) and the combined length of all wagons, excluding the locomotive, in Total wagon length (mm). For a 200 mm Szergej and two 80 mm wagons, enter 200 and 160 respectively. The train is 360 mm long. In the direction of the Forward arrow, the locomotive either pulls (Pull) or pushes (Push) the wagons. The lengths stay the same in both cases.",
+      "Wähle Train type. Gib unter Locomotive length (mm) die Länge der Lok ein und unter Total wagon length (mm) die Gesamtlänge aller Wagen ohne Lok. Für eine 200 mm lange Szergej mit zwei je 80 mm langen Wagen gibst du 200 und 160 ein. Der gesamte Zug ist 360 mm lang. In Richtung des Forward-Pfeils zieht (Pull) oder schiebt (Push) die Lok die Wagen. Die Längenangaben bleiben in beiden Fällen gleich."
     ],
     [
       "Mechanical counters · Kilométer és üzemóra",
@@ -73,9 +73,39 @@ const locomotivesGuide = [
       "Kilometre counter und Operating hours gehören zur einzelnen Lok. Calibrated maximum speed bestimmt die Umrechnung für die km/h-Anzeige. Sichtbarkeit, Größe und Nachkommastellen stellst du über das Zahnrad im LocoPanel ein. Last run / stopped at zeigt den zuletzt erfassten Zeitpunkt."
     ],
     [
-      "Precision Braking · Útvonalválasztás",
-      "Precision Braking · Choose a route",
-      "Precision Braking · Fahrstraße wählen"
+      "Precision Braking · Kell állítanom a dekóderen a fékpróba előtt?",
+      "Precision Braking · Do I need to adjust the decoder before the trial?",
+      "Precision Braking · Muss ich den Decoder vor dem Bremsversuch einstellen?"
+    ],
+    [
+      "Az első fékpróbához általában megtarthatod a jelenlegi beállításokat. A CV (Configuration Variable) a dekóderben tárolt, számozott beállítás. A szám azt jelöli, mit állítasz, a hozzá tartozó érték pedig azt, hogyan viselkedjen a mozdony. A fékpróbán te méred meg, hol állt meg a vonat eleje. A megadott távolságból a Hub kiszámítja, mennyit várjon a belépési jel után, mielőtt nulla sebességet kér. A CV3 és a CV4 segít megérteni, miért viselkedik így a mozdony.",
+      "You can usually keep the current settings for the first trial. A CV (Configuration Variable) is a numbered setting stored in the decoder. The number identifies the setting and its value determines how the locomotive behaves. During the trial, you measure where the front of the train stops. The Hub uses the distance you enter to calculate how long to wait after detection before commanding zero speed. CV3 and CV4 help explain the behaviour you see.",
+      "Für den ersten Bremsversuch kannst du die bisherigen Einstellungen meist beibehalten. Eine CV (Configuration Variable) ist eine nummerierte Einstellung im Decoder. Die Nummer bezeichnet die Einstellung, der zugehörige Wert bestimmt das Verhalten der Lok. Beim Bremsversuch misst du, wo die Zugspitze zum Stehen kommt. Aus der eingegebenen Entfernung berechnet der Hub, wie lange er nach der Einfahrmeldung warten soll, bevor er Fahrstufe null sendet. CV3 und CV4 helfen dir, das Verhalten der Lok zu verstehen."
+    ],
+    [
+      "CV3 – Elég hosszú a gyorsításhoz a pálya?",
+      "CV3 – Is there enough track to accelerate?",
+      "CV3 – Reicht die Strecke zum Beschleunigen?"
+    ],
+    [
+      "A CV3 (Acceleration) a gyorsítást szabályozza. Nagyobb értéknél a mozdony lassabban éri el a beállított utazósebességet, kisebbnél hamarabb. Ha a célblokk érzékelőjénél még gyorsul, a mérés félrevezető lehet. Először válassz hosszabb utat a gyorsításhoz. A CV3-at akkor csökkentsd, ha azt szeretnéd, hogy a mozdony a többi menetben is gyorsabban érje el az utazósebességet.",
+      "CV3 (Acceleration) controls how quickly the locomotive gains speed. A higher value means it takes longer to reach cruising speed. A lower value means it gets there sooner. If the locomotive is still accelerating at the target block detector, the measurement can be misleading. Try a longer approach first. Reduce CV3 only if you also want the locomotive to accelerate faster on other runs.",
+      "CV3 (Acceleration) bestimmt, wie schnell die Lok beschleunigt. Bei einem größeren Wert braucht sie länger, um die Reisegeschwindigkeit zu erreichen, bei einem kleineren erreicht sie diese früher. Beschleunigt die Lok am Melder des Zielblocks noch, kann die Messung irreführend sein. Wähle zuerst eine längere Anlaufstrecke. Verringere CV3 nur, wenn die Lok auch bei anderen Fahrten schneller beschleunigen soll."
+    ],
+    [
+      "CV4 – Miért gurul még a mozdony a nullparancs után?",
+      "CV4 – Why does the locomotive keep rolling after the zero-speed command?",
+      "CV4 – Warum rollt die Lok bei Fahrstufe null noch weiter?"
+    ],
+    [
+      "A CV4 (Deceleration) a lassítást szabályozza. Azonos sebességről nagyobb értéknél általában finomabban, hosszabb úton áll meg a mozdony, kisebbnél határozottabban, rövidebb úton. Ha már a blokkba lépéskor nulla sebességet kér a Hub, de a vonat így is túlfut a célon, próbálj kisebb utazósebességet vagy csökkentsd a CV4 értékét. Módosítás előtt jegyezd fel az eredeti értéket. Egyszerre csak egy dolgon változtass, majd ismételd meg a fékpróbát mindkét használt irányban.",
+      "CV4 (Deceleration) controls how gradually the locomotive slows down. From the same speed, a higher value usually gives a gentler stop over a longer distance. A lower value gives a firmer stop over a shorter distance. If the train overshoots even when the Hub commands zero speed as soon as it enters the block, try a lower cruising speed or reduce CV4. Record the original value first. Change one setting at a time, then repeat the trial in each direction you use.",
+      "CV4 (Deceleration) bestimmt, wie sanft die Lok abbremst. Bei gleicher Ausgangsgeschwindigkeit bremst sie mit einem größeren Wert meist sanfter und braucht mehr Strecke. Bei einem kleineren Wert bremst sie stärker und der Bremsweg wird kürzer. Fährt der Zug über den Haltepunkt hinaus, obwohl der Hub schon bei der Einfahrt in den Block Fahrstufe null sendet, senke die Reisegeschwindigkeit oder verringere CV4. Notiere zuerst den ursprünglichen Wert. Ändere jeweils nur eine Einstellung und wiederhole anschließend den Bremsversuch für jede genutzte Fahrtrichtung."
+    ],
+    [
+      "Útvonalválasztás a fékpróbához",
+      "Choose a route for the braking trial",
+      "Fahrstraße für den Bremsversuch wählen"
     ],
     [
       "A kísérleti próba valódi sebességparancsokat küld, és nem foglal útvonalat. Csak fizikailag elkülönített, szabad, felügyelt tesztpályán használd, elérhető vészleállítással. Mentsd a mozdony beállításait. A Select Route ablakban ellenőrizd a kezdőblokkot, a Via útvonalat, az irányt és a visszautat. A célblokk foglaltságérzékelője a viszonyítási pont. Reed üzemmódban a próba nem indítható.",
@@ -224,6 +254,9 @@ const locomotivesGuide = [
       1344,
       620
     ],
+    null,
+    null,
+    null,
     [
       "docs/images/dlg-route.png",
       [

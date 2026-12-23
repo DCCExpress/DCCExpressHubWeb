@@ -28,7 +28,7 @@ Kattints az F2 sorában a Binding mező három pontjára. Válaszd a Kürt szere
 
 ## Advanced settings · A szerelvény méretei
 
-Válaszd ki a Train type értékét. A mozdony hosszát és az összes kocsi együttes hosszát külön add meg milliméterben. A Szergej 200 mm, a kocsik együtt 160 mm, így a szerelvény 360 mm. A Forward nyílhoz viszonyíts. Pull esetén a mozdony húzza a kocsikat, Push esetén tolja őket. Toláskor az első kocsi elejéig mérj.
+Válaszd ki a Train type értékét. A Locomotive length (mm) mezőbe a mozdony hosszát írd, a Total wagon length (mm) mezőbe pedig az összes kocsi együttes hosszát, a mozdony nélkül. Ha a Szergej 200 mm hosszú, és két 80 mm-es kocsit kapcsolsz hozzá, a két mezőbe 200 és 160 kerül. A teljes szerelvény így 360 mm. A Forward nyíl irányában a mozdony Pull esetén húzza, Push esetén tolja a kocsikat. A hosszakat mindkét esetben ugyanúgy add meg.
 
 ![A Train clearance margin külön tartalék. Az Entire train electrically detectable csak akkor indokolt, ha az utolsó jármű is megbízhatóan foglaltságot jelez. Egyébként az OFF után még maradhat kocsi a blokkban.](images/dlg-train.png)
 
@@ -38,7 +38,19 @@ A Kilometre counter és az Operating hours az adott gép számlálóértékei. A
 
 ![A 120 km/h a kijelzés kalibrációja. A DCC-fokozatokat a General fülön állítod.](images/loco-values.png)
 
-## Precision Braking · Útvonalválasztás
+## Precision Braking · Kell állítanom a dekóderen a fékpróba előtt?
+
+Az első fékpróbához általában megtarthatod a jelenlegi beállításokat. A CV (Configuration Variable) a dekóderben tárolt, számozott beállítás. A szám azt jelöli, mit állítasz, a hozzá tartozó érték pedig azt, hogyan viselkedjen a mozdony. A fékpróbán te méred meg, hol állt meg a vonat eleje. A megadott távolságból a Hub kiszámítja, mennyit várjon a belépési jel után, mielőtt nulla sebességet kér. A CV3 és a CV4 segít megérteni, miért viselkedik így a mozdony.
+
+## CV3 – Elég hosszú a gyorsításhoz a pálya?
+
+A CV3 (Acceleration) a gyorsítást szabályozza. Nagyobb értéknél a mozdony lassabban éri el a beállított utazósebességet, kisebbnél hamarabb. Ha a célblokk érzékelőjénél még gyorsul, a mérés félrevezető lehet. Először válassz hosszabb utat a gyorsításhoz. A CV3-at akkor csökkentsd, ha azt szeretnéd, hogy a mozdony a többi menetben is gyorsabban érje el az utazósebességet.
+
+## CV4 – Miért gurul még a mozdony a nullparancs után?
+
+A CV4 (Deceleration) a lassítást szabályozza. Azonos sebességről nagyobb értéknél általában finomabban, hosszabb úton áll meg a mozdony, kisebbnél határozottabban, rövidebb úton. Ha már a blokkba lépéskor nulla sebességet kér a Hub, de a vonat így is túlfut a célon, próbálj kisebb utazósebességet vagy csökkentsd a CV4 értékét. Módosítás előtt jegyezd fel az eredeti értéket. Egyszerre csak egy dolgon változtass, majd ismételd meg a fékpróbát mindkét használt irányban.
+
+## Útvonalválasztás a fékpróbához
 
 A kísérleti próba valódi sebességparancsokat küld, és nem foglal útvonalat. Csak fizikailag elkülönített, szabad, felügyelt tesztpályán használd, elérhető vészleállítással. Mentsd a mozdony beállításait. A Select Route ablakban ellenőrizd a kezdőblokkot, a Via útvonalat, az irányt és a visszautat. A célblokk foglaltságérzékelője a viszonyítási pont. Reed üzemmódban a próba nem indítható.
 

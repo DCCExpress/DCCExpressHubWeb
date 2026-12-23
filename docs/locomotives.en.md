@@ -28,7 +28,7 @@ Click the three dots under Binding in row F2. Select Kürt (horn), then OK and S
 
 ## Advanced settings · Train dimensions
 
-Choose Train type. Enter locomotive length and the combined length of all wagons separately in millimetres. Szergej measures 200 mm and its wagons 160 mm, giving 360 mm overall. Use the Forward arrow as the reference. Pull places the locomotive in front. With Push, measure to the leading end of the first wagon.
+Choose Train type. Enter the length of the locomotive in Locomotive length (mm) and the combined length of all wagons, excluding the locomotive, in Total wagon length (mm). For a 200 mm Szergej and two 80 mm wagons, enter 200 and 160 respectively. The train is 360 mm long. In the direction of the Forward arrow, the locomotive either pulls (Pull) or pushes (Push) the wagons. The lengths stay the same in both cases.
 
 ![Train clearance margin is a separate allowance. Enable Entire train electrically detectable only if the last vehicle reliably maintains occupancy. Otherwise wagons may still be in the block after OFF.](images/dlg-train.png)
 
@@ -38,7 +38,19 @@ Kilometre counter and Operating hours belong to this locomotive. Calibrated maxi
 
 ![120 km/h calibrates the display. Set DCC steps under General.](images/loco-values.png)
 
-## Precision Braking · Choose a route
+## Precision Braking · Do I need to adjust the decoder before the trial?
+
+You can usually keep the current settings for the first trial. A CV (Configuration Variable) is a numbered setting stored in the decoder. The number identifies the setting and its value determines how the locomotive behaves. During the trial, you measure where the front of the train stops. The Hub uses the distance you enter to calculate how long to wait after detection before commanding zero speed. CV3 and CV4 help explain the behaviour you see.
+
+## CV3 – Is there enough track to accelerate?
+
+CV3 (Acceleration) controls how quickly the locomotive gains speed. A higher value means it takes longer to reach cruising speed. A lower value means it gets there sooner. If the locomotive is still accelerating at the target block detector, the measurement can be misleading. Try a longer approach first. Reduce CV3 only if you also want the locomotive to accelerate faster on other runs.
+
+## CV4 – Why does the locomotive keep rolling after the zero-speed command?
+
+CV4 (Deceleration) controls how gradually the locomotive slows down. From the same speed, a higher value usually gives a gentler stop over a longer distance. A lower value gives a firmer stop over a shorter distance. If the train overshoots even when the Hub commands zero speed as soon as it enters the block, try a lower cruising speed or reduce CV4. Record the original value first. Change one setting at a time, then repeat the trial in each direction you use.
+
+## Choose a route for the braking trial
 
 This experimental trial sends real speed commands without reserving a route. Use only a physically isolated, clear, supervised test track with emergency stop within reach. Save the locomotive settings. In Select Route check the start, Via path, direction and return route. The destination occupancy sensor provides the reference. Trials are unavailable in reed mode.
 
