@@ -116,9 +116,11 @@ A WS: Online jelzi, hogy a böngésző és a Hub kommunikál. A mellette lévő 
 
 ![A böngésző kapcsolódott a Pi-hez. A hardver nélküli próbán a DCC-EX jelzése piros.](images/pi-online.png)
 
+A képekhez külön bemutatópéldányban angolra fordítottuk a menü két magyar súgósorát, és az első indítás kérdésének bemutatásához ideiglenesen elrejtettük a már telepített dialog programot. A szerverpróba a változatlan Alpha 15 kiadással futott.
+
 ## 8. Leállítás, újraindítás és hibaelhárítás
 
-A szerver az SSH-ablakban, előtérben fut. A böngésző bezárásától még futva marad. Az SSH-kapcsolat bontása viszont megszakíthatja a folyamatot. Ez a telepítés nem állít be automatikus rendszerindítást.
+A szerver az SSH-ablakban, előtérben fut. A böngésző bezárásától még futva marad. Az SSH-kapcsolat bontása viszont megszakíthatja a folyamatot. Ha azt szeretnéd, hogy a Hub a Pi bekapcsolásakor magától elinduljon, kövesd a 9. lépést.
 
 Leállításhoz előbb állítsd meg a vonatokat. A szervert futtató terminálban nyomj Ctrl+C-t, majd várd meg a parancssor visszatérését. Új SSH-ablakban így indíthatod a Hubot a mentett beállításokkal.
 
@@ -141,4 +143,70 @@ wget -qO- http://127.0.0.1:5174/version.json
 
 Ha megjelenik a verzió, próbáld meg a böngészőben a Pi IPv4-címét a gépnév helyett. Ellenőrizd a Server módot és azt, hogy a Wi-Fi eszközök elérhetik-e egymást. Ha helyben sincs válasz, nézd meg az indítóablak hibaüzenetét.
 
-A képekhez külön bemutatópéldányban angolra fordítottuk a menü két magyar súgósorát, és az első indítás kérdésének bemutatásához ideiglenesen elrejtettük a már telepített dialog programot. A szerverpróba a változatlan Alpha 15 kiadással futott.
+## 9. Automatikus indítás a Pi bekapcsolásakor
+
+A következő egyszeri beállítás után elég bekapcsolni a Pi-t, megvárni a hálózati kapcsolatot, majd a 7. lépésben megadott címet megnyitni a böngészőben. A Hub a mentett munkamappával és központbeállításokkal indul. Ehhez többé nem kell SSH-n belépned.
+
+Jelentkezz be azzal a felhasználóval, amellyel a Hubot telepítetted. Előbb mentsd a beállításokat Server módban, és próbáld ki a böngészős elérést. Állítsd meg a vonatokat, majd a kézzel elindított Hubot a 8. lépés szerint. Egy porton egyszerre csak egy példány futhat.
+
+Az alábbi blokk létrehozza vagy felülírja a saját dccexpresshub.service fájlodat. A %h a felhasználó saját könyvtárát jelenti. Ha máshová telepítettél, a WorkingDirectory sorban add meg a start-hub.sh mappáját. A szolgáltatás indulás előtt ellenőrzi, hogy olvasható-e a mentett .env.linux beállításfájl.
+
+```bash
+mkdir -p "$HOME/.config/systemd/user"
+cat > "$HOME/.config/systemd/user/dccexpresshub.service" <<'UNIT'
+[Unit]
+Description=DCCExpressHub
+[Service]
+WorkingDirectory=%h/dcc-test15/DCCExpressHub-0.1.0-alpha.15-linux-arm64
+ExecStartPre=/usr/bin/test -r desktop/DCCExpressHub.Net/.env.linux
+ExecStart=/bin/bash ./start-hub.sh
+[Install]
+WantedBy=default.target
+UNIT
+systemctl --user daemon-reload
+```
+
+Engedélyezd, hogy a systemd bejelentkezés nélkül is elindítsa a felhasználói szolgáltatásaidat. Ez a beállítás a teljes fiókra vonatkozik. A második parancs eredménye Linger=yes legyen.
+
+```bash
+loginctl enable-linger "$USER"
+loginctl show-user "$USER" -p Linger
+```
+
+Ha a rendszer megtagadja az engedélyt, kérd meg a rendszergazdát, hogy a saját adminfiókjából futtassa a sudo loginctl enable-linger hubtest parancsot a hubtest helyén a Hubot futtató felhasználó nevével. A további parancsokat a Hub felhasználójaként, sudo nélkül futtasd.
+
+A következő parancs azonnal elindítja a Hubot, és bekapcsolja az automatikus indítást. Az enabled jelzi, hogy a szolgáltatás induláskor betöltődik, az active pedig azt, hogy jelenleg fut.
+
+```bash
+systemctl --user enable --now dccexpresshub.service
+systemctl --user is-enabled dccexpresshub.service
+systemctl --user is-active dccexpresshub.service
+```
+
+Zárd be az SSH-ablakot, majd frissítsd a böngészőt. A következő bekapcsolás után SSH-belépés előtt próbáld megnyitni a Hubot. Ha nem éred el, a 8. lépés hálózati ellenőrzései mellett nézd meg a szolgáltatás állapotát és az utolsó 30 naplóbejegyzést.
+
+```bash
+systemctl --user status dccexpresshub.service --no-pager
+journalctl --user -u dccexpresshub.service -b -n 30 --no-pager
+```
+
+Beállításmódosítás vagy frissítés előtt állítsd meg a vonatokat, majd állítsd le a szolgáltatást.
+
+```bash
+systemctl --user stop dccexpresshub.service
+```
+
+Futtasd a 8. lépésben bemutatott --configure parancsot. Mentés és kilépés után a kézzel elindult Hubot állítsd le Ctrl+C-vel.
+
+Frissítéskor az új verzió mappájában is mentsd a beállításokat a korábbi munkamappával, és a szolgáltatásfájlban frissítsd a WorkingDirectory sort. Ezután töltsd újra a szolgáltatásfájlt, és indítsd el a Hubot.
+
+```bash
+systemctl --user daemon-reload
+systemctl --user start dccexpresshub.service
+```
+
+Csak akkor futtasd az alábbi parancsot, ha visszatérnél a kézi indításhoz. A vonatok megállítása után ezzel leállítod a Hubot, és kikapcsolod az automatikus indítását. A munkamappád és a többi felhasználói szolgáltatás beállításai megmaradnak.
+
+```bash
+systemctl --user disable --now dccexpresshub.service
+```

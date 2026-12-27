@@ -116,9 +116,11 @@ WS: Online confirms the browser is communicating with the Hub. The adjacent DCC-
 
 ![The browser is connected to the Pi. DCC-EX is red because this test ran without a command station.](images/pi-online.png)
 
+For the illustrations, we translated two Hungarian menu hints into English in a separate demo copy and temporarily hid the installed dialog utility to show the first-run prompt. We tested the server with the unmodified Alpha 15 release.
+
 ## 8. Stop, restart and troubleshoot
 
-The server runs in the foreground in the SSH window. Closing the browser leaves the server running. Disconnecting SSH may stop it. This installation does not set up automatic startup at boot.
+The server runs in the foreground in the SSH window. Closing the browser leaves the server running. Disconnecting SSH may stop it. For automatic startup when the Pi powers on, follow step 9.
 
 Stop all trains first. Press Ctrl+C in the terminal running the server and wait for the prompt to return. In a new SSH session, start the Hub with your saved settings using these commands.
 
@@ -141,4 +143,70 @@ wget -qO- http://127.0.0.1:5174/version.json
 
 If you see the version, try the Pi’s IPv4 address in your browser. Check that Server mode is selected and that Wi-Fi clients can reach one another. If the local request fails too, check the error in the original terminal.
 
-For the illustrations, we translated two Hungarian menu hints into English in a separate demo copy and temporarily hid the installed dialog utility to show the first-run prompt. We tested the server with the unmodified Alpha 15 release.
+## 9. Start the Hub automatically at boot
+
+After this one-time setup, switch on the Pi, wait for it to join the network and open the address from step 7 in your browser. The Hub starts with your saved workspace and command station settings. You no longer need to log in over SSH to start it.
+
+Log in as the user who installed the Hub. Save the settings in Server mode and test access from your browser first. Stop the trains, then stop the manually started Hub as described in step 8. Only one instance can use the port at a time.
+
+The following block creates or replaces your own dccexpresshub.service file. The %h placeholder stands for your home directory. If you installed elsewhere, change WorkingDirectory to the folder containing start-hub.sh. The service checks that the saved .env.linux file is readable before starting.
+
+```bash
+mkdir -p "$HOME/.config/systemd/user"
+cat > "$HOME/.config/systemd/user/dccexpresshub.service" <<'UNIT'
+[Unit]
+Description=DCCExpressHub
+[Service]
+WorkingDirectory=%h/dcc-test15/DCCExpressHub-0.1.0-alpha.15-linux-arm64
+ExecStartPre=/usr/bin/test -r desktop/DCCExpressHub.Net/.env.linux
+ExecStart=/bin/bash ./start-hub.sh
+[Install]
+WantedBy=default.target
+UNIT
+systemctl --user daemon-reload
+```
+
+Allow systemd to start your user services without a login. This setting applies to the whole account. The second command should report Linger=yes.
+
+```bash
+loginctl enable-linger "$USER"
+loginctl show-user "$USER" -p Linger
+```
+
+If permission is denied, ask an administrator to run sudo loginctl enable-linger hubtest from their own account, replacing hubtest with the account running the Hub. Run the remaining commands as the Hub user without sudo.
+
+The first command starts the Hub now and enables it at boot. Look for enabled to confirm that automatic startup is configured and active to confirm that the service is running now.
+
+```bash
+systemctl --user enable --now dccexpresshub.service
+systemctl --user is-enabled dccexpresshub.service
+systemctl --user is-active dccexpresshub.service
+```
+
+Close the SSH window and refresh your browser. The next time you power on the Pi, try opening the Hub before logging in via SSH. If it is unavailable, run the network checks in step 8 and inspect the service status and the last 30 log entries.
+
+```bash
+systemctl --user status dccexpresshub.service --no-pager
+journalctl --user -u dccexpresshub.service -b -n 30 --no-pager
+```
+
+Before changing settings or upgrading, stop the trains and then stop the service.
+
+```bash
+systemctl --user stop dccexpresshub.service
+```
+
+Run the --configure command from step 8. When the menu closes after saving, press Ctrl+C to stop the Hub that started in the terminal.
+
+When upgrading, save the settings in the new release directory using your existing workspace and update WorkingDirectory in the service file. Then reload the service definition and start the Hub.
+
+```bash
+systemctl --user daemon-reload
+systemctl --user start dccexpresshub.service
+```
+
+Run the next command only if you want to return to manual startup. Stop the trains first. This stops the Hub and disables its automatic startup. Your workspace and other user services are unaffected.
+
+```bash
+systemctl --user disable --now dccexpresshub.service
+```

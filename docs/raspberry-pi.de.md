@@ -116,9 +116,11 @@ WS: Online zeigt an, dass der Browser mit dem Hub kommuniziert. Die DCC-EX-Anzei
 
 ![Der Browser ist mit dem Pi verbunden. Die DCC-EX-Anzeige ist rot, weil der Test ohne Zentrale lief.](images/pi-online.png)
 
+Für die Abbildungen haben wir in einer separaten Demokopie zwei ungarische Hilfetexte ins Englische übersetzt und das installierte Programm dialog vorübergehend ausgeblendet, um die Abfrage beim ersten Start zu zeigen. Der Servertest lief mit der unveränderten Version Alpha 15.
+
 ## 8. Beenden, neu starten und Fehler eingrenzen
 
-Der Server läuft im SSH-Fenster im Vordergrund. Beim Schließen des Browsers läuft er weiter. Das Trennen der SSH-Verbindung kann ihn beenden. Diese Installation richtet keinen automatischen Start beim Hochfahren ein.
+Der Server läuft im SSH-Fenster im Vordergrund. Beim Schließen des Browsers läuft er weiter. Das Trennen der SSH-Verbindung kann ihn beenden. Soll der Hub beim Einschalten des Pi automatisch starten, folge Schritt 9.
 
 Halte zuerst alle Züge an. Drücke im Serverterminal Strg+C und warte, bis die Eingabeaufforderung wieder erscheint. In einer neuen SSH-Sitzung startest du den Hub mit den gespeicherten Einstellungen wie folgt.
 
@@ -141,4 +143,70 @@ wget -qO- http://127.0.0.1:5174/version.json
 
 Erscheint die Version, versuche es im Browser mit der IPv4-Adresse des Pi. Prüfe, ob Server gewählt ist und ob die WLAN-Geräte einander erreichen dürfen. Schlägt auch die lokale Anfrage fehl, lies die Fehlermeldung im Startfenster.
 
-Für die Abbildungen haben wir in einer separaten Demokopie zwei ungarische Hilfetexte ins Englische übersetzt und das installierte Programm dialog vorübergehend ausgeblendet, um die Abfrage beim ersten Start zu zeigen. Der Servertest lief mit der unveränderten Version Alpha 15.
+## 9. Hub beim Einschalten des Pi automatisch starten
+
+Nach dieser einmaligen Einrichtung schaltest du den Pi ein, wartest auf die Netzwerkverbindung und öffnest die Adresse aus Schritt 7 im Browser. Der Hub startet mit dem gespeicherten Arbeitsverzeichnis und den Einstellungen der Zentrale. Dafür brauchst du dich nicht mehr per SSH anzumelden.
+
+Melde dich mit dem Konto an, mit dem du den Hub installiert hast. Speichere zuerst die Einstellungen im Modus Server und teste den Browserzugriff. Halte die Züge an und beende den manuell gestarteten Hub wie in Schritt 8. Nur eine Instanz kann den Port gleichzeitig verwenden.
+
+Der folgende Block erstellt oder ersetzt deine Datei dccexpresshub.service. %h steht für dein Home-Verzeichnis. Liegt die Installation an einem anderen Ort, passe WorkingDirectory an den Ordner mit start-hub.sh an. Vor dem Start prüft der Dienst, ob die gespeicherte Datei .env.linux lesbar ist.
+
+```bash
+mkdir -p "$HOME/.config/systemd/user"
+cat > "$HOME/.config/systemd/user/dccexpresshub.service" <<'UNIT'
+[Unit]
+Description=DCCExpressHub
+[Service]
+WorkingDirectory=%h/dcc-test15/DCCExpressHub-0.1.0-alpha.15-linux-arm64
+ExecStartPre=/usr/bin/test -r desktop/DCCExpressHub.Net/.env.linux
+ExecStart=/bin/bash ./start-hub.sh
+[Install]
+WantedBy=default.target
+UNIT
+systemctl --user daemon-reload
+```
+
+Erlaube systemd, deine Benutzerdienste ohne Anmeldung zu starten. Diese Einstellung gilt für das gesamte Konto. Der zweite Befehl sollte Linger=yes ausgeben.
+
+```bash
+loginctl enable-linger "$USER"
+loginctl show-user "$USER" -p Linger
+```
+
+Wird der Zugriff verweigert, bitte einen Administrator, sudo loginctl enable-linger hubtest mit seinem Administratorkonto auszuführen. Ersetze dabei hubtest durch den Benutzernamen des Hub-Kontos. Führe die weiteren Befehle mit dem Hub-Konto ohne sudo aus.
+
+Der erste Befehl startet den Hub sofort und aktiviert den automatischen Start. Die Ausgabe enabled bestätigt den Autostart. Die Ausgabe active zeigt, dass der Dienst gerade läuft.
+
+```bash
+systemctl --user enable --now dccexpresshub.service
+systemctl --user is-enabled dccexpresshub.service
+systemctl --user is-active dccexpresshub.service
+```
+
+Schließe das SSH-Fenster und lade die Seite im Browser neu. Öffne den Hub beim nächsten Einschalten vor der ersten SSH-Anmeldung. Ist er nicht erreichbar, prüfe das Netzwerk wie in Schritt 8 sowie den Dienststatus und die letzten 30 Protokolleinträge.
+
+```bash
+systemctl --user status dccexpresshub.service --no-pager
+journalctl --user -u dccexpresshub.service -b -n 30 --no-pager
+```
+
+Halte vor einer Änderung der Einstellungen oder einem Update die Züge an und stoppe dann den Dienst.
+
+```bash
+systemctl --user stop dccexpresshub.service
+```
+
+Führe den Befehl mit --configure aus Schritt 8 aus. Nach dem Speichern und Verlassen des Menüs beendest du den im Terminal gestarteten Hub mit Strg+C.
+
+Speichere bei einem Update die Einstellungen im neuen Programmordner mit dem bisherigen Arbeitsverzeichnis und passe WorkingDirectory in der Dienstdatei an. Lade anschließend die Dienstdatei neu und starte den Hub.
+
+```bash
+systemctl --user daemon-reload
+systemctl --user start dccexpresshub.service
+```
+
+Führe den folgenden Befehl nur aus, wenn du wieder manuell starten möchtest. Halte zuerst die Züge an. Der Befehl stoppt den Hub und deaktiviert seinen Autostart. Dein Arbeitsverzeichnis und die anderen Benutzerdienste bleiben erhalten.
+
+```bash
+systemctl --user disable --now dccexpresshub.service
+```
