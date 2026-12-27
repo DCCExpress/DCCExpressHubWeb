@@ -34,7 +34,7 @@ Wähle Train type. Gib unter Locomotive length (mm) die Länge der Lok ein und u
 
 ## Mechanical counters · Strecke und Betriebsstunden
 
-Kilometre counter und Operating hours gehören zur einzelnen Lok. Calibrated maximum speed bestimmt die Umrechnung für die km/h-Anzeige. Sichtbarkeit, Größe und Nachkommastellen stellst du über das Zahnrad im LocoPanel ein. Last run / stopped at zeigt den zuletzt erfassten Zeitpunkt.
+Kilometre counter und Operating hours gehören zur einzelnen Lok. Calibrated maximum speed bestimmt die Umrechnung für die km/h-Anzeige. Die Geschwindigkeitseinheit sowie Sichtbarkeit, Größe und Nachkommastellen der Zähler stellst du über das Zahnrad im LocoPanel ein. Last run / stopped at zeigt den zuletzt erfassten Zeitpunkt.
 
 ![120 km/h kalibriert die Anzeige. Die DCC-Fahrstufen stellst du unter General ein.](images/loco-values.png)
 
@@ -58,9 +58,9 @@ Der experimentelle Versuch sendet echte Fahrbefehle ohne Fahrstraßenreservierun
 
 ## Zwei unterschiedliche Strecken
 
-Die mittlere Travel distance ist der Fahrweg zwischen OFF im Startblock und ON im Zielblock. Er kann von der Länge des Abschnitts B abweichen. Bei überlappender Belegung ist für diese Fahrstufe eine Geschwindigkeitskalibrierung in beiden Richtungen nötig. Miss nach dem Halt wie an den äußeren roten Pfeilen von der Einfahrgrenze bis zur Zugspitze. Gib in beiden Richtungen positive Millimeterwerte ein.
+Der Hub misst die Geschwindigkeit bei jeder Fahrt neu. Gib unter Travel distance die Strecke zwischen der Freimeldung des Startblocks (OFF) und der Belegtmeldung des Zielblocks (ON) ein. In beiden Richtungen muss OFF zuerst eintreffen. Überlappen sich die Belegungen, wähle eine längere Messstrecke. Der Versuch verwendet keine gespeicherte Geschwindigkeitskalibrierung. Gib nach einem Fahrwegwechsel die Messstrecke für den neuen Fahrweg ein.
 
-![Im Beispiel legt der Zug zwischen den Ereignissen 2110 mm zurück. Miss in C von links und in A von rechts.](images/dlg-geometry.png)
+![Im Beispiel liegen 2110 mm zwischen den Meldungen. Miss nach dem Halt entlang der äußeren roten Pfeile von der Einfahrgrenze bis zur Zugspitze. Miss in C von links und in A von rechts. Gib in beiden Richtungen positive Millimeterwerte ein.](images/dlg-geometry.png)
 
 ## Warum ist Start trial gesperrt?
 
@@ -70,15 +70,21 @@ Desired front clearance ist der gewünschte Abstand zwischen Zugspitze und Block
 
 ## Messen und bestätigen
 
-ARRIVED bedeutet, dass der Zielmelder ausgelöst hat. Warte bis zum Stillstand und trage den Messwert ein. OK übernimmt ihn und setzt das Training fort. Rechne mit einer Rückfahrt. OK – Approved bestätigt das Ergebnis und beendet das Training. Abort verwirft den laufenden Versuch. Ein positiver Last error bedeutet zu weit gefahren, ein negativer zu früh gehalten. Prüfe auch den verbleibenden Abstand.
+ARRIVED bedeutet, dass der Zielmelder ausgelöst hat. Warte bis zum Stillstand und gib die gemessene Einfahrtiefe ein. Ein positiver Last error bedeutet, dass der Zug zu weit gefahren ist, ein negativer, dass er zu früh gehalten hat. Miss bei einer Rückfrage erneut. Sperrt der Hub die Eingabe, prüfe den Wert, die Messstrecke und die Reihenfolge der Meldungen. Nach OK kann die Rückfahrt beginnen. OK – Approved übernimmt das Ergebnis und beendet den Versuch. Abort bricht ihn ab.
 
 ![Das gespeicherte Profil der Szergej enthält je drei Versuche. Next hold ist die Verzögerung vor Fahrstufe null. Bei Fahrstufe 20 sind es vorwärts 2,881 s und rückwärts 6,960 s.](images/dlg-profile.png)
 
 ## Decoder CV · Leseverlauf
 
-Prüfe Name und DCC-Adresse. CV8 hilft beim Erkennen des Herstellers, CV7 bei der Version. Stored baseline zeigt die gespeicherte Referenz, Last read den letzten Lesewert. Ein Strich steht für einen fehlenden Wert. Read history enthält die gespeicherten Auslesevorgänge dieser Lok. Bei Abbruch werden nur bereits empfangene Werte erfasst.
+Prüfe Lokname und DCC-Adresse. CV8 gibt den Hersteller an, CV7 die Version. Öffne den Leseverlauf (Read history) und markiere den gewünschten Eintrag mit dem Stern. Der Hub speichert die Auswahl unter der Lok-ID. Sie bleibt auch nach einer Adressänderung erhalten. Ein weiterer Klick auf den Stern hebt die Auswahl auf.
 
-![Für die Szergej liegen hier noch keine Lesewerte vor. Ein Klick auf eine Zeile öffnet die zugehörige CV.](images/dlg-history.png)
+![Die markierte PROG-Lesung enthält 7 von 8 Werten (Partial). Über den Pfeil nach unten lädst du die JSON-Datei herunter. Der Papierkorb löscht die gespeicherten Werte und lässt den Decoder unverändert. Beim Löschen des markierten Eintrags entfällt auch die Auswahl als Referenz.](images/dlg-history.png)
+
+## Wie vergleiche ich zwei Auslesevorgänge?
+
+Klicke bei einem anderen Eintrag auf Compare. Stored baseline zeigt die markierten Referenzwerte, Selected reading den gewählten Vergleich und Last read die zuletzt gelesenen Werte. Ein orangefarbener Pfeil ↑ zeigt einen höheren Wert als die Referenz, ein türkisfarbener Pfeil ↓ einen niedrigeren. Ein Strich steht für einen fehlenden Wert. Der Vergleich schreibt keine Werte in den Decoder.
+
+![Bei Szergej sank CV3 von 20 auf 10 und CV5 stieg von 190 auf 200. CV4 blieb bei 15. Für CV2 fehlt der Referenzwert, deshalb steht neben der ausgelesenen 0 kein Pfeil.](images/dlg-compare.png)
 
 ## Program decoder · PROG und Bereiche auslesen
 

@@ -24,4 +24,30 @@ Select a block. Use a unique Name. Enter the usable physical length in millimetr
 
 Click empty space. Use Show block names and Show occupancy address to check assignments. Show segments reveals track sections. Zoom in on broken connections. Hide buildings, labels, City Economy cards and the grid independently without deleting them.
 
-![Planned and reserved routes have separate switches.](images/help-layers.png)
+## Where can I turn warnings on or off?
+
+Click an empty part of the track plan. In Layout visibility, find the highlighted Show layout warnings row just below Show grid. It starts enabled and your browser remembers your choice. Turning it off hides the triangles on both the main plan and the sequence map. CHECK and written route warnings remain active.
+
+![The row with the yellow triangle controls all warning markers together. Block names and addresses have separate controls.](images/help-layers.png)
+
+## What does a yellow triangle mean?
+
+Hover over the triangle for details, then select the element in the layout editor. Check the missing motor address on a turnout or the output address on a signal or level crossing. A standalone sensor needs a valid input address. Assign an occupancy address to an ordinary track piece only if a detector monitors it.
+
+![The lower track shows warnings on block A1, the turnout and the round sensor. The upper warning belongs to the signal. Block B1 has a valid sensor assignment.](images/help-warnings.png)
+
+## How do I fix block A1?
+
+Open CHECK. In this example A1 has no occupancy sensor address. In the block properties, enter the address of the track piece or sensor that monitors A1. A triangle also appears if no track piece or sensor on the layout uses the address you entered. The marker disappears when you fix the assignment. Save the layout and click Check again.
+
+![The four triangles correspond to one error and three warnings. Automatic movements to or from A1 cannot start until it has a valid sensor assignment.](images/help-check.png)
+
+## What if the address is correct but feedback is missing?
+
+In CHECK, ON means occupied and OFF means clear. UNKNOWN means the Hub has no valid current reading. This alone does not produce an address triangle. Check the connection and detector, then run the check again after fresh feedback arrives.
+
+## Which run is affected by an address problem?
+
+A yellow triangle marks a configuration problem. In CHECK, look for Start blocked under Saved route errors. The report names the affected movement and any timetable action that uses it. A missing signal output alone is a warning. A missing address outside the chosen path also leaves the run available. Hiding triangles does not change the departure checks.
+
+![The same two faults affect C1 → A1 and its five-minute schedule. The number #228 identifies the turnout. Use the actual wiring to determine its output address.](images/route-check-locked.png)

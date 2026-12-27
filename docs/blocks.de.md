@@ -16,7 +16,7 @@ Vergib einen eindeutigen Namen. Trage unter Length die nutzbare Länge in Millim
 
 ## Block type und Station
 
-Block type beschreibt die Aufgabe des Gleises. Normal bezeichnet ein Durchfahrgleis, Terminal station einen Endbahnhof und Staging einen Schattenbahnhof. Station gruppiert Gleise desselben Bahnhofs. Fahrtziel und Bremsmodus bestimmen den Halt. Der Typ allein plant keinen Halt in B1 ein. Speichere den Gleisplan mit Strg+S.
+Block type beschreibt die Aufgabe des Gleises. Normal bezeichnet ein Durchfahrgleis, Terminal station einen Endbahnhof und Staging einen Schattenbahnhof. Station gruppiert Gleise desselben Bahnhofs. Fahrtziel und Bremsmodus bestimmen den Halt. Der Typ allein plant keinen Halt in B1 ein. Speichere den Gleisplan mit Strg+S. Öffne über die drei Punkte neben Station die Liste, lege einen Bahnhof an oder wähle ihn aus und speichere. Wähle für B1 und B2 dieselbe Zeile, um sie zu gruppieren. Das Beispiel Station-to-Station in Kapitel 17 zeigt die gesamte Einrichtung.
 
 ![Auch ein Durchfahrgleis wie B1 kann Fahrtziel sein.](images/blk-type.png)
 
@@ -86,7 +86,7 @@ Wähle beim Ereignis Add sensor, dann die Adresse und ON oder OFF. Fordere OFF a
 
 ## Verzögerung bei Arrived · Wie weit fährt der Zug noch?
 
-Bei einem geplanten Halt wartet der Hub nach Erfüllung der Arrived-Bedingungen die eingestellte Zeit ab, bevor er das Ereignis verarbeitet und den Haltebefehl sendet. 2000 ms entsprechen zwei Sekunden. Bei 50 mm/s fährt der Zug in dieser Zeit etwa 100 mm weiter. Dazu kommt der Bremsweg. Beginne mit 0 ms. Den Aufenthalt am Bahnhof stellst du in der Fahrsequenz ein.
+Bei einem geplanten Halt wartet der Hub nach Erfüllung der Arrived-Bedingungen die eingestellte Zeit ab, bevor er das Ereignis verarbeitet und den Haltebefehl sendet. 2000 ms entsprechen zwei Sekunden. Bei 50 mm/s fährt der Zug in dieser Zeit etwa 100 mm weiter. Dazu kommt der Bremsweg. Beginne mit 0 ms. Die Wartezeit nach der Ankunft stellst du im Stationsauftrag oder in der Fahrsequenz ein.
 
 ![2000 ms sind nur ein Beispiel. Die Verzögerung bei Arrival gilt für die Annäherung.](images/blk-delay.png)
 

@@ -20,11 +20,39 @@ Kezelő módban kattints az induló blokkra és rendeld hozzá a ténylegesen ot
 
 ![A rajzon két vonat áll. A foglaltság és a mozdony azonosítása két külön ellenőrzés.](images/help-tracking.png)
 
+## Mit tud a követés RailCom nélkül?
+
+A foglaltságérzékelő jelzi, hogy valami van a szakaszon. A pontérzékelő csak az áthaladás pillanatában jelez. Egyik jelből sem derül ki a mozdony címe. A Hub az induló blokkhoz rendelt mozdonyból, a mentett pályakapcsolatokból, a váltóállásokból és a menetirányból következtet arra, melyik vonat érhette el az érzékelőt. Ha egy várt jel kimarad, a korábbi blokk maradhat a táblázatban. Ellenőrizd a vonat tényleges helyét és a követési naplót.
+
+## Miért térhet el a Blokk és a RailCom pozíció?
+
+A Blokk a követés szerinti aktuális blokk. A RailCom pozíció megmutatja, melyik vevő jelenti éppen a mozdony DCC-címét. A példában a 8-as mozdony utolsó ismert blokkja B1, de a címét már az S6.2 szakasz 12-es érzékelője látja. Így két blokk között is azonosíthatod a mozdonyt, és hamarabb észreveheted, ha másik vonat érkezett. Több jelentésnél minden érintett érzékelőt látsz. Ha nincs ismert név, csak a szenzorszám jelenik meg. A gondolatjel azt jelenti, hogy nincs aktuális címjelentés. Ettől a szakasz még lehet foglalt.
+
+![A 3-as mozdonyt a C1 blokk vevője igazolja. A 8-ast a 12-es érzékelő látja B1 és A1 között.](images/help-tracking-position.png)
+
+## Mikor zöld a VERIFIED?
+
+A Verification mindig a Blokk oszlopban látható blokk saját RailCom-érzékelőjét ellenőrzi. Az első jelzésnél, blokk- vagy címváltozáskor a PENDING két másodpercet ad a visszajelzéseknek. Ha pontosan egy cím látszik, az egyezés zöld VERIFIED, az eltérés piros MISMATCH. UNVERIFIED jelenik meg, ha a blokkhoz nincs beállítva RailCom, vagy a vevő nulla vagy több címet jelent. DISABLED esetén a követés inaktív. Egy köztes vevő jelzése önmagában nem igazolja a blokkot, és nem írja át a hozzárendelést.
+
+## Mit jelent az F, az R és a kérdőjel?
+
+A Loco oszlopban az F és az R a mozdony két tájolását jelöli a vevőhöz képest. A mozdony tolatáskor is ugyanúgy állhat a sínen, ezért irányváltáskor a betű változatlan maradhat. A ? azt jelzi, hogy a cím megvan, de a tájolás hiányzik vagy a vevők ellentmondanak egymásnak. Címjelentés nélkül nincs jelvény. A Debug → RailCom live sensors nézetben ellenőrizd a címet és a tájolást. D0 üzeneteknél a Hub irányérzékelési beállítása egyezzen a vevőével.
+
+## Hogyan keresd meg az eltérés okát?
+
+A Következő blokk előrejelzés. Az Aktív szenzorok és a Szakaszrészek az adott mozdonyhoz társított jelzéseket mutatják. Az Utolsó szenzor a legutóbbi találat, a Path gombbal visszanézheted a sorrendet. A Confidence a követés bizonyosságát jelzi. CERTAIN esetén a blokk ismert, LIKELY esetén a jel illik az útvonalhoz, AMBIGUOUS esetén több mozdony is szóba jöhet. Ez külön értékelés a RailCom-ellenőrzéstől. MISMATCH esetén vesd össze a tényleges mozdony címét, a blokkhoz rendelést és az érzékelő számát.
+
 ## Mit foglalt le a Hub?
 
-A jobb oldali vágólapikon nyitja meg a TaskMan panelt. A példában A1-től C1-ig tart az első útvonal, de a Dispatcher még csak A1 és B1 között adott engedélyt a 12-es mozdonynak. A SwitchMan szerint a 20-as, 21-es és 25-ös váltót ez a vonat használja. A Waiting for S6.2 a következő várt visszajelzést jelöli, ezért önmagában még nem jelent elakadást.
+A jobb oldali vágólapikonnal nyisd meg a Feladatkezelőt. A cím melletti szám az aktív menetek száma. A 12-es Szergej célja C1, de a Dispatcher eddig csak az A1 → B1 szakaszra adott engedélyt. Egyetlen útvonalfoglaláshoz (Reservations) három váltózár (Locks) tartozik. A SwitchMan felsorolja a 20-as, 21-es és 25-ös váltót. A kártyán zöld az aktuális blokk, mellette a következő látszik.
 
-![A forgalmi panelen egy engedély és három váltózár látszik. Az SR itt a szekvenciális menetet jelöli.](images/seq-tasks.png)
+![Az SR szekvenciális menetet jelöl. A vonat halad, a következő várt jel az S6.2, ezért a Várakozók számlálója 0. Az első zászló a következő biztonságos blokknál, a második a ciklus végén fejezi be a menetet.](images/seq-tasks.png)
+
+## Egyetlen menet vagy az összes leállítása
+
+A Feladatkezelő fejlécében az Összes leállítása (Stop All) minden aktív mozgást és szekvenciát leállít. Az Összes abortálása (Abort All) ezenfelül egyszer vészleállítást kér a központtól. Ha csak egy menetet szeretnél leállítani, a saját kártyáján nyomd meg a négyzetet. A piros X megszakítja a menetet, és a többi vonatra is ható vészleállítást kér.
+
+![Tervezett megálláskor az aktuális blokk narancssárgára vált. A Szergej C1-ben áll, az előírt várakozás 10 másodperc. Az okot a „Mire vár a vonat?” részben is látod.](images/seq-abort-task.png)
 
 ## Dispatcher és SwitchMan
 
@@ -38,23 +66,17 @@ Válassz helyzetet, majd lépj a Tovább gombbal, vagy indítsd el a lejátszás
 
 ## Figyelem · Running, de a sebesség nulla
 
-A TaskMan → Traffic control → Why waiting? sorában keresd a várt szakaszt. Ha a vonat két érzékelőn áll, a Resume után is maradhat foglaltság. Ellenőrizd a teljes szerelvényt és a másik menetet. Ne oldd fel vaktában a váltózárakat. Két egymásra váró vonatnál előbb döntsd el, melyiknek van szabad menekülőútja.
+A Feladatkezelő → Forgalomirányítás → Mire vár a vonat? sorában keresd a várt szakaszt. Ha a vonat két érzékelőn áll, a Stop után is maradhat foglaltság. Ellenőrizd a teljes szerelvényt és a másik menetet. Ne oldd fel vaktában a váltózárakat. Két egymásra váró vonatnál előbb döntsd el, melyiknek van szabad menekülőútja.
 
 Mikor alakulhat ki patthelyzet? Kézzel indított és menetrend szerinti meneteknél is előfordulhat, hogy két vonat egymás blokkjára vár. A példában Szergej csak akkor mehet tovább B1-ből, ha Bobó elhagyja A1-et. Bobó viszont éppen B1-be szeretne bejutni.
 
 A menetrend összehangolása a te feladatod. A Hub induláskor ellenőrzi az induló blokkot, de nem szimulálja előre az összes kört. Egy Flow-művelet, egy hosszabb váltóállítás vagy egy korábbi várakozás miatt a következő körben már másik vonat érhet előbb B1-hez. Próbáld ki a menetrendet több körön át, és hagyj szabadon egy kitérési lehetőséget, például C1-et.
 
-## Movement · Kivezetésre kerül
+## Melyik menetet válasszam?
 
-A Movements panel Movement fülén még elérhetők a mentett egyszeri menetek. Ezt a fület kivezetjük. Egy célhoz már most használhatod a félautomata Quick Route funkciót. Kattints a pályán a mozdonyra, az útvonalikonra, majd a kívánt célblokkra. Ha a pontos útvonalat is te választanád ki, a Sequential fülön akár egyetlen útvonalat is menthetsz.
+A Mozgások panelen az Állomási fülön két állomás között közlekedő vonatot állíthatsz be. A Szekvenciális fülön te választod ki a pontos útvonalat. Egyetlen mentett menethez adj hozzá egy útvonalat, és hagyd kikapcsolva az Ingamenet és az Ismétlés kapcsolót. Ha csak egy célblokkig szeretnél eljutni mentés nélkül, használd a Quick Route funkciót. A korábbi Normál fül rejtve van. A mentett menetek és a rájuk hivatkozó menetrendi sorok megmaradtak.
 
-![A régi Movement kártya. A Sequential fül megmarad.](images/help-move.png)
-
-## Station Routes · Kivezetésre kerül
-
-Az állomások közötti külön fület is kivezetjük. Például ha C1 és C2 ugyanazon állomás két vágánya, Quick Route módban közvetlenül kattints a kiválasztott vágány blokkjára. Itt te döntesz a célvágányról. A régi Station Routes automatikus vágányválasztását ne várd a Quick Route-tól.
-
-![A régi állomási kapcsolat. Az új menet indítását a Quick Route fejezet mutatja be.](images/help-station.png)
+![Az A1 → B1 → C1 menet egyetlen útvonalból áll. A vonat B1-en áthalad, C1-ben megáll, és ott befejezi a menetet.](images/help-move.png)
 
 ## E-STOP · Miért jelez B2, ha Bobót B1-be várjuk?
 
@@ -63,3 +85,9 @@ Bobó A1-ből B1 felé indul. A Hub a #20-as váltónak az egyenes állásra ad 
 ## Mit ellenőrizz a vészleállítás feloldása előtt?
 
 A Nyugtázás után az E-STOP aktív marad. Nézd meg, hol áll Bobó és a teljes szerelvény, majd ellenőrizd a #20-as váltó csúcssínjeinek tényleges állását. Ha Bobó a helyes vágányon van, nézd meg, maradt-e kocsi B2-ben, és ellenőrizd, hogy a két érzékelő címét vagy bekötését nem cserélted-e fel. Csak akkor oldd fel a vészleállítást, ha az okot elhárítottad, és a Hubban látható foglaltságok és mozdonyhelyzetek egyeznek a terepasztalon látottakkal.
+
+## Mit jelent az „Adatokra vár” jelzés?
+
+Csatlakozáskor vagy a kapcsolat helyreállása után a Forgalomirányítás még várhat a Dispatcher útvonalfoglalásaira vagy a SwitchMan váltózáraira. Amíg valamelyik adat hiányzik, a helyén gondolatjel (—) áll. Az „Adatokra vár” jelzés eltűnik, amint mindkét adat megérkezett. Ha tartósan látszik, ellenőrizd a kapcsolatot a Hubbal.
+
+![A képen még mindkét érték ismeretlen. Ha az Útvonalfoglalások vagy a Váltózárak alatt 0 áll, az adott szolgáltatás már jelezte, hogy nincs ilyen foglalás vagy zár. A vágányok foglaltságát külön ellenőrizd.](images/taskman-awaiting.png)

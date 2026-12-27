@@ -34,7 +34,7 @@ Válaszd ki a Train type értékét. A Locomotive length (mm) mezőbe a mozdony 
 
 ## Mechanical counters · Kilométer és üzemóra
 
-A Kilometre counter és az Operating hours az adott gép számlálóértékei. A Calibrated maximum speed a km/h kijelzés számításához használt sebesség. A számlálók láthatóságát, méretét és tizedesjegyeit a LocoPanel fogaskerekénél állíthatod. A Last run / stopped at mezőben az utolsó rögzített időpontot keresd.
+A Kilometre counter és az Operating hours az adott gép számlálóértékei. A Calibrated maximum speed a km/h kijelzés számításához használt sebesség. A sebesség kijelzési módját, a számlálók láthatóságát, méretét és tizedesjegyeit a LocoPanel fogaskerekénél állíthatod. A Last run / stopped at mezőben az utolsó rögzített időpontot keresd.
 
 ![A 120 km/h a kijelzés kalibrációja. A DCC-fokozatokat a General fülön állítod.](images/loco-values.png)
 
@@ -58,9 +58,9 @@ A kísérleti próba valódi sebességparancsokat küld, és nem foglal útvonal
 
 ## Két különböző távolság
 
-A középső Travel distance az induló blokk OFF és a célblokk ON jelzése között megtett út. Ez eltérhet a B szakasz hosszától. Ha a két foglaltság átfed, ehhez a sebességfokozathoz mindkét irányban kalibrált sebesség kell. Megállás után a szélső piros nyilak szerint mérj a célblokk belépési határától a vonat menetirány szerinti elejéig. Mindkét irányban pozitív milliméterértéket adj meg.
+A Hub minden menetben újra méri a sebességet. A Travel distance mezőbe az induló blokk felszabadulása (OFF) és a célblokk foglalttá válása (ON) között megtett utat írd. Mindkét irányban az OFF jelnek kell előbb érkeznie. Ha a két foglaltság átfed, válassz hosszabb mérési szakaszt. A próba nem használ mentett sebességkalibrációt. Útvonalváltáskor add meg az új útvonalhoz tartozó mérési utat.
 
-![A példában 2110 mm a két esemény közötti út. C-ben balról, A-ban jobbról mérj.](images/dlg-geometry.png)
+![A példában 2110 mm a mérési út. Megállás után a szélső piros nyilak szerint mérj a célblokk belépési határától a vonat elejéig. C-ben balról, A-ban jobbról mérj, és mindkét irányban pozitív értéket adj meg milliméterben.](images/dlg-geometry.png)
 
 ## Miért szürke a Start trial?
 
@@ -70,15 +70,21 @@ A Desired front clearance a vonat eleje és a blokk vége között kívánt hely
 
 ## Mérés és jóváhagyás
 
-Az ARRIVED a célérzékelő jelzése. Várd meg a teljes megállást, majd írd be a mért távolságot. Az OK rögzíti a mérést és folytatja a tanítást, ezért számíts visszamenetre. Az OK – Approved elfogadja az eredményt és lezárja a tanítást. Az Abort elveti a folyamatban lévő próbát. A pozitív Last error túlfutást, a negatív korai megállást jelez. Ellenőrizd a ténylegesen maradó helyet is.
+Az ARRIVED azt jelzi, hogy a célérzékelő foglaltságot jelzett. Várd meg a teljes megállást, majd írd be a mért befutást. A pozitív Last error túlfutást, a negatív korai megállást jelent. Ha a Hub eltérést jelez, mérj újra. Ha nem engedi rögzíteni a mérést, ellenőrizd a beírt értéket, a mérési utat és az érzékelők jelzési sorrendjét. Az OK után a vonat visszaindulhat. Az OK – Approved elfogadja az eredményt és lezárja a próbát. Az Abort megszakítja a próbát.
 
 ![A Szergej mentett profilja három-három próbából áll. A Next hold a nullás sebességparancs előtti késleltetés. DCC 20-nál előre 2,881 s, hátra 6,960 s.](images/dlg-profile.png)
 
 ## Decoder CV · Kiolvasási előzmények
 
-Ellenőrizd a nevet és a DCC-címet. A CV8 a gyártó, a CV7 a verzió azonosításában segít. A Stored baseline a tárolt referencia, a Last read az utolsó kiolvasás. A gondolatjel hiányzó adatot jelent. A Read history a mozdonyhoz mentett kiolvasásokat listázza. Megszakításkor csak a már beérkezett értékek kerülnek az előzményekbe.
+Ellenőrizd a mozdony nevét és DCC-címét. A CV8 a gyártót, a CV7 a verziót jelzi. Nyisd meg a Kiolvasási előzményeket (Read history), és csillagozd meg a referenciának szánt mentést. Az alapértékek a mozdony azonosítójához tartoznak, így címváltoztatás után is megmaradnak. A csillagra újra kattintva megszüntetheted a kijelölést.
 
-![A Szergejhez itt még nincs mentett kiolvasás. Egy sorra kattintva az adott CV-t nyithatod meg.](images/dlg-history.png)
+![A kijelölt PROG-mentésben 8 értékből 7 szerepel (Partial). A lefelé mutató nyíllal letöltheted a JSON-fájlt. A kuka a mentést törli, a dekóder beállításait érintetlenül hagyja. A megcsillagozott mentés törlése a kijelölést is megszünteti.](images/dlg-history.png)
+
+## Hogyan hasonlítsak össze két kiolvasást?
+
+A másik mentésnél kattints a Compare gombra. A Stored baseline a megcsillagozott mentést, a Selected reading az összehasonlításhoz kiválasztott értékeket, a Last read a legutóbbi kiolvasást mutatja. A narancssárga ↑ magasabb, a türkiz ↓ alacsonyabb értéket jelez az alapértékhez képest. A gondolatjel hiányzó adatot jelent. Az összehasonlítás nem ír a dekóderbe.
+
+![A Szergej CV3 értéke 20-ról 10-re csökkent, a CV5 190-ről 200-ra nőtt. A CV4 változatlanul 15. A CV2 alapértéke hiányzik, így a kiolvasott 0 mellett nincs nyíl.](images/dlg-compare.png)
 
 ## Program decoder · PROG és tartományolvasás
 

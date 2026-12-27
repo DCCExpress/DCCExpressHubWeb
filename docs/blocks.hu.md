@@ -16,7 +16,7 @@ Adj a blokknak egyedi nevet. A Length mezőbe a ténylegesen használható hossz
 
 ## Block type és Station
 
-A Block type a vágány szerepét írja le. Például a Normal átmenő vágány, a Terminal station végállomás, a Staging rejtett tároló. A Station mezőben az azonos állomáshoz tartozó blokkokat csoportosíthatod. A megállást a menet célja és a fékezési mód határozza meg. A típustól még nem lesz B1 tervezett megálló. Mentsd a pályát a Ctrl+S billentyűkkel.
+A Block type a vágány szerepét írja le. Például a Normal átmenő vágány, a Terminal station végállomás, a Staging rejtett tároló. A Station mezőben az azonos állomáshoz tartozó blokkokat csoportosíthatod. A megállást a menet célja és a fékezési mód határozza meg. A típustól még nem lesz B1 tervezett megálló. Mentsd a pályát a Ctrl+S billentyűkkel. A Station mező három pontjánál hozd létre vagy válaszd ki az állomást, majd ments. B1 és B2 csoportosításához mindkét blokknál ugyanazt a sort válaszd ki. A 17. fejezet Station-to-Station példája a teljes beállítást bemutatja.
 
 ![B1 átmenő vágányként is lehet egy menet célja.](images/blk-type.png)
 
@@ -86,7 +86,7 @@ Az eseménynél válaszd az Add sensor gombot, keresd meg a címet, majd válasz
 
 ## Arrived késleltetés · Mennyit gurul még?
 
-A célállomáson az Arrived feltételeinek teljesülése után a Hub kivárja a megadott időt az esemény feldolgozása és a megállási parancs előtt. A képen 2000 ms két másodperc. Ha a vonat 50 mm/s sebességgel halad, ezalatt körülbelül 100 mm-t tesz meg, és utána még fékez. Kezdj 0 ms-mal. A menetrend szerinti várakozást a szekvenciális menetben állítsd be.
+A célállomáson az Arrived feltételeinek teljesülése után a Hub kivárja a megadott időt az esemény feldolgozása és a megállási parancs előtt. A képen 2000 ms két másodperc. Ha a vonat 50 mm/s sebességgel halad, ezalatt körülbelül 100 mm-t tesz meg, és utána még fékez. Kezdj 0 ms-mal. A megállás utáni várakozást az állomási vagy szekvenciális menetben állítsd be.
 
 ![A 2000 ms csak példa. Az Arrival késleltetése a közeledés eseményéhez tartozik.](images/blk-delay.png)
 

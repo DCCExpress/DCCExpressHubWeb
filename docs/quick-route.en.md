@@ -10,7 +10,7 @@ In operating mode, click the locomotive in its block. In the pop-up menu, select
 
 ## 2. Click the destination block
 
-Yellow marks the starting block. Click a block outlined in green to request departure immediately. To cancel the selection instead, click an empty area of the layout.
+Yellow marks the starting block. Click a block outlined in green to request departure immediately. To cancel the selection instead, click an empty area of the layout. When several paths lead to a destination, Quick Route and station routes skip faulty alternatives. If every path lacks a turnout address or a block detector, the destination cannot be used for departure. Look up the affected element in CHECK.
 
 ![Locomotive 12 starts at the top left. Two destinations are available in the middle and four on the right.](images/quick-route-targets.png)
 
@@ -20,9 +20,15 @@ A green outline does not mean the route is reserved. The Hub checks each section
 
 ![In the simulation C1 is the destination. Bright lime marks the reservation up to B1. Green shows the planned continuation.](images/qr-drive.png)
 
+## Following a semi-automatic run on LocoPanel
+
+After you choose a destination, the route appears under the Semi-automatic badge. Here locomotive 12, Szergej, is going from A1 via B1 to C1. Waiting for S6.2 means the Hub expects feedback from sensor S6.2. This message can appear while the train is moving.
+
+![The purple SEMI-AUTOMATIC badge appears above the Quick Route and the expected sensor.](images/loco-quick-panel.png)
+
 ## 4. Why is the train waiting?
 
-Click the clipboard icon on the right to open TaskMan. QR identifies the semi-automatic run. Locomotive 12 is bound for C1, but has only been cleared from A1 to B1 so far. SwitchMan shows who holds the turnouts. The Why waiting? line says the Hub expects feedback from S6.2.
+Open Task Manager with the clipboard icon on the right. QR marks a semi-automatic run. Locomotive 12 is bound for C1 but has clearance only from A1 to B1. SwitchMan lists the locked turnouts. The bottom line of the card shows the next expected sensor while the train is moving, here S6.2. Only stopped trains with a reason to wait appear under Why waiting?
 
 ![If the train has already passed the indicated section and the message persists, check its detector and the actual turnout position.](images/qr-status.png)
 

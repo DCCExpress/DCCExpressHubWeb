@@ -10,6 +10,10 @@ Im Beispiel löst die Zugspitze den Melder an der Grenze von B1 aus. Drücke ein
 
 Der erlernte Bremsweg gibt an, wie weit die Zugspitze bei Fahrstufe null unmittelbar ab der Meldung in den Block einfahren würde. Der tatsächliche Bremsweg steht hier für eine angenommene Probefahrt. Die Zeichnung nimmt eine gleichmäßige Verzögerung an. Für jede Geschwindigkeit in mm/s wird ein passendes Messprofil vorausgesetzt. Prüfe auf der Anlage nach jeder Änderung der Reisegeschwindigkeit die Kalibrierung.
 
+## Warum ist nach Stop eine neue Fahrt nötig?
+
+Die Präzisionsbremsung verwendet den bei Reisegeschwindigkeit gemessenen Bremsweg. Nach einem Halt zwischen zwei Blöcken reicht die Strecke bis zum Bremsbeginn möglicherweise nicht aus, um diese Geschwindigkeit wieder zu erreichen. Der Zug kann dann vor oder hinter dem vorgesehenen Haltepunkt zum Stehen kommen. Prüfe vor einem neuen Start den tatsächlichen Standort des Zuges und seine Blockzuordnung.
+
 ## 1. Passt der ganze Zug?
 
 Die Nutzlänge muss Lok, alle Wagen und Reserve aufnehmen. Hier beträgt das Minimum 200 + 160 + 10 = 370 mm. Ein 360-mm-Zug lässt im 400-mm-Block insgesamt 40 mm frei. An jedem Ende muss mindestens die halbe Reserve von 10 mm bleiben, also 5 mm.
@@ -55,3 +59,15 @@ CV3 (Acceleration) bestimmt, wie schnell die Lok beschleunigt. Bei einem größe
 ## Tipp · Ändere jeweils nur eine Einstellung
 
 Lies im Decoderhandbuch nach und notiere den ursprünglichen CV-Wert. Ändere ihn in kleinen Schritten. Wenn du CV4 oder die Reisegeschwindigkeit änderst, wiederhole den Bremsversuch vor dem Automatikbetrieb für jede genutzte Fahrtrichtung. Verwende wie unter Locomotives → Precision Braking beschrieben eine abgetrennte Teststrecke mit ausreichend Platz zum Anhalten. Plane eine Reserve für die Schwankungen der gemessenen Bremswege ein.
+
+## Wo finde ich das Bremsprotokoll?
+
+Öffne Debug und klicke neben Refresh snapshot auf Bremsprotokoll (Brake log). Der Hub speichert die letzten 30 Präzisionshalte im Arbeitsspeicher. Der neueste Eintrag steht oben. Die geöffnete Liste aktualisiert sich alle zwei Sekunden. Beim Neustart des Hubs wird sie geleert.
+
+![Die Schaltfläche für das Bremsprotokoll befindet sich oben im Fenster Runtime Debug. Du kannst das Protokoll öffnen, ohne den Schnappschuss zu aktualisieren.](images/brake-log-open.png)
+
+## Wie viel zusätzlichen Weg verursacht eine Verzögerung?
+
+In dieser Simulation soll Szergej 400 mm nach der Einfahrt in B1 halten. Der Grundbremsweg beträgt 200 mm. Vor dem Bremsen fährt die Lok also noch 200 mm. Bei 100 mm/s dauert das 2 Sekunden. Diese Zeit beginnt mit dem Eingang der Belegtmeldung beim Hub. Der Timer löste 4 ms zu spät aus, der Versand des Befehls dauerte 6 ms. In diesen 10 ms legt die Lok bei dieser Geschwindigkeit schätzungsweise 1 mm zusätzlich zurück.
+
+![DCC 0 sent bestätigt, dass der Hub den Haltebefehl gesendet hat. Est. extra travel gibt den geschätzten zusätzlichen Weg an. Prüfe den tatsächlichen Haltepunkt auf der Anlage.](images/brake-log.png)

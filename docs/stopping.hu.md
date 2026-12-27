@@ -10,6 +10,10 @@ A példában a vonat eleje a B1 határánál bekapcsolja az érzékelőt. Nyomd 
 
 A betanult fékút azt mutatja, meddig jutna a vonat eleje, ha a belépési jelre azonnal kiadnánk a nullparancsot. A tényleges fékút itt egy elképzelt próba eredménye. A rajz állandó lassulást feltételez. A sebességet mm/s-ban adhatod meg, minden példához feltételezünk egy azon a sebességen mért profilt. A valódi pályán az utazósebesség módosításakor ellenőrizd a hozzá tartozó fékpróbát.
 
+## Miért kell új menetet indítani Stop után?
+
+A precíziós fékezés az adott utazósebességnél mért fékúttal számol. Ha a vonat két blokk között megáll, újraindításkor a fékezés kezdetéig már kevés lehet a távolság az utazósebesség eléréséhez. Ilyenkor a vonat a tervezett megállási pont előtt vagy után állhat meg. Új menet indítása előtt ellenőrizd a vonat tényleges helyét és a blokkhoz rendelését.
+
 ## 1. Elfér a teljes szerelvény?
 
 A blokk hasznos hossza legalább a mozdony, az összes kocsi és a tartalék összege legyen. Példánkban 200 + 160 + 10 = 370 mm a minimum. A 400 mm-es blokkban a 360 mm-es szerelvény két végére összesen 40 mm jut. A 10 mm tartalék fele, azaz legalább 5 mm kell mindkét végén.
@@ -55,3 +59,15 @@ A CV3 (Acceleration) a gyorsítást szabályozza. Nagyobb értéknél a mozdony 
 ## Tipp · Egyszerre egy beállítást változtass
 
 Nézd meg a dekóder kézikönyvét, és írd fel az eredeti CV-értéket. Kis lépésekben állíts rajta. Ha a CV4-et vagy az utazósebességet módosítod, ismételd meg a fékpróbát mindkét használt menetirányban, még az automatikus menetek előtt. A Locomotives → Precision Braking részben leírtak szerint használj elkülönített, a megálláshoz elegendően hosszú tesztpályát. Az új mérések alapján hagyj tartalékot a fékút ingadozására is.
+
+## Hol találom a Féknaplót?
+
+Nyisd meg a Debug ablakot, majd kattints a Refresh snapshot melletti Féknapló (Brake log) gombra. A Hub a legutóbbi 30 precíziós megállást őrzi a memóriában. A legfrissebb van legfelül. A megnyitott lista két másodpercenként frissül, a Hub újraindításakor kiürül.
+
+![A Féknaplót a Runtime Debug ablak tetején találod. A megnyitásához nem kell frissítened a pillanatképet.](images/brake-log-open.png)
+
+## Mennyi többletutat okozhat a késés?
+
+A szimulált példában a Szergejnek a B1 blokk elejétől 400 mm-re kell megállnia. Az alapfékút 200 mm, így fékezés előtt még 200 mm-t kell haladnia. Ez 100 mm/s sebességnél 2 másodperc. A Hub ezt az időt a foglaltságjelzés beérkezésétől számolja. Az időzítő 4 ms-ot késett, a parancs elküldése 6 ms-ig tartott. A 10 ms alatt a mozdony becslés szerint még 1 mm-t tett meg.
+
+![A DCC 0 sent azt jelzi, hogy a Hub elküldte a megállási parancsot. Az Est. extra travel az időzítésből becsült többletút. A tényleges megállási helyet a pályán ellenőrizd.](images/brake-log.png)

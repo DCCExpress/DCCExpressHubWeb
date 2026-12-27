@@ -16,7 +16,7 @@ Give the block a unique name. In Length enter its usable length in millimetres. 
 
 ## Block type and Station
 
-Block type describes the track’s role. Normal is a through block, Terminal station a terminus and Staging hidden storage. Use Station to group tracks at the same station. The route destination and braking mode determine the stop. Selecting a type alone does not schedule a stop in B1. Save the layout with Ctrl+S.
+Block type describes the track’s role. Normal is a through block, Terminal station a terminus and Staging hidden storage. Use Station to group tracks at the same station. The route destination and braking mode determine the stop. Selecting a type alone does not schedule a stop in B1. Save the layout with Ctrl+S. Click the three dots beside Station, create or select a station and save. To group B1 and B2 select the same row for both blocks. See the Station-to-Station example in Chapter 17 for the complete setup.
 
 ![B1 can be the destination even when classified as a through block.](images/blk-type.png)
 
@@ -86,7 +86,7 @@ Choose Add sensor for the event, select the address and set ON or OFF. Require O
 
 ## Arrived delay · How far will the train travel?
 
-At a scheduled stop, once the Arrived conditions are met, the Hub waits for the specified time before processing the event and issuing the stop command. Here 2000 ms means two seconds. At 50 mm/s the train travels about 100 mm in that time, plus braking distance. Start with 0 ms. Set station dwell time in the sequential movement.
+At a scheduled stop, once the Arrived conditions are met, the Hub waits for the specified time before processing the event and issuing the stop command. Here 2000 ms means two seconds. At 50 mm/s the train travels about 100 mm in that time, plus braking distance. Start with 0 ms. Set the dwell time after arrival in the station task or sequential movement.
 
 ![2000 ms is an example only. The Arrival delay belongs to the approach event.](images/blk-delay.png)
 

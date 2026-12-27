@@ -34,7 +34,7 @@ Choose Train type. Enter the length of the locomotive in Locomotive length (mm) 
 
 ## Mechanical counters · Distance and operating hours
 
-Kilometre counter and Operating hours belong to this locomotive. Calibrated maximum speed sets the scale for the km/h display. Use the LocoPanel gear to change counter visibility, size and decimal places. Last run / stopped at shows the most recently recorded time.
+Kilometre counter and Operating hours belong to this locomotive. Calibrated maximum speed sets the scale for the km/h display. Use the LocoPanel gear to choose the speed unit and change counter visibility, size and decimal places. Last run / stopped at shows the most recently recorded time.
 
 ![120 km/h calibrates the display. Set DCC steps under General.](images/loco-values.png)
 
@@ -58,9 +58,9 @@ This experimental trial sends real speed commands without reserving a route. Use
 
 ## Two different distances
 
-The central Travel distance is the distance travelled from start block OFF to destination ON. It can differ from the length of B. Overlapping occupancy requires speed calibration in both directions at this step. After stopping, follow the outer red arrows. Measure from the destination entry boundary to the leading end of the train. Enter positive millimetres in either direction.
+The Hub measures speed on every pass. Enter the distance travelled from the moment the starting block clears (OFF) until the destination becomes occupied (ON) in Travel distance. OFF must come first in both directions. If the two occupancy signals overlap, choose a longer approach. The trial does not use a saved speed calibration. When you change routes, enter the distance for the new route.
 
-![In this example the train travels 2110 mm between events. Measure from the left in C and from the right in A.](images/dlg-geometry.png)
+![The example uses 2110 mm between sensor events. After stopping, follow the outer red arrows and measure from the entry boundary to the front of the train. Measure from the left in C and from the right in A. Enter positive millimetres in both directions.](images/dlg-geometry.png)
 
 ## Why is Start trial disabled?
 
@@ -70,15 +70,21 @@ Desired front clearance is the gap between the train front and the block end. A 
 
 ## Measure and approve
 
-ARRIVED means the destination sensor triggered. Wait for a complete stop before entering the measurement. OK records it and continues training, so expect a return run. OK – Approved accepts the result and ends training. Abort discards the current trial. Positive Last error means overshoot, negative means stopping short. Also check the remaining physical clearance.
+ARRIVED means the destination detector has triggered. Wait for a complete stop, then enter how far the train entered the block. Positive Last error means overshoot, negative means stopping short. If prompted, measure again. If the Hub blocks the entry, check the value, travel distance and order of sensor events. OK records the measurement and may start the return run. OK – Approved accepts the result and ends training. Abort cancels the trial.
 
 ![Szergej’s saved profile has three trials per direction. Next hold is the delay before the speed-zero command. At step 20 it is 2.881 s forward and 6.960 s in reverse.](images/dlg-profile.png)
 
 ## Decoder CV · Read history
 
-Check the name and DCC address. CV8 helps identify the manufacturer and CV7 the version. Stored baseline shows the saved reference. Last read shows the latest reading. A dash means no value is available. Read history lists reads saved for this locomotive. If interrupted, only values already received are recorded.
+Check the locomotive name and DCC address. CV8 identifies the manufacturer and CV7 the version. Open Read history and star the reading you want as the baseline. The Hub stores this choice under the locomotive ID, so it survives a change of DCC address. Click the star again to clear the selection.
 
-![No saved reads are available here for Szergej. Click a row to open its CV.](images/dlg-history.png)
+![This PROG reading contains 7 of 8 values (Partial). The down arrow downloads a JSON file. The bin deletes the saved reading and leaves the decoder unchanged. Deleting the starred reading also clears the baseline selection.](images/dlg-history.png)
+
+## How do I compare two readings?
+
+Choose Compare on another reading. Stored baseline shows the starred values, Selected reading shows the values you chose to compare and Last read shows the latest read values. Orange ↑ means higher than the baseline and teal ↓ means lower. A dash means no value is available. Comparing readings does not write to the decoder.
+
+![On Szergej, CV3 fell from 20 to 10 and CV5 rose from 190 to 200. CV4 stayed at 15. CV2 has no baseline, so the value 0 appears without an arrow.](images/dlg-compare.png)
 
 ## Program decoder · PROG and range reads
 

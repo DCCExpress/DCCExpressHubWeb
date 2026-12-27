@@ -10,17 +10,49 @@ Im linken Bedienfeld kannst du alle Funktionen einer Lok oder mehrere Lokkarten 
 
 ## 2. Fahrregler und Symbole in den Ecken
 
-Das Zahnrad links öffnet die Zählereinstellungen. Die vier Quadrate rechts wechseln zur Kartenansicht. A markiert das A-Ende der Lok. Unter Orientation geben Normal und Reversed die Ausrichtung auf dem Gleis an. Ändere sie nur im Stand und ohne aktive Aufgabe oder Reservierung.
+Das Zahnrad links öffnet die LocoPanel-Einstellungen. Die vier Quadrate rechts wechseln zur Kartenansicht. A markiert das A-Ende der Lok. Unter Orientation geben Normal und Reversed die Ausrichtung auf dem Gleis an. Ändere sie nur im Stand und ohne aktive Aufgabe oder Reservierung.
 
 ![Oben steht die geschätzte Geschwindigkeit in km/h, darunter Strecke und Betriebsstunden. Die blauen Tasten F0 und F1 sind aktiv.](images/loco-control.png)
 
 ## 3. Geschwindigkeit, Richtung und Halt
 
-Mit dem Schieberegler dosierst du die Geschwindigkeit. Die Tasten 5–100 wählen einen Prozentsatz des Höchstwerts. Bei maximal 80 DCC-Fahrstufen wählt die Taste 40 die Fahrstufe 32. Reverse und Forward wählen die Richtung. Halte vor dem Richtungswechsel an. Stop setzt die Geschwindigkeit der gewählten Lok auf null. Emergency steuert den Nothalt der Zentrale und betrifft auch andere Züge.
+Im Handbetrieb dosierst du die Geschwindigkeit mit dem Schieberegler. Die Tasten 5–100 wählen einen Prozentsatz des Höchstwerts. Bei maximal 80 DCC-Fahrstufen wählt die Taste 40 die Fahrstufe 32. Reverse und Forward wählen die Richtung. Halte vor dem Richtungswechsel an. Stop setzt die Geschwindigkeit der gewählten Lok auf null. Emergency steuert den Nothalt der Zentrale und betrifft auch andere Züge.
+
+## Automatik- und Halbautomatikbetrieb
+
+LocoPanel und Lokkarten wechseln die Ansicht für jede Lok einzeln. Die blaue Anzeige „Automatik“ kennzeichnet eine Sequenz, die violette Anzeige „Halbautomatik“ eine Quick Route. Anstelle von Schieberegler, Prozenttasten und Richtungstasten siehst du die Fahrstraße und den Fahrtstatus. Der Hub verwendet die eingestellte Reisegeschwindigkeit und steuert Bremsvorgänge und Wartezeiten. Geschwindigkeitsanzeige und Funktionstasten bleiben verfügbar.
+
+![Szergej mit Adresse 12 fährt auf der zweiten Fahrstraße mit DCC-Fahrstufe 24. F0 und F1 sind aktiv.](images/loco-auto-panel.png)
+
+## Welche Lok kann ich von Hand fahren?
+
+Achte auf die Betriebsart jeder Karte. Hier fährt Szergej eine Sequenz, Bobó zum gewählten Zielblock und Csörgő lässt sich von Hand fahren. Die Auswahl einer Karte ändert die Betriebsart der anderen Loks nicht. Sobald der Hub die Fahrt beendet und die Lok freigibt, kehren die Bedienelemente für den Handbetrieb zurück.
+
+![Die Karten zeigen von oben nach unten Automatik, Halbautomatik und Handbetrieb. Nur Csörgő hat einen Geschwindigkeitsregler.](images/loco-auto-cards.png)
+
+## Die gesamte Fahrt beenden
+
+Die gelbe Taste Stopp (Stop) hält die gewählte Lok an und beendet ihre gesamte Fahrt. Das Quadrat in der entsprechenden Zeile im TaskMan oder unter Bewegungen hat dieselbe Wirkung. Auch während einer Wartezeit entfallen alle weiteren Abschnitte, die Rückfahrt im Pendelbetrieb und alle Wiederholungen. Der gespeicherte Plan bleibt erhalten.
+
+## Was passiert nach dem Abbruch?
+
+Die rote Taste Abbruch (Abort) beendet die gewählte Fahrt und fordert bei der Zentrale einen E-STOP an. Das betrifft auch andere Züge. Ist die Gefahr beseitigt, hebt Fortsetzen (Resume) den Nothalt der Zentrale auf. Eine neue Fahrt musst du separat starten.
+
+![Die rote Taste Resume und E-STOP ACTIVE zeigen den Nothalt an. Die Geschwindigkeit ist null und der Regler ist gesperrt.](images/loco-abort-cards.png)
+
+## Wo finde ich den Nothalt?
+
+Den zentralen E-STOP findest du in der Statusleiste des Gleisbilds. Auf Mobilgeräten und auf der Programmierseite bleibt über der aktiven Fahrt eine eigene Nothalttaste verfügbar. Bei Gefahr sofort E-STOP betätigen.
+
+![Auf dem Mobilgerät steht ESTOP über der Lok. Stop und Abort für diese Fahrt befinden sich unter der Fahrstraße.](images/loco-mobile-estop.png)
+
+## Warum ist die Reisegeschwindigkeit für die Präzisionsbremsung wichtig?
+
+Die Präzisionsbremsung verwendet den bei Reisegeschwindigkeit gemessenen Bremsweg. Nach einem Halt zwischen zwei Blöcken reicht die Strecke bis zum Bremsbeginn möglicherweise nicht aus, um diese Geschwindigkeit wieder zu erreichen. Der Zug kann dann vor oder hinter dem vorgesehenen Haltepunkt zum Stehen kommen. Prüfe vor einem neuen Start den tatsächlichen Standort des Zuges und seine Blockzuordnung.
 
 ## 4. Loco Card – mehrere Loks im Blick
 
-Klicke zum Auswählen auf eine freie Stelle der Karte. Der grüne Rahmen zeigt die Auswahl. Die Pfeile wählen die Richtung, das Quadrat hält die Lok dieser Karte an. Rechts oben steht die DCC-Fahrstufe des Schiebereglers. Unten siehst du Manual oder die aktuelle Aufgabe. Das Reglersymbol rechts oben im Bedienfeld führt zum großen Fahrregler zurück.
+Klicke zum Auswählen auf eine freie Stelle der Karte. Der grüne Rahmen markiert die gewählte Lok. Im Handbetrieb wählst du mit den Pfeilen die Richtung, stellst mit dem Regler die Geschwindigkeit ein und hältst die Lok mit dem Quadrat an. Die Karte verwendet dieselbe Geschwindigkeitseinheit wie der Hauptregler. Das Reglersymbol rechts oben führt zurück zur Einzelansicht.
 
 ![Bei der Csörgő sind Licht und Motor blau, das Horn ist aus. F3 und F4 lassen sich auch ohne eigenes Symbol bedienen.](images/loco-compact.png)
 
@@ -48,14 +80,14 @@ Der Browser merkt sich diese Ansicht. Name und Symbol stammen weiterhin aus den 
 
 ![Die ersten fünf Tasten der Csörgő. Kürt (Horn) steht an der Stelle von F2.](images/loco-legend.png)
 
-## 9. Zähleranzeige einstellen
+## 9. LocoPanel-Einstellungen
 
-Das Zahnrad öffnet die gemeinsamen Anzeigeeinstellungen. Show Km zeigt die Strecke, Show Worktime die Betriebsstunden. Show daily values zählt seit dem letzten Start des Hub-Servers. Startete der Server mittags, beginnt die Zählung mittags. Schalte die Option für die Gesamtwerte aus.
+Klicke auf das Zahnrad. Wähle unter Geschwindigkeitsanzeige die geschätzte Geschwindigkeit in km/h (Standard) oder die aktuelle DCC-Fahrstufe. Die Auswahl gilt sofort für den Hauptregler und alle Lokkarten. Der Browser speichert deine Auswahl. Der Wechsel der Geschwindigkeitseinheit ändert nur die Anzeige.
 
-![Integer digits und Digit height bestimmen die Anzahl der Vorkommastellen und die Ziffernhöhe. Die beiden Decimals-Felder regeln die Nachkommastellen getrennt. Red fractional drums hebt sie rot hervor.](images/loco-settings.png)
+![Strecke und Betriebsstunden lassen sich einzeln einblenden. Die Tageswerte zählen ab dem letzten Hub-Start. Schalte diese Option für die Gesamtwerte aus. Lege die Anzahl der Vorkommastellen und die Ziffernhöhe fest. Wähle die Nachkommastellen für jeden Zähler einzeln und hebe sie bei Bedarf rot hervor.](images/loco-settings.png)
 
 ## 10. Zähler der einzelnen Lok
 
-Unter Locomotives → Mechanical counters findest du Kilometerstand und Betriebsstunden der gewählten Lok. Calibrated maximum speed dient zur Berechnung der Anzeige. Bei maximaler DCC-Fahrstufe 100 und einer kalibrierten Höchstgeschwindigkeit von 120 km/h zeigt Fahrstufe 20 geschätzte 24 km/h an.
+Unter Locomotives → Mechanical counters findest du Kilometerstand und Betriebsstunden der gewählten Lok. Calibrated maximum speed bestimmt die Umrechnung in geschätzte km/h. Bei maximaler DCC-Fahrstufe 100 und einer kalibrierten Höchstgeschwindigkeit von 120 km/h zeigt Fahrstufe 20 entweder 24 km/h oder 20 DCC an.
 
 ![Fehlt ein Zähler, prüfe zuerst die Anzeigeoptionen über das Zahnrad.](images/loco-values.png)

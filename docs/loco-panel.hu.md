@@ -10,17 +10,49 @@ Nyisd meg a Layout Panelt. Kattints a bal felső mozdonyképre, majd válassz a 
 
 ## 2. A teljes vezérlő és a sarokikonok
 
-Balra a fogaskerék a számlálókat állítja, jobbra a négy négyzet a kártyanézetet nyitja. A képen az A a mozdony A végét jelöli. Ha megjelenik az Orientation sor, a Normal és Reversed a pályához viszonyított tájolást adja meg. Csak álló, szabad mozdonyon módosítsd.
+A bal oldali fogaskerék a LocoPanel beállítások ablakot nyitja meg. A jobb oldali négy négyzettel válthatsz kártyanézetre. A képen az A a mozdony A végét jelöli. Ha megjelenik az Orientation sor, a Normal és Reversed a pályához viszonyított tájolást adja meg. Csak álló, szabad mozdonyon módosítsd.
 
 ![Felül a becsült km/h, alatta a távolság és az üzemóra. Az F0–F28 közül a kék F0 és F1 aktív.](images/loco-control.png)
 
 ## 3. Sebesség, irány és megállás
 
-A csúszkával finoman állíthatsz sebességet. Az 5–100 gombok a beállított maximum százalékát kérik. Ha a maximum 80 DCC-fokozat, a 40-es gomb 32-es fokozatot kér. A Reverse és Forward menetirányt választ. Irányváltás előtt állj meg. A Stop a kiválasztott mozdony sebességét nullázza. Az Emergency a parancsközpont vészleállítását vezérli, így más vonatokat is érint.
+Kézi módban a csúszkával finoman állíthatsz sebességet. Az 5–100 gombok a beállított maximum százalékát kérik. Ha a maximum 80 DCC-fokozat, a 40-es gomb 32-es fokozatot kér. A Reverse és Forward menetirányt választ. Irányváltás előtt állj meg. A Stop a kiválasztott mozdony sebességét nullázza. Az Emergency a parancsközpont vészleállítását vezérli, így más vonatokat is érint.
+
+## Automata és félautomata vezérlés
+
+A LocoPanel és a mozdonykártya mozdonyonként vált nézetet. Szekvenciánál a kék Automata, Quick Route esetén a lila Félautomata jelzés jelenik meg. A csúszka, a százalékos sebességgombok és a kézi irányváltás helyén az aktív útvonalat és a menet állapotát látod. A Hub a beállított utazósebességgel vezeti a mozdonyt, és gondoskodik a fékezésről és a várakozásról. A sebességkijelző és a funkciógombok elérhetők maradnak.
+
+![A 12-es Szergej a második útvonalon halad a 24-es DCC-fokozaton. Az F0 és az F1 aktív.](images/loco-auto-panel.png)
+
+## Melyik mozdonyt vezethetem kézzel?
+
+Mindig az adott kártya üzemmódját nézd. A képen a Szergej szekvenciát futtat, Bobó a kijelölt célblokk felé halad, a Csörgőt pedig kézzel vezetheted. A kártya kiválasztásakor a többi mozdony üzemmódja változatlan marad. Amikor a Hub lezárja a menetet és elengedi a mozdonyt, visszatérnek a kézi kezelőszervek.
+
+![A három kártya felülről lefelé automata, félautomata és kézi üzemet mutat. Csak a Csörgőnél látszik a sebességcsúszka.](images/loco-auto-cards.png)
+
+## A teljes menet leállítása
+
+A sárga Állj (Stop) megállítja a kiválasztott mozdonyt, és megszakítja a teljes menetét. A TaskManban és a Mozgásoknál ugyanezt teszi a menet sorában a négyzet. Ha várakozás közben állítod le a menetet, a hátralévő szakaszok, az ingamenet visszaútja és az ismétlések is elmaradnak. A mentett terv megmarad.
+
+## Mi történik az Abort után?
+
+A piros Megszakítás (Abort) lezárja a kiválasztott menetet, és E-STOP-ot kér a központtól. Ez a többi vonatot is érinti. A veszély elhárítása után a Folytatás (Resume) feloldja a központ vészleállítását. A megszakított menetet külön kell újraindítani.
+
+![A piros Resume gomb és az E-STOP ACTIVE felirat jelzi a vészleállítást. A sebesség nulla, a csúszka le van tiltva.](images/loco-abort-cards.png)
+
+## Hol találom a vészleállítót?
+
+A központi E-STOP a pályanézet állapotsorában érhető el. Mobilon és a programozási nézetben az aktív menet fölött külön vészleállító gomb marad. Vészhelyzetben azonnal használd az E-STOP-ot.
+
+![Mobilon az ESTOP gomb a mozdony fölött látszik, a menet saját Stop és Abort gombjai az útvonal alatt maradnak.](images/loco-mobile-estop.png)
+
+## Miért számít az utazósebesség a precíziós fékezésnél?
+
+A precíziós fékezés az adott utazósebességnél mért fékúttal számol. Ha a vonat két blokk között megáll, újraindításkor a fékezés kezdetéig már kevés lehet a távolság az utazósebesség eléréséhez. Ilyenkor a vonat a tervezett megállási pont előtt vagy után állhat meg. Új menet indítása előtt ellenőrizd a vonat tényleges helyét és a blokkhoz rendelését.
 
 ## 4. Loco Card – több mozdony egy helyen
 
-A kártya üres részére kattintva válassz mozdonyt. A zöld keret jelzi a kiválasztást. A két nyíl az irányt váltja, a négyzet megállítja a kártyán látható mozdonyt. A csúszka mellett a jobb felső szám a DCC-fokozatot mutatja. Alul a Manual vagy az aktuális feladat látszik. A jobb felső csúszkák ikonjával térhetsz vissza a teljes vezérlőhöz.
+Kattints a kártya üres részére a kiválasztáshoz. A zöld keret jelzi a kijelölt mozdonyt. Kézi módban a nyilakkal választhatsz irányt, a csúszkával állíthatod a sebességet, a négyzettel megállíthatod a mozdonyt. A kártya ugyanazt a sebességegységet használja, mint a főpanel. A jobb felső csúszkák ikonjával térhetsz vissza a teljes vezérlőhöz.
 
 ![A Csörgőn a lámpa és a motor kék, a kürt inaktív. Az F3 és F4 saját ikon nélkül is használható.](images/loco-compact.png)
 
@@ -48,14 +80,14 @@ Ez a nézetválasztás a böngészőben marad meg. A funkció nevét és ikonjá
 
 ![A Csörgő első öt gombja ikonokkal és feliratokkal. A Kürt az F2 helyén látható.](images/loco-legend.png)
 
-## 9. Számlálók a panelen
+## 9. LocoPanel beállítások
 
-A fogaskerék a panel közös megjelenítését állítja. A Show Km a távolságot, a Show Worktime az üzemórát mutatja. A Show daily values a Hub szerverének indulása óta gyűjtött értékeket mutatja. Ha a szerver délben indult, a számlálás is déltől értendő. Kapcsold ki az összesített értékekhez.
+Kattints a fogaskerékre. A Sebességkijelzés alatt válaszd a becsült sebességet (km/h, alapértelmezett) vagy az aktuális DCC-fokozatot. A beállítás azonnal érvényes a fő panelen és az összes mozdonykártyán. A böngésző megjegyzi a választást. A sebességegység váltása csak a kijelzést módosítja.
 
-![Integer digits és Digit height az egész számjegyek számát és magasságát adja meg. A két Decimals mező külön állítja a tizedesjegyeket. A Red fractional drums pirossal emeli ki őket.](images/loco-settings.png)
+![A megtett távolságot és az üzemórát külön kapcsolhatod be. A napi értékek a Hub legutóbbi indítása óta gyűlnek. Kapcsold ki ezt az opciót az összesített értékekhez. Beállíthatod a számjegyek számát és magasságát, számlálónként a tizedesjegyek számát, valamint a piros kiemelést.](images/loco-settings.png)
 
 ## 10. A mozdony saját számlálói
 
-A Locomotives → Mechanical counters fülön a kiválasztott gép kilométer- és üzemóra-értékeit találod. A Calibrated maximum speed a sebességkijelző számításához kell. Ha 100 a legnagyobb DCC-fokozat és 120 km/h a kalibrált maximum, a 20-as fokozat kijelzett értéke 24 km/h. Ez számított becslés.
+A Locomotives → Mechanical counters fülön találod a kiválasztott mozdony számlálóit. A Calibrated maximum speed a km/h-ban megadott becsléshez kell. Ha 100 a legnagyobb DCC-fokozat és 120 km/h a kalibrált végsebesség, a 20-as fokozat kijelzése 24 km/h vagy 20 DCC.
 
 ![Ha a számláló hiányzik, először a panel fogaskerekénél ellenőrizd a láthatóságát.](images/loco-values.png)

@@ -24,13 +24,19 @@ Publish the two assets referenced by studio/index.html together with that file. 
 
 [Magyar](docs/quick-route.hu.md) · [English](docs/quick-route.en.md) · [Deutsch](docs/quick-route.de.md)
 
+## Station-to-Station
+
+[Magyar](docs/station-to-station.hu.md) · [English](docs/station-to-station.en.md) · [Deutsch](docs/station-to-station.de.md)
+
 ## Sequential movements
 
 [Magyar](docs/sequential.hu.md) · [English](docs/sequential.en.md) · [Deutsch](docs/sequential.de.md)
 
 After editing a chapter in all three languages, run `node docs/build-guide.cjs` to refresh the offline chapters in `guide.html`.
 
-## User guide · v0.1.0-alpha.14
+## User guide · v0.1.0-alpha.15
+
+[Alpha 15 downloads](https://github.com/DCCExpress/DCCExpressHub/releases/tag/alpha15) · [Installation](https://github.com/DCCExpress/DCCExpressHub#installation) · [Raspberry Pi (64-bit)](https://github.com/DCCExpress/DCCExpressHub#raspberry-pi-64-bit)
 
 - Your first train — [HU](docs/start.hu.md) · [EN](docs/start.en.md) · [DE](docs/start.de.md)
 - Manual driving with one turnout — [HU](docs/demo.hu.md) · [EN](docs/demo.en.md) · [DE](docs/demo.de.md)

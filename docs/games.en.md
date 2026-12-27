@@ -1,6 +1,6 @@
 # Games on the layout
 
-Choose a game using the toolbar gamepad. The Games tab on the right shows the selected activity. You still drive the trains.
+Open the Games tab on the right using the gamepad icon, then click Choose game. You still drive the trains.
 
 ## City Economy · First delivery
 

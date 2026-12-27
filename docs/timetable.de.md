@@ -1,12 +1,12 @@
 # Fahrplan und Modellzeit
 
-Wähle Timetable über das Gamepad oben. FastClock bewegt die Modellzeit. Die Fahrplansteuerung startet die fälligen Aufgaben separat.
+Öffne rechts im Reiter Spiele die Spielauswahl und wähle Fahrplan. Halte den Fahrplan an und klicke auf Fahrplan bearbeiten. Die Tabelle öffnet sich direkt. Eine Zeile kann mehrere Aktionen starten. Wähle From–To für eine direkte Fahrt, Sequential Movement für eine gespeicherte Sequenz oder Skript für ein gespeichertes Skript.
 
 ## Erste Abfahrt um 08:15
 
-Öffne bei gestopptem Fahrplan Edit timetable. Wähle Add row → Exact time und stelle 08:15 Uhr ein. Füge mit From–To die Fahrt A1 → B1 → C1 hinzu, aktiviere die Zeile und speichere sie. Um 08:15 Uhr erhält der Zug in A1 den Auftrag. Ist A1 leer oder dem Block keine Lok zugeordnet, überspringt der Hub diese Abfahrt. Sollte Bobó bereits dort stehen, prüfe die Position der Lok, die Blockzuordnung und die Belegtmeldung.
+Klicke auf Zeile hinzufügen, wähle Uhrzeit und stelle 08:15 Uhr ein. Klicke neben From–To auf die drei Punkte und wähle A1 → B1 → C1. Aktiviere die Zeile und speichere den Fahrplan. Um 08:15 Uhr Modellzeit erhält der Zug in A1 den Auftrag. Ist A1 leer oder dem Block keine Lok zugeordnet, überspringt der Hub diese Abfahrt.
 
-![Every N minutes wiederholt sich. Current + Offset zählt ab Fahrplanstart. Eine Zeile kann mehrere Aktionen starten.](images/help-schedule.png)
+![Beide Zeilen sind aktiviert. Der erste Zug soll um 08:15 Uhr aus A1 abfahren, der zweite um 08:16 Uhr aus A2. Beide Fahrwege führen über B1.](images/help-schedule.png)
 
 ## Können mehrere Züge gleichzeitig abfahren?
 
@@ -14,10 +14,16 @@ Ja, du kannst mehrere Abfahrten für dieselbe Uhrzeit planen. Brauchen zwei Züg
 
 ## Achtung · Das Anhalten der Modelluhr hält die Züge nicht an!
 
-Bereits gestartete Züge fahren weiter, wenn du die Modelluhr anhältst. Neue planmäßige Abfahrten sind erst möglich, wenn du die Uhr wieder startest. Drücke bei Gefahr E-STOP.
+Wenn du die Modelluhr anhältst, fahren bereits gestartete Züge weiter. Abfahrten zu festen Uhrzeiten und in Minutenintervallen richten sich nach FastClock. Current + Offset misst die seit dem Fahrplanstart verstrichene Echtzeit und kann auch bei angehaltener Modelluhr einen Zug starten. Drücke bei Gefahr E-STOP.
 
 ![Hier läuft FastClock bei gestopptem Fahrplan.](images/help-clock.png)
 
 ## Fahrplan starten und beenden
 
 Beginne mit 1×. Prüfe Lok und Fahrweg und starte Uhr und Fahrplan vor der Abfahrtszeit. Ein Panelwechsel beendet den Fahrplan nicht. Prüfe nach Finish die laufenden Aufgaben in TaskMan.
+
+## Was passiert mit einer gesperrten Abfahrt?
+
+Unter der betroffenen Aktion erscheint die rote Meldung Start gesperrt. Der Hub prüft From–To-Fahrten, Sequenzen und Aktionen, die auf früher unter Standard gespeicherte Fahrten verweisen. Die Abfahrtszeit hebt die Sperre nicht auf. Korrigiere die gemeldete Fahrstraße oder Adresse und prüfe die nächste Abfahrt. Andere gültige Aktionen können weiterhin starten.
+
+![Die Fahrt C1 → A1 ist alle fünf Minuten vorgesehen. Sie bleibt gesperrt, solange die Melderzuordnung von A1 und die Ausgangsadresse der Weiche fehlen.](images/timetable-start-locked.png)

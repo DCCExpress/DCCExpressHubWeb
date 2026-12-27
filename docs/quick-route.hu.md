@@ -10,7 +10,7 @@ Kezelő módban kattints a blokkban álló mozdonyra, majd a felugró menüben v
 
 ## 2. Kattints a célblokkra
 
-A sárga keret az induló blokkot jelöli. A zöld keretes blokkok közül választhatsz célt. A kattintással már kéred a menet indítását. Ha mégsem indulnál, kattints a pályarajz üres részére.
+A sárga keret az induló blokkot jelöli. A zöld keretes blokkok közül választhatsz célt. A kattintással már kéred a menet indítását. Ha mégsem indulnál, kattints a pályarajz üres részére. Ha egy célhoz több út vezet, a Quick Route és az állomások közötti menet kihagyja a hibás változatokat. Ha mindegyik útvonalon hiányzik egy váltócím vagy egy blokk érzékelője, a cél nem indítható. A CHECK jelentésben keresd az érintett elemet.
 
 ![A 12-es mozdony a bal felső blokkból indulhat. Középen két, jobb oldalon négy cél választható.](images/quick-route-targets.png)
 
@@ -20,9 +20,15 @@ A zöld keret még nem jelent lefoglalt útvonalat. A Hub szakaszonként ellenő
 
 ![A szimulációban a cél C1. A B1-ig vezető élénkzöld rész már le van foglalva, a folytatás zölddel jelzi a tervet.](images/qr-drive.png)
 
+## A félautomata menet a LocoPanelen
+
+Amikor kijelölöd a célt, a Félautomata jelzés alatt megjelenik az útvonal. A képen a 12-es Szergej A1-ből B1-en át C1-be tart. A Waiting for S6.2 azt jelzi, hogy a Hub az S6.2 érzékelő visszajelzésére vár. Ez menet közben is megjelenhet.
+
+![Quick Route menetben a lila SEMI-AUTOMATIC jelzés alatt látszik az útvonal és a várt érzékelő.](images/loco-quick-panel.png)
+
 ## 4. Miért vár a vonat?
 
-A jobb oldali vágólapikonra kattintva nyisd meg a TaskMan panelt. A QR jelzi a félautomata menetet. A képen a 12-es mozdony célja C1, de egyelőre csak A1 és B1 között kapott engedélyt. A SwitchMan megmutatja, ki foglalja a váltókat. A Why waiting? sorban az S6.2 visszajelzést várja a Hub.
+A jobb oldali vágólapikonnal nyisd meg a Feladatkezelőt. A QR félautomata menetet jelöl. A 12-es mozdony célja C1, de egyelőre csak A1 és B1 között kapott engedélyt. A SwitchMan felsorolja a zárolt váltókat. A kártya alsó sora menet közben a következő várt érzékelőt mutatja, itt az S6.2-t. A „Mire vár a vonat?” listában csak az álló, várakozó vonatok szerepelnek.
 
 ![Ha a vonat már áthaladt a jelzett szakaszon és az üzenet marad, ellenőrizd az érzékelőt és a tényleges váltóállást.](images/qr-status.png)
 

@@ -1,6 +1,6 @@
 # Spiele auf der Anlage
 
-Wähle über das Gamepad oben ein Spiel. Der Reiter Games rechts zeigt die gewählte Aktivität. Du steuerst die Züge weiterhin selbst.
+Öffne rechts über das Gamepad den Reiter Spiele und klicke auf Spiel wählen. Du steuerst die Züge weiterhin selbst.
 
 ## City Economy · Erste Lieferung
 

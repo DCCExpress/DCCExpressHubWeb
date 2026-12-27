@@ -1,14 +1,54 @@
 Sequential movement
 
-Take the Szergej from A1 to C1 via B1, wait 10 seconds, then return to A1 via B2. Choose two routes. B1 and B2 are already part of those routes and need no rows of their own.
+Take the Szergej from A1 to C1 via B1, wait 10 seconds, then return to A1 via B2. Choose two routes. B1 and B2 are already part of those routes and need no rows of their own. If the train should return on the same track, skip to Setting up a shuttle.
 
-## 1. Open the sequence editor
+## 1. Which New button should I use?
 
-In the Automation panel on the right, open Movements → Sequential and choose New. Use Quick Route for a single trip. Save a sequence to run the same plan again, schedule a stop or return on another track.
+In the panel on the right, open Movements → Sequential. The blue New button with a plus opens the list editor. You can save a sequence after adding just one route with Add route. Continue at step 2 for the list example. The teal New button with a route icon lets you choose blocks on the track plan. The next example uses a separate C1 → A1 → C1 trip.
 
-![The number beside Sequential counts saved sequences. New opens a blank plan.](images/seq-open.png)
+![On the Sequential tab, the left New button opens the route list editor. The right New button opens the track plan.](images/seq-open.png)
 
-## 2. Name the run
+## Track plan · Choose the starting block
+
+Name the sequence and click the green outline around C1. The number 1 marks your starting point. Green outlines now show the destinations you can choose from C1. Scroll to zoom, drag to pan and click the crosshair to fit the whole layout.
+
+![Orange C1 marks the current end of the plan. A green outline means you can select the block. Check occupancy separately before starting.](images/seq-map-start.png)
+
+## Choose an alternative route from the list
+
+Click A1. If only one route leads there, the Hub adds it immediately. With several routes, an orange border highlights the list on the right. Hover over each row and follow the green arrows on the plan. Click the row you want to add. Back lets you choose another destination.
+
+![FORWARD approaches A1 from the left and REVERSE from the right. Choose FORWARD for this example. The selected route turns blue.](images/seq-map-alternatives.png)
+
+## One block, two different waits
+
+Set a fixed wait of 12 seconds on the A1 row. Click block C1 again and select the FORWARD route back. C1 now carries both 1 and 3. Click 3 or the third row in Visit order and enter 7 seconds. This leaves the departure wait unchanged. A fixed wait of 0 seconds still makes the train stop. For continuous running choose Pass through where the route allows it.
+
+![Blue arrows show the completed circuit. Only blocks you explicitly select get numbers. The train passes through intermediate blocks.](images/seq-map-visits.png)
+
+## Undo, shuttle and save
+
+Use the bin on the last card, Undo or Ctrl+Z to remove the last selection. Restart clears the plan. To retrace the same track from A1, turn on Shuttle instead of adding C1 a second time. Repeat sequence starts another cycle for a closed circuit or a shuttle. Turn repeat off to add another block. Save puts the plan in Saved sequences. Starting it is a separate action.
+
+## Warning · Yellow triangles on the planned route
+
+In this example A1 has no sensor assignment and the turnout on the left has no output address. The route card identifies the turnout by its element ID, #228. The Hub cannot switch it. Correct the addresses in the main layout editor and check the turnout position before starting. If the blue line breaks and the Hub reports an incomplete route drawing, also check the track connections and turnouts.
+
+![A1 appears in the list even though the address problems remain. See Layout editor walkthrough for the warning visibility control.](images/seq-map-warning.png)
+
+## Why are Start and the three dots grey?
+
+The red Start blocked message identifies the affected leg. The Hub checks the blocks and turnouts on the selected path, including intermediate blocks and the return leg of a shuttle. A missing block detector or turnout motor address still lets you edit and save the plan. It disables normal departure, Start from current block and Go to starting block.
+
+![Enabled shows that the sequence is switched on. A1 has no detector assignment and turnout #228 has no output address. Both start controls are disabled. The pencil is still available.](images/seq-start-locked.png)
+
+## How do I restore the start controls?
+
+In the layout editor, assign the correct detector to A1 and enter the actual turnout output address. Save the layout. If a saved route has become unavailable, select it again in the sequence editor. The Hub also checks any approach route before moving the train. This completes the track plan example. Step 2 returns to the A1 → C1 → A1 example in the list editor.
+
+![Once corrected, the red message disappears. The green start button and the blue three-dot menu are available again. Correcting a fault does not start the locomotive.](images/seq-start-fixed.png)
+
+## 2. List editor · Name the run
 
 Enter A1 → C1 → A1 as the name. This is just a label. Choose the actual routes with Add route. Leave Enabled on to allow starting. The Hub uses the cruising speed of the locomotive that starts the run.
 
@@ -62,11 +102,23 @@ At C1 the train stops. Stopped at C1 · waiting 10 s confirms the scheduled dwel
 
 ![The orange C1 and the message below explain where and why the train is stopped.](images/seq-arrival.png)
 
+## Why is there no slider at zero speed?
+
+A train can stop while its run is still active. Automatic and Waiting together indicate a scheduled dwell. Once the wait ends, the Hub starts the next leg when the way is clear. You can still cancel the entire run with Stop during the wait.
+
+![Szergej waits in C1 for 10 seconds. Stop and Abort are still available.](images/loco-wait-cards.png)
+
 ## 11. The return run and how to end it
 
-At 2/2 the C1 → B2 → A1 row is active. To finish early, use the flag to request a finish at the next block. The square (Stop) interrupts the run and may leave the train between blocks. The X (Abort) requests an emergency stop for the active movement. In danger use E-STOP immediately.
+At 2/2 the C1 → B2 → A1 row is active. Use the first flag to finish at the next safe block. Pressing Stop may leave the train between blocks.
 
-![The flag, square and X are to the right of the three dots. Stop All and Abort All above can affect multiple runs.](images/seq-back.png)
+![The first flag to the right of the three dots finishes at the next safe block. The second is disabled here because this is a single run.](images/seq-back.png)
+
+## Cancelling a sequence
+
+Stop cancels the entire sequence, including the remaining legs and repeats, even during a wait. Abort also requests a station-wide E-STOP. Both actions preserve the saved plan.
+
+![In Movements, the two flags request a planned finish. The yellow square and red X cancel the run immediately.](images/seq-abort-route.png)
 
 ## 12. Back in A1
 
@@ -79,6 +131,54 @@ COMPLETED means the run has ended. To repeat, edit the plan with the pencil and 
 Try one successful lap before enabling repeat. The whole train must fit in A1 when it returns, and the next departure still needs clearance.
 
 ![Add route is disabled while repeat is on.](images/seq-repeat.png)
+
+## Which flag should I use?
+
+During a repeating sequence, use the second, forked flag to finish after the current cycle. You can do this on the sequence card, in the table or in Task Manager. If you select it between A1 and C1, the train still waits 10 seconds at C1 and returns to A1 via B2.
+
+![The circular arrows indicate repeat mode. The second flag prevents the next departure for this run.](images/seq-repeat-running.png)
+
+## Last cycle
+
+When Last cycle appears, the train will finish at the starting block. A shuttle completes its return trip. If the train is already waiting to restart, the run ends there. The saved repeat setting still applies the next time you start the sequence.
+
+![The highlighted second flag and LAST CYCLE confirm the request. The return route is still active. The first flag, Stop and Abort remain available.](images/seq-cycle.png)
+
+## Setting up a shuttle
+
+Open Movements → Sequential, click New and name the run A1 ↔ C1. Use Add route to enter just the outbound route A1 → B1 → C1. Set a 15-second departure wait at A1 and a 10-second arrival wait at C1. Turn on Shuttle at the bottom of the editor. Check the preview, leave Repeat sequence off for the first run and click Save.
+
+![From one outbound route, the Hub builds the full round trip A1 → B1 → C1 → B1 → A1.](images/seq-shuttle-editor.png)
+
+## Try one round trip, then enable repeat
+
+Check that the locomotive is in A1 and assigned to that block. Click the green triangle to start. With repeat off, the train makes one round trip and stays in A1. After a successful trial, click the purple pencil, turn on Repeat sequence, save and start again. Expand the card with the arrow on the right.
+
+![SHUTTLE · OUTBOUND marks the outward journey. Route 1/2 is green and Restart on the last row shows that repeat is on.](images/seq-shuttle-outbound.png)
+
+## Stopping and reversing at C1
+
+The train stops at C1 for 10 seconds. The Hub changes direction automatically. In this example the train passes through B1 in both directions. To schedule a stop there, enter the outbound journey as two routes, A1 to B1 and B1 to C1. The wait you set at B1 also applies on the way back.
+
+![The orange C1 and WAITING indicate a scheduled stop. The return journey is still ahead.](images/seq-shuttle-turn.png)
+
+## Returning to A1 and departing again
+
+The train retraces its route from C1 via B1 to A1. Look for SHUTTLE · RETURN and 2/2 on the card. With repeat on, the train waits once for 15 seconds at A1 before each new round trip. It leaves for C1 again when the route is clear.
+
+![The green C1 → B1 → A1 row shows the active return route. Restart next to Stop means another cycle follows the scheduled stop at A1.](images/seq-shuttle-return.png)
+
+## How do I end the shuttle at A1?
+
+Click the second, forked flag at any point, even on the outbound journey. The train completes the round trip and stays at A1. If it is already waiting there to restart, the run ends immediately. The saved Repeat sequence setting stays on. Pressing the Stop button cancels the run immediately, including any remaining return journey.
+
+![LAST CYCLE is visible while the return route is still active. Restart has disappeared.](images/seq-shuttle-last.png)
+
+## Why can’t I save the shuttle?
+
+Shuttle is available when the outbound journey starts and ends in different blocks. If you already added a return row to A1, omit it from the shuttle plan. If Save is disabled, open Routes and check that each leg has exactly one reverse route along the same track with the same turnout positions. To come back via B2, turn off Shuttle and add the return route as shown in step 4.
+
+![The warning means the Hub cannot identify a unique route back from C1 via B1 to A1. A route via B2 cannot serve as the return leg of this shuttle.](images/seq-shuttle-missing.png)
 
 ## Other ways to start
 

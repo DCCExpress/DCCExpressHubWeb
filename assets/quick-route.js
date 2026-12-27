@@ -28,9 +28,9 @@ const quickRoute = [
       "2. Zielblock anklicken"
     ],
     [
-      "A sárga keret az induló blokkot jelöli. A zöld keretes blokkok közül választhatsz célt. A kattintással már kéred a menet indítását. Ha mégsem indulnál, kattints a pályarajz üres részére.",
-      "Yellow marks the starting block. Click a block outlined in green to request departure immediately. To cancel the selection instead, click an empty area of the layout.",
-      "Der gelbe Rahmen markiert den Startblock. Mit einem Klick auf einen grün umrandeten Block erteilst du sofort den Fahrauftrag. Um die Auswahl abzubrechen, klicke auf eine freie Stelle im Gleisbild."
+      "A sárga keret az induló blokkot jelöli. A zöld keretes blokkok közül választhatsz célt. A kattintással már kéred a menet indítását. Ha mégsem indulnál, kattints a pályarajz üres részére. Ha egy célhoz több út vezet, a Quick Route és az állomások közötti menet kihagyja a hibás változatokat. Ha mindegyik útvonalon hiányzik egy váltócím vagy egy blokk érzékelője, a cél nem indítható. A CHECK jelentésben keresd az érintett elemet.",
+      "Yellow marks the starting block. Click a block outlined in green to request departure immediately. To cancel the selection instead, click an empty area of the layout. When several paths lead to a destination, Quick Route and station routes skip faulty alternatives. If every path lacks a turnout address or a block detector, the destination cannot be used for departure. Look up the affected element in CHECK.",
+      "Der gelbe Rahmen markiert den Startblock. Mit einem Klick auf einen grün umrandeten Block erteilst du sofort den Fahrauftrag. Um die Auswahl abzubrechen, klicke auf eine freie Stelle im Gleisbild. Bei mehreren Fahrwegen zum Ziel überspringen Quick Route und Fahrten zwischen Bahnhöfen fehlerhafte Varianten. Fehlt auf jedem Fahrweg eine Weichenadresse oder ein Blockmelder, ist keine Abfahrt zu diesem Ziel möglich. Suche das betroffene Element in CHECK."
     ],
     [
       "3. Kövesd a menetet",
@@ -43,14 +43,24 @@ const quickRoute = [
       "Ein grüner Rahmen bedeutet noch keine reservierte Fahrstraße. Der Hub prüft abschnittsweise, ob der Fahrweg frei ist, reserviert die benötigten Weichen und stellt sie. Ist der nächste Abschnitt belegt, wartet der Zug. Bei freier Strecke fährt er mit der für die Lok eingestellten Reisegeschwindigkeit (Cruising Speed) und hält im Zielblock an."
     ],
     [
+      "A félautomata menet a LocoPanelen",
+      "Following a semi-automatic run on LocoPanel",
+      "Eine halbautomatische Fahrt im LocoPanel verfolgen"
+    ],
+    [
+      "Amikor kijelölöd a célt, a Félautomata jelzés alatt megjelenik az útvonal. A képen a 12-es Szergej A1-ből B1-en át C1-be tart. A Waiting for S6.2 azt jelzi, hogy a Hub az S6.2 érzékelő visszajelzésére vár. Ez menet közben is megjelenhet.",
+      "After you choose a destination, the route appears under the Semi-automatic badge. Here locomotive 12, Szergej, is going from A1 via B1 to C1. Waiting for S6.2 means the Hub expects feedback from sensor S6.2. This message can appear while the train is moving.",
+      "Nach der Zielwahl erscheint die Fahrstraße unter der Anzeige Halbautomatik. Im Bild fährt Szergej mit Adresse 12 von A1 über B1 nach C1. Waiting for S6.2 bedeutet, dass der Hub auf die Rückmeldung von S6.2 wartet. Diese Meldung kann auch während der Fahrt erscheinen."
+    ],
+    [
       "4. Miért vár a vonat?",
       "4. Why is the train waiting?",
       "4. Warum wartet der Zug?"
     ],
     [
-      "A jobb oldali vágólapikonra kattintva nyisd meg a TaskMan panelt. A QR jelzi a félautomata menetet. A képen a 12-es mozdony célja C1, de egyelőre csak A1 és B1 között kapott engedélyt. A SwitchMan megmutatja, ki foglalja a váltókat. A Why waiting? sorban az S6.2 visszajelzést várja a Hub.",
-      "Click the clipboard icon on the right to open TaskMan. QR identifies the semi-automatic run. Locomotive 12 is bound for C1, but has only been cleared from A1 to B1 so far. SwitchMan shows who holds the turnouts. The Why waiting? line says the Hub expects feedback from S6.2.",
-      "Klicke rechts auf das Klemmbrett, um TaskMan zu öffnen. QR kennzeichnet die halbautomatische Fahrt. Lok 12 soll nach C1, hat aber zunächst nur die Freigabe von A1 bis B1. SwitchMan zeigt, wer die Weichen reserviert hat. Unter Why waiting? steht die erwartete Rückmeldung S6.2."
+      "A jobb oldali vágólapikonnal nyisd meg a Feladatkezelőt. A QR félautomata menetet jelöl. A 12-es mozdony célja C1, de egyelőre csak A1 és B1 között kapott engedélyt. A SwitchMan felsorolja a zárolt váltókat. A kártya alsó sora menet közben a következő várt érzékelőt mutatja, itt az S6.2-t. A „Mire vár a vonat?” listában csak az álló, várakozó vonatok szerepelnek.",
+      "Open Task Manager with the clipboard icon on the right. QR marks a semi-automatic run. Locomotive 12 is bound for C1 but has clearance only from A1 to B1. SwitchMan lists the locked turnouts. The bottom line of the card shows the next expected sensor while the train is moving, here S6.2. Only stopped trains with a reason to wait appear under Why waiting?",
+      "Öffne die Aufgabenverwaltung rechts über das Klemmbrett. QR kennzeichnet die halbautomatische Fahrt. Lok 12 soll nach C1, hat aber zunächst nur die Freigabe von A1 bis B1. SwitchMan listet die gesperrten Weichen auf. Während der Fahrt zeigt die unterste Zeile der Karte den nächsten erwarteten Melder, hier S6.2. Unter „Worauf wartet der Zug?“ stehen nur Züge, die im Stillstand warten."
     ],
     [
       "5. Melyik útvonalat választja a Quick Route?",
@@ -125,14 +135,24 @@ const quickRoute = [
       336
     ],
     [
+      "docs/images/loco-quick-panel.png",
+      [
+        "Quick Route menetben a lila SEMI-AUTOMATIC jelzés alatt látszik az útvonal és a várt érzékelő.",
+        "The purple SEMI-AUTOMATIC badge appears above the Quick Route and the expected sensor.",
+        "Unter der violetten Anzeige SEMI-AUTOMATIC stehen die Quick Route und der erwartete Melder."
+      ],
+      840,
+      656
+    ],
+    [
       "docs/images/qr-status.png",
       [
         "Ha a vonat már áthaladt a jelzett szakaszon és az üzenet marad, ellenőrizd az érzékelőt és a tényleges váltóállást.",
         "If the train has already passed the indicated section and the message persists, check its detector and the actual turnout position.",
         "Ist der Zug bereits durch den Abschnitt gefahren und bleibt die Meldung bestehen, prüfe den Melder und die tatsächliche Weichenstellung."
       ],
-      640,
-      779
+      1120,
+      926
     ],
     null,
     null,

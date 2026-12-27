@@ -10,7 +10,7 @@ Klicke im Betriebsmodus auf die Lok in ihrem Block. Wähle im eingeblendeten Men
 
 ## 2. Zielblock anklicken
 
-Der gelbe Rahmen markiert den Startblock. Mit einem Klick auf einen grün umrandeten Block erteilst du sofort den Fahrauftrag. Um die Auswahl abzubrechen, klicke auf eine freie Stelle im Gleisbild.
+Der gelbe Rahmen markiert den Startblock. Mit einem Klick auf einen grün umrandeten Block erteilst du sofort den Fahrauftrag. Um die Auswahl abzubrechen, klicke auf eine freie Stelle im Gleisbild. Bei mehreren Fahrwegen zum Ziel überspringen Quick Route und Fahrten zwischen Bahnhöfen fehlerhafte Varianten. Fehlt auf jedem Fahrweg eine Weichenadresse oder ein Blockmelder, ist keine Abfahrt zu diesem Ziel möglich. Suche das betroffene Element in CHECK.
 
 ![Lok 12 steht links oben. Zwei Zielblöcke liegen in der Mitte und vier auf der rechten Seite.](images/quick-route-targets.png)
 
@@ -20,9 +20,15 @@ Ein grüner Rahmen bedeutet noch keine reservierte Fahrstraße. Der Hub prüft a
 
 ![In der Simulation ist C1 das Ziel. Hellgrün markiert die Reservierung bis B1, Grün den geplanten weiteren Weg.](images/qr-drive.png)
 
+## Eine halbautomatische Fahrt im LocoPanel verfolgen
+
+Nach der Zielwahl erscheint die Fahrstraße unter der Anzeige Halbautomatik. Im Bild fährt Szergej mit Adresse 12 von A1 über B1 nach C1. Waiting for S6.2 bedeutet, dass der Hub auf die Rückmeldung von S6.2 wartet. Diese Meldung kann auch während der Fahrt erscheinen.
+
+![Unter der violetten Anzeige SEMI-AUTOMATIC stehen die Quick Route und der erwartete Melder.](images/loco-quick-panel.png)
+
 ## 4. Warum wartet der Zug?
 
-Klicke rechts auf das Klemmbrett, um TaskMan zu öffnen. QR kennzeichnet die halbautomatische Fahrt. Lok 12 soll nach C1, hat aber zunächst nur die Freigabe von A1 bis B1. SwitchMan zeigt, wer die Weichen reserviert hat. Unter Why waiting? steht die erwartete Rückmeldung S6.2.
+Öffne die Aufgabenverwaltung rechts über das Klemmbrett. QR kennzeichnet die halbautomatische Fahrt. Lok 12 soll nach C1, hat aber zunächst nur die Freigabe von A1 bis B1. SwitchMan listet die gesperrten Weichen auf. Während der Fahrt zeigt die unterste Zeile der Karte den nächsten erwarteten Melder, hier S6.2. Unter „Worauf wartet der Zug?“ stehen nur Züge, die im Stillstand warten.
 
 ![Ist der Zug bereits durch den Abschnitt gefahren und bleibt die Meldung bestehen, prüfe den Melder und die tatsächliche Weichenstellung.](images/qr-status.png)
 

@@ -1,9 +1,12 @@
 "use strict";
 const base=[["overview",["A Hub működése","How the Hub works","So funktioniert der Hub"],["A Hub vezérli a parancsközpontot. A sínre a parancsközpont küldi a DCC-jelet.","The Hub controls the command station, which sends the DCC signal to the track.","Der Hub steuert die Zentrale. Die Zentrale erzeugt das DCC-Gleissignal."],[["Kapcsolati lánc","Connection flow","Verbindungsweg"],["Böngésző vagy Desktop → Hub szerver → parancsközpont → pálya.","Client (browser or Windows Desktop) → Hub backend → DCC-EX / Roco Z21 / YaMoRC YD7010 → layout.","Client (Browser oder Windows Desktop) → Hub-Backend → DCC-EX / Roco Z21 / YaMoRC YD7010 → Anlage."],["Fő funkciók","Main features","Hauptfunktionen"],["Kézi vezérléshez válaszd a LocoPanelt. Egy célhoz Quick Route, több megálláshoz szekvenciális menet, időzítéshez menetrend használható.","Use LocoPanel for manual driving, Quick Route for one destination, a sequence for multiple stops and a timetable for scheduled departures.","Wähle LocoPanel zum manuellen Fahren, Quick Route für ein Ziel, eine Sequenz für mehrere Halte und den Fahrplan für zeitgesteuerte Abfahrten."]]],["platforms",["Windows és Linux","Windows and Linux","Windows und Linux"],["A telepítési lépések a fő projekt README-jéből származnak. Windows alatt Desktop alkalmazás, Linuxon böngészőből elérhető szerver fut.","Installation steps come from the main project's README. Windows provides a Desktop app; Linux runs a browser-accessible server.","Die Installationsschritte stammen aus der README des Hauptprojekts. Windows bietet eine Desktop-App, Linux einen über den Browser erreichbaren Server."],[["Windows indítás","Start on Windows","Start unter Windows"],["A GitHub Releases oldalról töltsd le a win-x64 ZIP-et. Csomagold ki egy írható mappába, majd indítsd el a DCCExpressHub.Desktop.exe fájlt. Az első indításkor add meg a digitális központ kapcsolatát. Windows 10/11 x64 és WebView2 szükséges; a csomag saját .NET runtime-ot tartalmaz.","Download the win-x64 ZIP from Releases, extract it to a writable folder and start DCCExpressHub.Desktop.exe. Configure the station on first run. Windows 10/11 x64 and WebView2 are required; .NET runtime is bundled.","win-x64-ZIP von Releases laden, in einen beschreibbaren Ordner entpacken und DCCExpressHub.Desktop.exe starten. Beim ersten Start die Zentrale konfigurieren. Windows 10/11 x64 und WebView2 sind erforderlich; die .NET-Laufzeit ist enthalten."],["Linux indítás","Start on Linux","Start unter Linux"],["A forrásból történő indításhoz Git, .NET 10 SDK, Node.js 20.19+ vagy 22.12+ és npm kell. A README szerinti parancsok: git clone https://github.com/DCCExpress/DCCExpressHub.git; cd DCCExpressHub; ./run-linux.sh --build; ./run-linux.sh. A kiszolgált webes felületet böngészőben nyisd meg.","For source installation, use Git, .NET 10 SDK, Node.js 20.19+ or 22.12+ and npm. README commands: git clone https://github.com/DCCExpress/DCCExpressHub.git; cd DCCExpressHub; ./run-linux.sh --build; ./run-linux.sh. Open the hosted interface in your browser.","Für den Quellcode-Build werden Git, .NET 10 SDK, Node.js 20.19+ oder 22.12+ und npm benötigt. README: git clone https://github.com/DCCExpress/DCCExpressHub.git; cd DCCExpressHub; ./run-linux.sh --build; ./run-linux.sh. Die Oberfläche im Browser öffnen."],["Visszajelzés","Feedback","Rückmeldung"],["Roco Z21-nél R-BUS, YaMoRC YD7010-nél R-BUS és külön LocoNet kapcsolat támogatott. A támogatás és a címeltolások a központbeállításoktól függnek.","Roco Z21 supports R-BUS; YaMoRC YD7010 supports R-BUS and a separate LocoNet connection. Address offsets depend on configuration.","Roco Z21 unterstützt R-BUS, YaMoRC YD7010 R-BUS sowie eine separate LocoNet-Verbindung. Adress-Offsets hängen von der Konfiguration ab."]]],["editing",["Szerkesztői gyorsbillentyűk","Editor shortcuts","Tastenkürzel"],["Előbb kattints a pályarajzra. Szövegmezőben és nyitott ablakban a billentyűk másként működhetnek.","Click the track plan first. Shortcuts may behave differently in text fields and dialogs.","Klicke zuerst auf den Gleisplan. In Eingabefeldern und Dialogen können Tasten anders wirken."],[["E – szerkesztés be/ki","E – toggle edit mode","E – Bearbeitung umschalten"],["Ha nem szövegmezőbe írsz, az E megnyomásával váltasz szerkesztő mód és kezelő mód között. Az eszköztáron is van szerkesztéskapcsoló.","Press E outside a text field to toggle edit mode. The toolbar also provides an edit-mode button.","Mit E außerhalb eines Eingabefelds den Bearbeitungsmodus umschalten. Es gibt auch eine Schaltfläche in der Werkzeugleiste."],["Jobb egérgomb + húzás","Right-button drag","Rechte Maustaste ziehen"],["Tartsd nyomva a jobb egérgombot, és húzd arrébb a teljes pályarajzot.","Hold the right mouse button and drag to pan the whole canvas, without moving elements.","Mit gedrückter rechter Maustaste die Ansicht verschieben, ohne Elemente zu bewegen."],["Egérgörgő","Mouse wheel","Mausrad"],["A kurzor körül nagyít vagy kicsinyít, 0,2× és 4× között. A rajz nézetét változtatja, nem a pályaelemek méretét.","Zoom around the cursor between 0.2× and 4×. This changes the view, not element dimensions.","Um den Mauszeiger zoomen, von 0,2× bis 4×. Das ändert die Ansicht, nicht die Elementgröße."],["Kijelölés és húzás","Selection and drag","Auswahl und Ziehen"],["Szerkesztő módban kattints egy elemre a kijelöléshez; húzással áthelyezhető. Üres területen húzva kijelölő téglalapot rajzolhatsz.","In edit mode click to select an element; drag to move it. Drag across empty space to create a selection rectangle.","Im Bearbeitungsmodus ein Element anklicken und ziehen, um es zu bewegen. Auf leerer Fläche durch Ziehen ein Auswahlrechteck erzeugen."],["Ctrl + kattintás","Ctrl + click","Strg + Klick"],["Egy elemet hozzáad a többes kijelöléshez vagy kivesz belőle. Ezután több elem együtt húzható.","Add or remove an element from the current multi-selection; selected items can be dragged together.","Element zur Mehrfachauswahl hinzufügen oder daraus entfernen; markierte Elemente können gemeinsam verschoben werden."],["R – forgatás","R – rotate","R – Drehen"],["Jelölj ki egy forgatható elemet, majd nyomd meg az R billentyűt.","In edit mode R is handled by the canvas rotation control, but not while typing or in dialogs. Rotation depends on the element type.","Im Bearbeitungsmodus wird R von der Drehfunktion der Zeichenfläche verarbeitet, nicht in Eingabefeldern oder Dialogen. Die Drehbarkeit hängt vom Elementtyp ab."],["Ctrl+C – klónozás","Ctrl+C – clone","Strg+C – Klonen"],["Kattintással helyezd el a másolatot. Saját azonosítót kap, de a másolt dekódercímet ellenőrizd.","Creates a placeable copy of the selected element. The placed clone gets its own ID. Check inherited accessory addresses.","Erzeugt eine platzierbare Kopie. Der Klon erhält eine eigene ID. Übernommene Zubehöradressen prüfen."],["Esc és Ctrl+S","Escape and Ctrl+S","Esc und Strg+S"],["Esc visszavált kijelölésre. A Ctrl+S a szerverre menti a pályát. Előbb lépj ki a szövegmezőből.","Esc returns to the cursor tool; Ctrl+S saves the layout to the server. Esc is ignored in text inputs.","Esc aktiviert das Cursorwerkzeug; Strg+S speichert das Gleisbild auf dem Server. In Eingabefeldern wird Esc nicht als Editor-Kürzel verarbeitet."],["F, Del és visszavonás","F, Del and undo","F, Entf und Rückgängig"],["F a teljes pályát mutatja, Del törli a kijelölést. Ctrl+Z visszavon, Ctrl+Y vagy Ctrl+Shift+Z újra végrehajt.","F fits the layout. Del deletes the selection. Ctrl+Z undoes an edit. Ctrl+Y or Ctrl+Shift+Z redoes it.","F passt die Ansicht an. Entf löscht die Auswahl. Strg+Z macht eine Änderung rückgängig, Strg+Y oder Strg+Umschalt+Z wiederholt sie."]]],["elements",["Elemek és tulajdonságaik","Elements and properties","Elemente und Eigenschaften"],["A + ablakban a Railway elements, Decorations és Cities füleken választhatsz. A kijelölt elem tulajdonságai jobb oldalon jelennek meg.","Choose Railway elements, Decorations or Cities under +. Select an item to see its properties on the right.","Wähle unter + Railway elements, Decorations oder Cities. Die Eigenschaften des markierten Elements erscheinen rechts."],[["Pályaelemek","Track pieces","Gleiselemente"],["Az egyenes, az ív és a keresztezés csatlakozásait ellenőrizd. Az útvonalakhoz összefüggő vágány és irányjelölő kell.","Place straight, corner, curve, crossing, end and TrackDirection elements. Route graph generation needs connected tracks and direction markers.","Geraden, Ecken, Bögen, Kreuzungen, Gleisenden und TrackDirection platzieren. Für das Streckennetz sind Verbindungen und Richtungsmarker erforderlich."],["Blokk és érzékelő","Block and sensor","Block und Melder"],["A blokknál add meg a hosszt, típust és a hozzá tartozó érzékelő címét. A külön Sensor elem a megadott cím állapotát jelzi a választott színekkel.","A block stores, among other fields, length, locomotive address, sensor address, block type and event configuration. A sensor stores its address and display colors.","Ein Block speichert u. a. Länge, Lokadresse, Melderadresse, Blocktyp und Ereigniskonfiguration. Ein Melder besitzt Adresse und Darstellungsfarben."],["Váltók","Turnouts","Weichen"],["A fizikai váltónak megfelelő típust válassz. Add meg a dekóder címét és a két állás kimeneti értékeit. Több hajtásnál ellenőrizd mindegyik címet. Álló forgalom mellett hasonlítsd össze az egyenes és kitérő állást a rajzzal.","Match the turnout type to the hardware. Set the decoder address and output for each position. Verify each drive address on multi-drive models. With traffic stopped compare straight and diverging positions with the diagram.","Wähle die passende Weichenbauart und trage Decoderadresse und Schaltwerte ein. Prüfe bei mehreren Antrieben alle Adressen. Vergleiche bei ruhendem Verkehr Gerade und Abzweig mit dem Gleisplan."],["Jelző és kimeneti gomb","Signal and accessory button","Signal und Zubehörtaste"],["A jelző minden képéhez kimeneti érték tartozik. A gomb egyszerű (Basic, 0 vagy 1) vagy kiterjesztett (Extended, 0–255) parancsot küldhet. A működés lehet váltó, nyomó vagy pillanatkapcsoló.","Signals use output and aspect configuration. Buttons support Basic (0/1) or Extended aspects (0–255) and toggle, push or momentary behavior.","Signale haben Ausgangs- und Aspectkonfiguration. Tasten unterstützen Basic (0/1) oder Extended (0–255) sowie Toggle-, Push- und Momentary-Verhalten."],["Dekorációs lámpák","Decorative lamps","Dekorative Lampen"],["A lámpánál válassz típust, címet és be- és kikapcsolási értékeket. A pályarajzon a fényudvar a visszajelzést követi.","Classic, Modern and Double lamps have accessory address and Basic ON/OFF bits or Extended ON/OFF aspects. Feedback drives their canvas glow.","Classic-, Modern- und Double-Lampen haben Zubehöradresse sowie Basic-ON/OFF-Bits oder Extended-Aspects. Rückmeldungen steuern den Lichtschein."]]],["manual",["Kézi vezérlés","Manual operation","Manuelle Bedienung"],["Lépj ki a szerkesztésből az E billentyűvel. A kezelő módban adott parancs a valódi pályát is működtetheti.","Press E to leave edit mode. Commands in operating mode can affect the physical layout.","Verlasse den Bearbeitungsmodus mit E. Befehle im Betriebsmodus können die reale Anlage steuern."],[["Mozdonyvezérlés","Locomotive throttle","Loksteuerung"],["A mozdonyvezérlőben sebességet, irányt és funkciókat állíthatsz. A jobb oldali panel a Properties és Locomotive control nézet között váltható.","Use the locomotive throttle for speed, direction and functions. The right-hand panel can switch between Properties and Locomotive control.","Am Lokregler Geschwindigkeit, Richtung und Funktionen bedienen. Der rechte Bereich kann zwischen Eigenschaften und Loksteuerung wechseln."],["Blokkra kattintás","Click a block","Block anklicken"],["Kezelő módban kattints a blokkban álló mozdonyra az elérhető műveletekhez.","In operating mode, click the locomotive in its block to see available actions.","Klicke im Betriebsmodus auf die Lok im Block, um die verfügbaren Aktionen zu sehen."],["Jelzőre kattintás","Click a signal","Signal anklicken"],["Kezelő módban a jelzőre kattintva megnyílik a jelzőképek kiválasztására szolgáló felugró kezelő.","Outside edit mode, clicking a signal opens its aspect-selection popover.","Außerhalb des Bearbeitungsmodus öffnet ein Signal-Klick die Signalbildauswahl."],["Összetett váltóra kattintás","Click a multi-motor turnout","Mehrmotorweiche anklicken"],["Dupla vagy háromutas váltóra kattintva külön állásválasztó felugró vezérlés jelenik meg.","Clicking a double or three-way turnout opens a dedicated position-selection popover.","Ein Klick auf eine Doppel- oder Dreiwegeweiche öffnet die Stellungswahl."],["Pályafeszültség és E-STOP","Track power and E-STOP","Gleisspannung und Not-Halt"],["A POWER a pálya tápellátását kapcsolja. Az E-STOP vészleállítást kér. Újraindítás előtt ellenőrizd a vonatok helyét és a szabályzók állását.","The Hub provides track-power and emergency-stop controls. Verify the actual track and feedback state before driving.","Der Hub besitzt Gleisspannungs- und Not-Halt-Bedienung. Vor dem Fahren Gleis- und Rückmelderzustand prüfen."]]]];
 const {start,demo,workshop,orientation,feedback,blocks,stopping,traffic,signals,timetable,games}=handbook;
-const sections=[base[0],base[1],start,demo,workshop,base[2],base[3],orientation,feedback,blocks,base[4],locoPanel,locomotivesGuide,stopping,traffic,quickRoute,sequential,signals,timetable,games];
+const sections=[base[0],base[1],start,demo,workshop,base[2],base[3],orientation,feedback,blocks,base[4],locoPanel,locomotivesGuide,stopping,traffic,quickRoute,handbook["station-to-station"],sequential,signals,timetable,games];
 
 function addLocomotiveLinks(content) {
+  // Preserve the single-locomotive statistics bookmark after adding CV comparison.
+  const stats = content.querySelector('img[src$="dlg-numbers.png"]');
+  if (stats) stats.closest('.subsection').id = 'locomotives-step-18';
   const links = document.createElement('div');
   links.className = 'loco-links';
   for (const section of content.querySelectorAll('.subsection')) {
@@ -21,9 +24,7 @@ function addLocomotiveLinks(content) {
 const ui={"hu":["Tartalom","Kezelési útmutató","Kiadások és letöltés ↗","Telepítés a README-ben ↗","Éles automatizálás előtt mindig ellenőrizd a visszajelzéseket és a váltókat.","Alapműveletek és szerkesztés · Windows / Linux"],"en":["Contents","User guide","Releases and downloads ↗","Installation in README ↗","Verify feedback and turnouts before running automatic movements.","Essential operations and editing · Windows / Linux"],"de":["Inhalt","Benutzerhandbuch","Releases und Downloads ↗","Installation in der README ↗","Vor automatischen Fahrten Rückmelder und Weichen prüfen.","Grundlagen und Bedienung · Windows / Linux"]};
 const langs=["hu","en","de"];
 const byId=id=>document.getElementById(id);
-function setLanguage(lang){const index=Math.max(0,langs.indexOf(lang));const selected=langs[index];document.documentElement.lang=selected;byId("language").value=selected;byId("contents-label").textContent=ui[selected][0];byId("hero-description").textContent=["Modellvasút-vezérlés, pályaszerkesztés és kézi kezelés Windows és Linux rendszeren.","Model railway control, layout editing and manual operation on Windows and Linux.","Modellbahnsteuerung, Gleisbildbearbeitung und manuelle Bedienung unter Windows und Linux."][index];byId("releases-link").textContent=ui[selected][2];byId("readme-link").textContent=ui[selected][3];byId("alpha-notice").textContent=ui[selected][4];byId("footer-note").textContent=ui[selected][5];const nav=byId("guide-nav"),main=byId("guide-content");nav.replaceChildren();main.replaceChildren();sections.forEach((section,n)=>{const [id,title,intro,cards]=section;const link=document.createElement("a");link.href="#"+id;link.textContent=title[index];nav.append(link);const article=document.createElement("section");article.id=id;article.className="guide-section";const kicker=document.createElement("div");kicker.className="section-kicker";kicker.textContent=String(n+1).padStart(2,"0");const h=document.createElement("h2");h.textContent=title[index];const summary=document.createElement("p");summary.className="section-intro";summary.textContent=intro[index];const content=document.createElement("div");content.className="chapter-content";const asList=id==="editing"||id==="elements"||id==="manual";const list=asList?document.createElement("ul"):null;if(list)list.className="chapter-list";for(let i=0;i<cards.length;i+=2){if(list){const item=document.createElement("li");const label=document.createElement("strong");label.textContent=cards[i][index]+" – ";item.append(label,document.createTextNode(cards[i+1][index]));list.append(item)}else{const subsection=document.createElement("div");subsection.className="subsection";const heading=document.createElement("h3");heading.textContent=cards[i][index];const para=document.createElement("p");para.textContent=cards[i+1][index];subsection.append(heading,para);
-const image = section[4]?.[i/2];
-if (image) {
+function guideFigure(image, id, index) {
   const figure = document.createElement("figure");
   const zoom = document.createElement("a");
   const img = document.createElement("img");
@@ -56,10 +57,30 @@ if (image) {
     figure.append(cue);
   }
   figure.append(zoom,caption);
-  subsection.append(figure);
+  return figure;
 }
+function setLanguage(lang){const index=Math.max(0,langs.indexOf(lang));const selected=langs[index];document.documentElement.lang=selected;byId("language").value=selected;byId("contents-label").textContent=ui[selected][0];byId("hero-description").textContent=["Modellvasút-vezérlés, pályaszerkesztés és kézi kezelés Windows és Linux rendszeren.","Model railway control, layout editing and manual operation on Windows and Linux.","Modellbahnsteuerung, Gleisbildbearbeitung und manuelle Bedienung unter Windows und Linux."][index];byId("releases-link").textContent=ui[selected][2];byId("readme-link").textContent=ui[selected][3];byId("alpha-notice").textContent=ui[selected][4];byId("footer-note").textContent=ui[selected][5];const nav=byId("guide-nav"),main=byId("guide-content");nav.replaceChildren();main.replaceChildren();
+  sections.forEach(([id,title,intro,cards,images,introImage],n)=>{
+    const link=document.createElement("a");
+    link.href="#"+id;
+    const h=document.createElement("h2");
+    for(const element of [link,h]){
+      const number=document.createElement("span");
+      number.className="chapter-number";
+      number.textContent=(n+1)+". ";
+      element.append(number,title[index]);
+    }
+    nav.append(link);
+    const article=document.createElement("section");
+    article.id=id;
+    article.className="guide-section";
+    const summary=document.createElement("p");summary.className="section-intro";summary.textContent=intro[index];const content=document.createElement("div");content.className="chapter-content";const asList=id==="editing"||id==="elements"||id==="manual";const list=asList?document.createElement("ul"):null;if(list)list.className="chapter-list";for(let i=0;i<cards.length;i+=2){if(list){const item=document.createElement("li");const label=document.createElement("strong");label.textContent=cards[i][index]+" – ";item.append(label,document.createTextNode(cards[i+1][index]));list.append(item)}else{const subsection=document.createElement("div");subsection.className="subsection";const heading=document.createElement("h3");heading.textContent=cards[i][index];const para=document.createElement("p");para.textContent=cards[i+1][index];subsection.append(heading,para);
+const image = images?.[i/2];
+if (image) subsection.append(guideFigure(image, id, index));
 content.append(subsection)}}if(list)content.append(list);if(id === 'locomotives') addLocomotiveLinks(content);
-article.append(kicker,h,summary,content);main.append(article)});try{localStorage.setItem("dccexpresshub-guide-lang",selected)}catch{}}
+article.append(h,summary);
+if (introImage) article.append(guideFigure(introImage, id, index));
+article.append(content);main.append(article)});try{localStorage.setItem("dccexpresshub-guide-lang",selected)}catch{}}
 const words = {
  hu:['Keresés a kézikönyvben','Nincs találat. Próbálj rövidebb kifejezést.','Vissza az oldal tetejére','Bezárás','Nyelv','Fejezetek','Első lépések','Nagyítás','Kezelési útmutató'],
  en:['Search this guide','No matches. Try a shorter phrase.','Back to top','Close','Language','Chapters','Getting started','Zoom','User guide'],
@@ -76,6 +97,15 @@ function searchGuide(){
   const terms=query.split(/\s+/);
   const matches=entries.filter(item=>terms.every(word=>item.text.includes(word)));
   matches.sort((a,b)=>Number(b.heading.includes(query))-Number(a.heading.includes(query)));
+  // A chapter number should win over a matching CV, address or step.
+  if (/^\d{1,2}\.?$/.test(query)) {
+    const chapter = entries.filter(item=>item.major)[parseInt(query,10)-1];
+    if (chapter) {
+      const current = matches.indexOf(chapter);
+      if (current >= 0) matches.splice(current,1);
+      matches.unshift(chapter);
+    }
+  }
   for(const item of matches){
     const link=document.createElement('a');
     link.href='#'+item.id;
@@ -202,7 +232,7 @@ function addSignalLinks(lang) {
   section.querySelector('.subsection').before(links);
 }
 
-const guideVersion = 'v0.1.0-alpha.14';
+const guideVersion = 'v0.1.0-alpha.15';
 
 // Compare once per page load so changing language keeps the notice visible.
 function checkGuideUpdate() {
@@ -222,6 +252,20 @@ function checkGuideUpdate() {
   }
 }
 const guideChanged = checkGuideUpdate();
+
+// Station-to-Station used to occupy traffic steps 16–33. Keep the
+// existing E-STOP bookmarks and translate links into the moved section.
+const oldStationStart = 16;
+const oldStationCount = 18;
+
+function guideAnchor(id) {
+  if (id === "automation") return "quick-route";
+  const match = /^traffic-step-(\d+)$/.exec(id);
+  if (!match) return id;
+  const offset = Number(match[1]) - oldStationStart;
+  if (offset < 0 || offset >= oldStationCount) return id;
+  return offset ? "station-to-station-step-" + offset : "station-to-station";
+}
 
 function prepareGuide(lang){
   const notice = byId('guide-update');
@@ -262,7 +306,8 @@ function prepareGuide(lang){
     el.tabIndex=-1;
     entries.push({major:true,id:el.id,el,link,label:name,heading:fold(name),text:fold(name+' '+el.querySelector('.section-intro').textContent)});
     el.querySelectorAll('.subsection,.chapter-list li').forEach((row,i)=>{
-      row.id ||= el.id+'-step-'+(i+1);
+      const step = el.id === 'traffic' && i+1 >= oldStationStart ? i+1+oldStationCount : i+1;
+      row.id ||= el.id+'-step-'+step;
       row.tabIndex=-1;
       const heading=row.querySelector('h3,strong').textContent.replace(/ – $/,'');
       if(/^(Figyelem|Warning|Achtung) ·/.test(heading))row.classList.add('caution');
@@ -315,7 +360,7 @@ function showGuide(lang) {
     'Von der ersten manuellen Fahrt über präzise Halte bis zum Fahrplanbetrieb.'
   ][langs.indexOf(document.documentElement.lang)];
   const anchor = location.hash.slice(1);
-  byId(anchor === "automation" ? "quick-route" : anchor)?.scrollIntoView({behavior:"instant"});
+  byId(guideAnchor(anchor))?.scrollIntoView({behavior:"instant"});
 }
 byId("language").addEventListener("change", e => {
   const current = new URL(location.href);

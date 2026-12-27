@@ -20,11 +20,39 @@ In operating mode click the start block and assign the locomotive actually stand
 
 ![Two trains are shown. Check occupancy and locomotive identity separately.](images/help-tracking.png)
 
+## How does tracking work without RailCom?
+
+An occupancy detector reports that something occupies the section. A point contact only signals a passing train. Neither identifies the locomotive. The Hub uses the starting assignment, saved track connections, turnout positions and travel direction to work out which train could have reached the sensor. If an expected event is missing, the table may still show the previous block. Check the actual train location and the tracking log.
+
+## Why can Block and RailCom position differ?
+
+Block is the current block according to tracking. RailCom position lists the detectors currently reporting this DCC address. In the example, the last known block for locomotive 8 is B1, but detector 12 on S6.2 already sees its address. This helps identify a locomotive between blocks and spot an unexpected train sooner. If several detectors report the address, all appear. An unnamed detector appears by number alone. A dash means no current address report. The section may still be occupied.
+
+![The C1 detector confirms locomotive 3. Detector 12 sees locomotive 8 between B1 and A1.](images/help-tracking-position.png)
+
+## When does VERIFIED turn green?
+
+Verification checks the RailCom detector of the block in the Block column. PENDING allows two seconds for reports to settle at first sighting and whenever the block or reported addresses change. A single matching address gives green VERIFIED. A single different address gives red MISMATCH. UNVERIFIED means the block lacks RailCom configuration or its detector reports zero or several addresses. DISABLED means tracking is inactive. An intermediate report alone cannot verify the block or change its assignment.
+
+## What do F, R and the question mark mean?
+
+F and R in the Loco column indicate the two orientations relative to the detector. A locomotive can reverse without turning around, so the letter may stay the same. A ? means the address is present but orientation is missing or the detectors disagree. No badge appears without an address report. Check the address and orientation under Debug → RailCom live sensors. For D0 messages, match the Hub sense direction setting to the detector.
+
+## How can I investigate a discrepancy?
+
+Next block is a prediction. Active sensors and Section parts show the feedback associated with this locomotive. Last sensor shows the latest match. Click Path to review recent sensors in order. Confidence rates the tracking estimate. CERTAIN indicates a known block, LIKELY a match along the route, and AMBIGUOUS several possible locomotives. This assessment is independent of RailCom verification. For MISMATCH, compare the actual locomotive address, block assignment and detector number.
+
 ## What has the Hub reserved?
 
-Open TaskMan with the clipboard icon on the right. Route 1 goes from A1 to C1, but the Dispatcher has granted locomotive 12 only A1 to B1 so far. SwitchMan lists turnouts 20, 21 and 25 for this train. Waiting for S6.2 identifies the next expected feedback and does not by itself mean the train is stuck.
+Open Task Manager with the clipboard icon on the right. The badge beside the title counts active runs. Szergej #12 is bound for C1, but Dispatcher has cleared only A1 → B1 so far. One reservation (Reservations) locks three turnouts (Locks). SwitchMan lists them as #20, #21 and #25. The card shows the current block in green and the next block alongside it.
 
-![Traffic control shows one lease and three turnout locks. SR identifies the sequential run.](images/seq-tasks.png)
+![SR marks a sequential movement. The train is moving and expects S6.2 next, so Waiting shows 0. The first flag ends the run at the next safe block and the second at the end of the cycle.](images/seq-tasks.png)
+
+## Stopping one run or all runs
+
+In the Task Manager header, Stop All stops all active movements and sequences. Abort All also requests a single emergency stop at the command station. To stop only the selected run, press the square on its card. The red X cancels that run and requests an emergency stop that affects other trains too.
+
+![At a scheduled stop the current block turns orange. Szergej is waiting at C1 for a planned 10 seconds. Why waiting? shows the reason.](images/seq-abort-task.png)
 
 ## Dispatcher and SwitchMan
 
@@ -38,23 +66,17 @@ Choose a scenario and press Next or Play. Watch B1 in Shared turnout. At first i
 
 ## Warning · Running at speed zero
 
-Look under TaskMan → Traffic control → Why waiting? for the requested section. A train spanning two detectors may still block progress after Resume. Check the whole train and competing movement. Avoid blindly releasing turnout locks. If trains wait for each other, identify a clear escape path first.
+Look under Task Manager → Traffic control → Why waiting? for the requested section. A train spanning two detectors may still block progress after a stop. Check the whole train and competing movement. Avoid blindly releasing turnout locks. If trains wait for each other, identify a clear escape path first.
 
 When can a deadlock occur? Whether you start movements yourself or use the timetable, two trains can end up waiting for each other’s block. In this example Szergej cannot leave B1 until Bobó clears A1. But Bobó needs B1 to leave A1.
 
 You are responsible for coordinating the timetable. The Hub checks the departure block at startup but does not simulate every future cycle. A Flow action, a slow turnout or an earlier wait can change which train reaches B1 first on the next cycle. Test several cycles and keep an alternative block such as C1 clear.
 
-## Movement · Planned retirement
+## Which movement should I choose?
 
-Saved single runs are still available on the Movement tab of Movements. We plan to retire this tab. For a single destination use semi-automatic Quick Route. Click the locomotive on the layout, the route icon and then the destination block. To choose a specific path, save even a single route under Sequential.
+Under Movements, choose Station Routes for a shuttle between two stations or Sequential to specify the exact path. For a single saved trip, add one route and leave Shuttle and Repeat sequence off. To send a train to a block without saving a plan, use Quick Route. The former Movement tab is hidden. Previously saved movements and the timetable entries that use them are preserved.
 
-![The older Movement card. The Sequential tab will remain available.](images/help-move.png)
-
-## Station Routes · Planned retirement
-
-We also plan to retire the dedicated Station Routes tab. Suppose C1 and C2 are tracks at the same station. In Quick Route click the block for the track you want. You choose the destination track yourself. Quick Route does not automatically pick a platform as Station Routes can.
-
-![The previous station connection. See Quick Route for the illustrated replacement workflow.](images/help-station.png)
+![A1 → B1 → C1 is a single route. The train passes through B1 and finishes at C1.](images/help-move.png)
 
 ## E-STOP · Why does B2 report occupancy when Bobó is expected in B1?
 
@@ -63,3 +85,9 @@ Bobó sets off from A1 towards B1. The Hub commands turnout #20 to line up for t
 ## What should you check before releasing the emergency stop?
 
 E-STOP stays active after you select Acknowledge. Locate Bobó and the entire train, then check the actual position of the switch blades on turnout #20. If Bobó is on the correct track, look for a wagon left in B2 and check whether the two detector addresses or connections are swapped. Release the emergency stop only after resolving the cause and confirming that the block occupancy and locomotive positions shown in the Hub match the physical layout.
+
+## What does Awaiting state mean?
+
+When you connect or reconnect, Traffic control may still be waiting for Dispatcher to report route reservations or SwitchMan to report turnout locks. A dash (—) marks each unknown count. Once both reports arrive, the badge disappears. If it stays visible, check the connection to the Hub.
+
+![Both counts are still unknown. A zero under Reservations or Locks would mean the service has reported none. Always check track occupancy separately.](images/taskman-awaiting.png)

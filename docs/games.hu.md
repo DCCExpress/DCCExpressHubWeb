@@ -1,6 +1,6 @@
 # Játékok a terepasztalon
 
-A felső játékvezérlő ikonnal válassz játékot. A jobb oldali Games fül a kiválasztott játékot mutatja. A vonatokat továbbra is te vezeted.
+A jobb oldali játékvezérlő ikonnal nyisd meg a Játékok fület, majd kattints a Játékválasztó gombra. A vonatokat továbbra is te vezeted.
 
 ## City Economy · Első szállítás
 

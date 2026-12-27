@@ -20,11 +20,39 @@ Klicke im Betriebsmodus auf den Startblock und ordne die dort stehende Lok zu. P
 
 ![Zwei Züge sind eingezeichnet. Prüfe Belegung und Lokzuordnung getrennt.](images/help-tracking.png)
 
+## Wie funktioniert die Verfolgung ohne RailCom?
+
+Ein Belegtmelder zeigt an, dass sich etwas im Abschnitt befindet. Ein Punktkontakt meldet nur die Durchfahrt. Beide liefern keine Lokadresse. Der Hub ermittelt anhand der Startzuordnung, der gespeicherten Gleisverbindungen, der Weichenstellungen und der Fahrtrichtung, welcher Zug den Melder erreicht haben kann. Fehlt eine erwartete Meldung, kann noch der vorherige Block in der Tabelle stehen. Prüfe den tatsächlichen Standort und das Protokoll.
+
+## Warum können Block und RailCom-Position voneinander abweichen?
+
+Block zeigt den aktuellen Block laut Verfolgung. Die RailCom-Position zeigt, welche Melder gerade diese DCC-Adresse melden. Im Beispiel ist B1 der letzte bekannte Block von Lok 8. Melder 12 im Abschnitt S6.2 erkennt ihre Adresse bereits. So kannst du die Lok auch zwischen Blöcken erkennen und einen unerwarteten Zug früher bemerken. Melden mehrere Empfänger die Adresse, erscheinen alle. Für Melder ohne bekannten Namen erscheint nur die Nummer. Ein Strich bedeutet, dass gerade keine Adresse gemeldet wird. Der Abschnitt kann trotzdem belegt sein.
+
+![Der Melder in C1 bestätigt Lok 3. Melder 12 erkennt Lok 8 zwischen B1 und A1.](images/help-tracking-position.png)
+
+## Wann wird VERIFIED grün?
+
+Verification prüft den RailCom-Melder des Blocks in der Spalte Block. Bei der ersten Anzeige sowie bei Änderungen des Blocks oder der gemeldeten Adressen wartet der Hub zwei Sekunden lang mit PENDING. Eine einzelne passende Adresse ergibt ein grünes VERIFIED, eine einzelne abweichende Adresse ein rotes MISMATCH. UNVERIFIED erscheint, wenn RailCom für den Block nicht eingerichtet ist oder der Melder keine oder mehrere Adressen meldet. DISABLED bedeutet, dass die Verfolgung inaktiv ist. Ein Melder zwischen Blöcken kann allein weder den Block bestätigen noch die Zuordnung ändern.
+
+## Was bedeuten F, R und das Fragezeichen?
+
+F und R in der Spalte Loco zeigen die beiden Ausrichtungen der Lok relativ zum Melder. Beim Wechsel zur Rückwärtsfahrt bleibt die Lok auf dem Gleis gleich ausgerichtet. Daher kann der Buchstabe gleich bleiben. Ein ? bedeutet, dass die Adresse bekannt ist, aber die Ausrichtung fehlt oder die Melder sich widersprechen. Ohne Adressmeldung erscheint kein Symbol. Prüfe Adresse und Ausrichtung unter Debug → RailCom live sensors. Bei D0-Meldungen muss die Richtungserkennung im Hub zum Melder passen.
+
+## Wie finde ich die Ursache einer Abweichung?
+
+Der nächste Block ist eine Vorhersage. Die aktiven Melder und Abschnittsteile zeigen die der Lok zugeordneten Rückmeldungen. Der letzte Melder zeigt den jüngsten Treffer. Über Path siehst du die Reihenfolge der letzten Meldungen. Confidence bewertet die Zuordnung unabhängig von RailCom. CERTAIN bezeichnet einen bekannten Block, LIKELY einen passenden Melder auf dem Fahrweg und AMBIGUOUS mehrere mögliche Loks. Vergleiche bei MISMATCH die tatsächliche Lokadresse, die Blockzuordnung und die Meldernummer.
+
 ## Was ist reserviert?
 
-Öffne TaskMan rechts über das Klemmbrett. Die erste Fahrstraße führt von A1 nach C1. Der Dispatcher hat für Lok 12 bisher nur A1 bis B1 freigegeben. SwitchMan zeigt die Weichen 20, 21 und 25 für diesen Zug. Waiting for S6.2 bezeichnet die nächste erwartete Rückmeldung und bedeutet für sich allein noch keine Störung.
+Öffne die Aufgabenverwaltung rechts über das Klemmbrett. Die Zahl neben dem Titel zeigt die aktiven Fahrten an. Szergej #12 fährt nach C1, hat aber bisher nur die Freigabe für A1 → B1. Zu einer Fahrwegreservierung (Reservations) gehören hier drei Weichensperren (Locks). SwitchMan listet die Weichen 20, 21 und 25 auf. Die Karte zeigt den aktuellen Block grün und daneben den nächsten Block.
 
-![Traffic control zeigt eine Freigabe und drei Weichensperren. SR bezeichnet die Sequenzfahrt.](images/seq-tasks.png)
+![SR kennzeichnet eine Sequenzfahrt. Der Zug fährt und erwartet als Nächstes S6.2. Daher steht unter Wartend eine 0. Die erste Fahne beendet die Fahrt am nächsten sicheren Block, die zweite am Ende des Durchlaufs.](images/seq-tasks.png)
+
+## Eine Fahrt oder alle Fahrten beenden
+
+Im Kopf der Aufgabenverwaltung beendet Alle stoppen (Stop All) alle aktiven Fahrten und Sequenzen. Alle abbrechen (Abort All) fordert zusätzlich einmal einen Nothalt bei der Zentrale an. Um nur eine Fahrt zu beenden, drücke das Quadrat auf ihrer Karte. Das rote X bricht diese Fahrt ab und fordert einen Nothalt an, der auch die anderen Züge betrifft.
+
+![Bei einem geplanten Halt wird der aktuelle Block orange. Szergej wartet in C1. Die vorgesehene Wartezeit beträgt 10 Sekunden. Unter „Worauf wartet der Zug?“ siehst du den Grund.](images/seq-abort-task.png)
 
 ## Dispatcher und SwitchMan
 
@@ -38,23 +66,17 @@ Wähle ein Beispiel und drücke Weiter oder Abspielen. Beobachte B1 im Beispiel 
 
 ## Achtung · Running bei Fahrstufe null
 
-Prüfe unter TaskMan → Traffic control → Why waiting? den angeforderten Abschnitt. Ein Zug über zwei Meldern kann auch nach Resume blockieren. Prüfe den ganzen Zug und die andere Fahrt. Löse Weichensperren nicht auf Verdacht. Prüfe bei gegenseitigem Warten zuerst, welcher Ausweichweg frei ist.
+Prüfe unter Aufgabenverwaltung → Verkehrssteuerung → Worauf wartet der Zug? den angeforderten Abschnitt. Ein Zug über zwei Meldern kann auch nach einem Stopp blockieren. Prüfe den ganzen Zug und die andere Fahrt. Löse Weichensperren nicht auf Verdacht. Prüfe bei gegenseitigem Warten zuerst, welcher Ausweichweg frei ist.
 
 Wann kann eine Blockade entstehen? Bei manuell gestarteten Fahrten ebenso wie im Fahrplanbetrieb können zwei Züge gegenseitig auf den Block des anderen warten. Im Beispiel kann Szergej B1 erst verlassen, wenn Bobó A1 räumt. Bobó braucht dafür aber B1.
 
 Du bist für die Abstimmung des Fahrplans verantwortlich. Der Hub prüft beim Start einer Fahrt den Startblock, simuliert aber nicht alle künftigen Durchläufe. Eine Flow-Aktion, eine langsam umstellende Weiche oder eine frühere Wartezeit kann ändern, welcher Zug im nächsten Durchlauf zuerst B1 erreicht. Teste mehrere Durchläufe und halte einen Ausweichblock wie C1 frei.
 
-## Movement · Wird eingestellt
+## Welche Fahrt soll ich wählen?
 
-Gespeicherte Einzelfahrten sind unter Movements im Reiter Movement noch verfügbar. Dieser Reiter wird eingestellt. Für ein einzelnes Ziel verwende die halbautomatische Quick Route. Klicke im Gleisbild auf die Lok, das Fahrstraßensymbol und dann auf den Zielblock. Für einen bestimmten Fahrweg kannst du unter Sequential auch nur eine Fahrstraße speichern.
+Wähle unter Bewegungen den Reiter Stationsrouten für den Pendelverkehr zwischen zwei Bahnhöfen. Unter Sequenziell legst du den genauen Fahrweg fest. Für eine einzelne gespeicherte Fahrt genügt eine Fahrstraße. Lass Pendelbetrieb und Wiederholen ausgeschaltet. Mit Quick Route schickst du einen Zug ohne Speichern zu einem Zielblock. Der bisherige Reiter Standard ist ausgeblendet. Gespeicherte Fahrten und die zugehörigen Fahrplaneinträge bleiben erhalten.
 
-![Die bisherige Movement-Karte. Der Reiter Sequential bleibt erhalten.](images/help-move.png)
-
-## Station Routes · Wird eingestellt
-
-Auch der Reiter Station Routes wird eingestellt. Sind C1 und C2 zwei Gleise desselben Bahnhofs, klickst du in Quick Route direkt auf den gewünschten Zielblock. Du wählst das Gleis selbst. Die automatische Gleiswahl von Station Routes übernimmt Quick Route dabei nicht.
-
-![Die bisherige Bahnhofsverbindung. Das Kapitel Quick Route zeigt den neuen Ablauf mit Bildern.](images/help-station.png)
+![A1 → B1 → C1 ist eine einzelne Fahrstraße. Der Zug durchfährt B1 und beendet die Fahrt in C1.](images/help-move.png)
 
 ## E-STOP · Warum meldet B2 eine Belegung, obwohl Bobó in B1 erwartet wird?
 
@@ -63,3 +85,9 @@ Bobó fährt von A1 in Richtung B1. Der Hub gibt der Weiche #20 den Stellbefehl 
 ## Was solltest du vor dem Aufheben des Nothalts prüfen?
 
 Nach dem Bestätigen bleibt der Nothalt aktiv. Prüfe, wo Bobó und alle Wagen stehen und wie die Zungen der Weiche #20 tatsächlich liegen. Steht Bobó auf dem richtigen Gleis, prüfe, ob ein Wagen in B2 zurückgeblieben ist oder ob die Adressen oder Anschlüsse der beiden Melder vertauscht sind. Hebe den Nothalt erst auf, wenn die Ursache behoben ist und die angezeigten Belegungen und Lokpositionen mit der Anlage übereinstimmen.
+
+## Was bedeutet „Warte auf Daten“?
+
+Nach dem Verbindungsaufbau oder einer erneuten Verbindung fehlen der Verkehrssteuerung eventuell noch die Fahrwegreservierungen des Dispatchers oder die Weichensperren von SwitchMan. Ein Strich (—) kennzeichnet jeden unbekannten Wert. Sobald beide Meldungen vorliegen, verschwindet der Hinweis. Bleibt er sichtbar, prüfe die Verbindung zum Hub.
+
+![Hier sind beide Werte noch unbekannt. Eine 0 unter Reservations oder Locks bedeutet, dass der jeweilige Dienst keine Reservierungen bzw. Sperren gemeldet hat. Prüfe die Gleisbelegung separat.](images/taskman-awaiting.png)

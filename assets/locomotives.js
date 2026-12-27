@@ -68,9 +68,9 @@ const locomotivesGuide = [
       "Mechanical counters · Strecke und Betriebsstunden"
     ],
     [
-      "A Kilometre counter és az Operating hours az adott gép számlálóértékei. A Calibrated maximum speed a km/h kijelzés számításához használt sebesség. A számlálók láthatóságát, méretét és tizedesjegyeit a LocoPanel fogaskerekénél állíthatod. A Last run / stopped at mezőben az utolsó rögzített időpontot keresd.",
-      "Kilometre counter and Operating hours belong to this locomotive. Calibrated maximum speed sets the scale for the km/h display. Use the LocoPanel gear to change counter visibility, size and decimal places. Last run / stopped at shows the most recently recorded time.",
-      "Kilometre counter und Operating hours gehören zur einzelnen Lok. Calibrated maximum speed bestimmt die Umrechnung für die km/h-Anzeige. Sichtbarkeit, Größe und Nachkommastellen stellst du über das Zahnrad im LocoPanel ein. Last run / stopped at zeigt den zuletzt erfassten Zeitpunkt."
+      "A Kilometre counter és az Operating hours az adott gép számlálóértékei. A Calibrated maximum speed a km/h kijelzés számításához használt sebesség. A sebesség kijelzési módját, a számlálók láthatóságát, méretét és tizedesjegyeit a LocoPanel fogaskerekénél állíthatod. A Last run / stopped at mezőben az utolsó rögzített időpontot keresd.",
+      "Kilometre counter and Operating hours belong to this locomotive. Calibrated maximum speed sets the scale for the km/h display. Use the LocoPanel gear to choose the speed unit and change counter visibility, size and decimal places. Last run / stopped at shows the most recently recorded time.",
+      "Kilometre counter und Operating hours gehören zur einzelnen Lok. Calibrated maximum speed bestimmt die Umrechnung für die km/h-Anzeige. Die Geschwindigkeitseinheit sowie Sichtbarkeit, Größe und Nachkommastellen der Zähler stellst du über das Zahnrad im LocoPanel ein. Last run / stopped at zeigt den zuletzt erfassten Zeitpunkt."
     ],
     [
       "Precision Braking · Kell állítanom a dekóderen a fékpróba előtt?",
@@ -118,9 +118,9 @@ const locomotivesGuide = [
       "Zwei unterschiedliche Strecken"
     ],
     [
-      "A középső Travel distance az induló blokk OFF és a célblokk ON jelzése között megtett út. Ez eltérhet a B szakasz hosszától. Ha a két foglaltság átfed, ehhez a sebességfokozathoz mindkét irányban kalibrált sebesség kell. Megállás után a szélső piros nyilak szerint mérj a célblokk belépési határától a vonat menetirány szerinti elejéig. Mindkét irányban pozitív milliméterértéket adj meg.",
-      "The central Travel distance is the distance travelled from start block OFF to destination ON. It can differ from the length of B. Overlapping occupancy requires speed calibration in both directions at this step. After stopping, follow the outer red arrows. Measure from the destination entry boundary to the leading end of the train. Enter positive millimetres in either direction.",
-      "Die mittlere Travel distance ist der Fahrweg zwischen OFF im Startblock und ON im Zielblock. Er kann von der Länge des Abschnitts B abweichen. Bei überlappender Belegung ist für diese Fahrstufe eine Geschwindigkeitskalibrierung in beiden Richtungen nötig. Miss nach dem Halt wie an den äußeren roten Pfeilen von der Einfahrgrenze bis zur Zugspitze. Gib in beiden Richtungen positive Millimeterwerte ein."
+      "A Hub minden menetben újra méri a sebességet. A Travel distance mezőbe az induló blokk felszabadulása (OFF) és a célblokk foglalttá válása (ON) között megtett utat írd. Mindkét irányban az OFF jelnek kell előbb érkeznie. Ha a két foglaltság átfed, válassz hosszabb mérési szakaszt. A próba nem használ mentett sebességkalibrációt. Útvonalváltáskor add meg az új útvonalhoz tartozó mérési utat.",
+      "The Hub measures speed on every pass. Enter the distance travelled from the moment the starting block clears (OFF) until the destination becomes occupied (ON) in Travel distance. OFF must come first in both directions. If the two occupancy signals overlap, choose a longer approach. The trial does not use a saved speed calibration. When you change routes, enter the distance for the new route.",
+      "Der Hub misst die Geschwindigkeit bei jeder Fahrt neu. Gib unter Travel distance die Strecke zwischen der Freimeldung des Startblocks (OFF) und der Belegtmeldung des Zielblocks (ON) ein. In beiden Richtungen muss OFF zuerst eintreffen. Überlappen sich die Belegungen, wähle eine längere Messstrecke. Der Versuch verwendet keine gespeicherte Geschwindigkeitskalibrierung. Gib nach einem Fahrwegwechsel die Messstrecke für den neuen Fahrweg ein."
     ],
     [
       "Miért szürke a Start trial?",
@@ -138,9 +138,9 @@ const locomotivesGuide = [
       "Messen und bestätigen"
     ],
     [
-      "Az ARRIVED a célérzékelő jelzése. Várd meg a teljes megállást, majd írd be a mért távolságot. Az OK rögzíti a mérést és folytatja a tanítást, ezért számíts visszamenetre. Az OK – Approved elfogadja az eredményt és lezárja a tanítást. Az Abort elveti a folyamatban lévő próbát. A pozitív Last error túlfutást, a negatív korai megállást jelez. Ellenőrizd a ténylegesen maradó helyet is.",
-      "ARRIVED means the destination sensor triggered. Wait for a complete stop before entering the measurement. OK records it and continues training, so expect a return run. OK – Approved accepts the result and ends training. Abort discards the current trial. Positive Last error means overshoot, negative means stopping short. Also check the remaining physical clearance.",
-      "ARRIVED bedeutet, dass der Zielmelder ausgelöst hat. Warte bis zum Stillstand und trage den Messwert ein. OK übernimmt ihn und setzt das Training fort. Rechne mit einer Rückfahrt. OK – Approved bestätigt das Ergebnis und beendet das Training. Abort verwirft den laufenden Versuch. Ein positiver Last error bedeutet zu weit gefahren, ein negativer zu früh gehalten. Prüfe auch den verbleibenden Abstand."
+      "Az ARRIVED azt jelzi, hogy a célérzékelő foglaltságot jelzett. Várd meg a teljes megállást, majd írd be a mért befutást. A pozitív Last error túlfutást, a negatív korai megállást jelent. Ha a Hub eltérést jelez, mérj újra. Ha nem engedi rögzíteni a mérést, ellenőrizd a beírt értéket, a mérési utat és az érzékelők jelzési sorrendjét. Az OK után a vonat visszaindulhat. Az OK – Approved elfogadja az eredményt és lezárja a próbát. Az Abort megszakítja a próbát.",
+      "ARRIVED means the destination detector has triggered. Wait for a complete stop, then enter how far the train entered the block. Positive Last error means overshoot, negative means stopping short. If prompted, measure again. If the Hub blocks the entry, check the value, travel distance and order of sensor events. OK records the measurement and may start the return run. OK – Approved accepts the result and ends training. Abort cancels the trial.",
+      "ARRIVED bedeutet, dass der Zielmelder ausgelöst hat. Warte bis zum Stillstand und gib die gemessene Einfahrtiefe ein. Ein positiver Last error bedeutet, dass der Zug zu weit gefahren ist, ein negativer, dass er zu früh gehalten hat. Miss bei einer Rückfrage erneut. Sperrt der Hub die Eingabe, prüfe den Wert, die Messstrecke und die Reihenfolge der Meldungen. Nach OK kann die Rückfahrt beginnen. OK – Approved übernimmt das Ergebnis und beendet den Versuch. Abort bricht ihn ab."
     ],
     [
       "Decoder CV · Kiolvasási előzmények",
@@ -148,9 +148,19 @@ const locomotivesGuide = [
       "Decoder CV · Leseverlauf"
     ],
     [
-      "Ellenőrizd a nevet és a DCC-címet. A CV8 a gyártó, a CV7 a verzió azonosításában segít. A Stored baseline a tárolt referencia, a Last read az utolsó kiolvasás. A gondolatjel hiányzó adatot jelent. A Read history a mozdonyhoz mentett kiolvasásokat listázza. Megszakításkor csak a már beérkezett értékek kerülnek az előzményekbe.",
-      "Check the name and DCC address. CV8 helps identify the manufacturer and CV7 the version. Stored baseline shows the saved reference. Last read shows the latest reading. A dash means no value is available. Read history lists reads saved for this locomotive. If interrupted, only values already received are recorded.",
-      "Prüfe Name und DCC-Adresse. CV8 hilft beim Erkennen des Herstellers, CV7 bei der Version. Stored baseline zeigt die gespeicherte Referenz, Last read den letzten Lesewert. Ein Strich steht für einen fehlenden Wert. Read history enthält die gespeicherten Auslesevorgänge dieser Lok. Bei Abbruch werden nur bereits empfangene Werte erfasst."
+      "Ellenőrizd a mozdony nevét és DCC-címét. A CV8 a gyártót, a CV7 a verziót jelzi. Nyisd meg a Kiolvasási előzményeket (Read history), és csillagozd meg a referenciának szánt mentést. Az alapértékek a mozdony azonosítójához tartoznak, így címváltoztatás után is megmaradnak. A csillagra újra kattintva megszüntetheted a kijelölést.",
+      "Check the locomotive name and DCC address. CV8 identifies the manufacturer and CV7 the version. Open Read history and star the reading you want as the baseline. The Hub stores this choice under the locomotive ID, so it survives a change of DCC address. Click the star again to clear the selection.",
+      "Prüfe Lokname und DCC-Adresse. CV8 gibt den Hersteller an, CV7 die Version. Öffne den Leseverlauf (Read history) und markiere den gewünschten Eintrag mit dem Stern. Der Hub speichert die Auswahl unter der Lok-ID. Sie bleibt auch nach einer Adressänderung erhalten. Ein weiterer Klick auf den Stern hebt die Auswahl auf."
+    ],
+    [
+      "Hogyan hasonlítsak össze két kiolvasást?",
+      "How do I compare two readings?",
+      "Wie vergleiche ich zwei Auslesevorgänge?"
+    ],
+    [
+      "A másik mentésnél kattints a Compare gombra. A Stored baseline a megcsillagozott mentést, a Selected reading az összehasonlításhoz kiválasztott értékeket, a Last read a legutóbbi kiolvasást mutatja. A narancssárga ↑ magasabb, a türkiz ↓ alacsonyabb értéket jelez az alapértékhez képest. A gondolatjel hiányzó adatot jelent. Az összehasonlítás nem ír a dekóderbe.",
+      "Choose Compare on another reading. Stored baseline shows the starred values, Selected reading shows the values you chose to compare and Last read shows the latest read values. Orange ↑ means higher than the baseline and teal ↓ means lower. A dash means no value is available. Comparing readings does not write to the decoder.",
+      "Klicke bei einem anderen Eintrag auf Compare. Stored baseline zeigt die markierten Referenzwerte, Selected reading den gewählten Vergleich und Last read die zuletzt gelesenen Werte. Ein orangefarbener Pfeil ↑ zeigt einen höheren Wert als die Referenz, ein türkisfarbener Pfeil ↓ einen niedrigeren. Ein Strich steht für einen fehlenden Wert. Der Vergleich schreibt keine Werte in den Decoder."
     ],
     [
       "Program decoder · PROG és tartományolvasás",
@@ -270,12 +280,12 @@ const locomotivesGuide = [
     [
       "docs/images/dlg-geometry.png",
       [
-        "A példában 2110 mm a két esemény közötti út. C-ben balról, A-ban jobbról mérj.",
-        "In this example the train travels 2110 mm between events. Measure from the left in C and from the right in A.",
-        "Im Beispiel legt der Zug zwischen den Ereignissen 2110 mm zurück. Miss in C von links und in A von rechts."
+        "A példában 2110 mm a mérési út. Megállás után a szélső piros nyilak szerint mérj a célblokk belépési határától a vonat elejéig. C-ben balról, A-ban jobbról mérj, és mindkét irányban pozitív értéket adj meg milliméterben.",
+        "The example uses 2110 mm between sensor events. After stopping, follow the outer red arrows and measure from the entry boundary to the front of the train. Measure from the left in C and from the right in A. Enter positive millimetres in both directions.",
+        "Im Beispiel liegen 2110 mm zwischen den Meldungen. Miss nach dem Halt entlang der äußeren roten Pfeile von der Einfahrgrenze bis zur Zugspitze. Miss in C von links und in A von rechts. Gib in beiden Richtungen positive Millimeterwerte ein."
       ],
-      2056,
-      972
+      1680,
+      874
     ],
     [
       "docs/images/dlg-trial.png",
@@ -284,8 +294,8 @@ const locomotivesGuide = [
         "The warning applies to a new trial. A previously approved profile may still be visible.",
         "Die Warnung betrifft den neuen Versuch. Ein früher bestätigtes Profil kann weiterhin sichtbar sein."
       ],
-      2056,
-      1090
+      1680,
+      1110
     ],
     [
       "docs/images/dlg-profile.png",
@@ -300,12 +310,22 @@ const locomotivesGuide = [
     [
       "docs/images/dlg-history.png",
       [
-        "A Szergejhez itt még nincs mentett kiolvasás. Egy sorra kattintva az adott CV-t nyithatod meg.",
-        "No saved reads are available here for Szergej. Click a row to open its CV.",
-        "Für die Szergej liegen hier noch keine Lesewerte vor. Ein Klick auf eine Zeile öffnet die zugehörige CV."
+        "A kijelölt PROG-mentésben 8 értékből 7 szerepel (Partial). A lefelé mutató nyíllal letöltheted a JSON-fájlt. A kuka a mentést törli, a dekóder beállításait érintetlenül hagyja. A megcsillagozott mentés törlése a kijelölést is megszünteti.",
+        "This PROG reading contains 7 of 8 values (Partial). The down arrow downloads a JSON file. The bin deletes the saved reading and leaves the decoder unchanged. Deleting the starred reading also clears the baseline selection.",
+        "Die markierte PROG-Lesung enthält 7 von 8 Werten (Partial). Über den Pfeil nach unten lädst du die JSON-Datei herunter. Der Papierkorb löscht die gespeicherten Werte und lässt den Decoder unverändert. Beim Löschen des markierten Eintrags entfällt auch die Auswahl als Referenz."
       ],
-      2056,
-      1002
+      1620,
+      1296
+    ],
+    [
+      "docs/images/dlg-compare.png",
+      [
+        "A Szergej CV3 értéke 20-ról 10-re csökkent, a CV5 190-ről 200-ra nőtt. A CV4 változatlanul 15. A CV2 alapértéke hiányzik, így a kiolvasott 0 mellett nincs nyíl.",
+        "On Szergej, CV3 fell from 20 to 10 and CV5 rose from 190 to 200. CV4 stayed at 15. CV2 has no baseline, so the value 0 appears without an arrow.",
+        "Bei Szergej sank CV3 von 20 auf 10 und CV5 stieg von 190 auf 200. CV4 blieb bei 15. Für CV2 fehlt der Referenzwert, deshalb steht neben der ausgelesenen 0 kein Pfeil."
+      ],
+      1560,
+      1606
     ],
     [
       "docs/images/dlg-program.png",

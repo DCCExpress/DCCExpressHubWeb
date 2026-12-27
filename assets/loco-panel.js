@@ -28,9 +28,9 @@ const locoPanel = [
       "2. Fahrregler und Symbole in den Ecken"
     ],
     [
-      "Balra a fogaskerék a számlálókat állítja, jobbra a négy négyzet a kártyanézetet nyitja. A képen az A a mozdony A végét jelöli. Ha megjelenik az Orientation sor, a Normal és Reversed a pályához viszonyított tájolást adja meg. Csak álló, szabad mozdonyon módosítsd.",
-      "The gear on the left opens counter settings. The four squares on the right switch to cards. A marks the locomotive’s A end. When Orientation is visible, Normal and Reversed describe how the locomotive sits on the track. Only change this when stationary and free of any active task or reservation.",
-      "Das Zahnrad links öffnet die Zählereinstellungen. Die vier Quadrate rechts wechseln zur Kartenansicht. A markiert das A-Ende der Lok. Unter Orientation geben Normal und Reversed die Ausrichtung auf dem Gleis an. Ändere sie nur im Stand und ohne aktive Aufgabe oder Reservierung."
+      "A bal oldali fogaskerék a LocoPanel beállítások ablakot nyitja meg. A jobb oldali négy négyzettel válthatsz kártyanézetre. A képen az A a mozdony A végét jelöli. Ha megjelenik az Orientation sor, a Normal és Reversed a pályához viszonyított tájolást adja meg. Csak álló, szabad mozdonyon módosítsd.",
+      "The gear on the left opens LocoPanel settings. The four squares on the right switch to cards. A marks the locomotive’s A end. When Orientation is visible, Normal and Reversed describe how the locomotive sits on the track. Only change this when stationary and free of any active task or reservation.",
+      "Das Zahnrad links öffnet die LocoPanel-Einstellungen. Die vier Quadrate rechts wechseln zur Kartenansicht. A markiert das A-Ende der Lok. Unter Orientation geben Normal und Reversed die Ausrichtung auf dem Gleis an. Ändere sie nur im Stand und ohne aktive Aufgabe oder Reservierung."
     ],
     [
       "3. Sebesség, irány és megállás",
@@ -38,9 +38,69 @@ const locoPanel = [
       "3. Geschwindigkeit, Richtung und Halt"
     ],
     [
-      "A csúszkával finoman állíthatsz sebességet. Az 5–100 gombok a beállított maximum százalékát kérik. Ha a maximum 80 DCC-fokozat, a 40-es gomb 32-es fokozatot kér. A Reverse és Forward menetirányt választ. Irányváltás előtt állj meg. A Stop a kiválasztott mozdony sebességét nullázza. Az Emergency a parancsközpont vészleállítását vezérli, így más vonatokat is érint.",
-      "Use the slider for fine control. The 5–100 buttons request a percentage of maximum speed. With a maximum of 80 DCC steps, 40 requests step 32. Reverse and Forward select direction. Stop before changing direction. Stop sets the selected locomotive’s speed to zero. Emergency controls the command station’s emergency stop and can affect other trains.",
-      "Mit dem Schieberegler dosierst du die Geschwindigkeit. Die Tasten 5–100 wählen einen Prozentsatz des Höchstwerts. Bei maximal 80 DCC-Fahrstufen wählt die Taste 40 die Fahrstufe 32. Reverse und Forward wählen die Richtung. Halte vor dem Richtungswechsel an. Stop setzt die Geschwindigkeit der gewählten Lok auf null. Emergency steuert den Nothalt der Zentrale und betrifft auch andere Züge."
+      "Kézi módban a csúszkával finoman állíthatsz sebességet. Az 5–100 gombok a beállított maximum százalékát kérik. Ha a maximum 80 DCC-fokozat, a 40-es gomb 32-es fokozatot kér. A Reverse és Forward menetirányt választ. Irányváltás előtt állj meg. A Stop a kiválasztott mozdony sebességét nullázza. Az Emergency a parancsközpont vészleállítását vezérli, így más vonatokat is érint.",
+      "In manual mode, use the slider for fine control. The 5–100 buttons request a percentage of maximum speed. With a maximum of 80 DCC steps, 40 requests step 32. Reverse and Forward select direction. Stop before changing direction. Stop sets the selected locomotive’s speed to zero. Emergency controls the command station’s emergency stop and can affect other trains.",
+      "Im Handbetrieb dosierst du die Geschwindigkeit mit dem Schieberegler. Die Tasten 5–100 wählen einen Prozentsatz des Höchstwerts. Bei maximal 80 DCC-Fahrstufen wählt die Taste 40 die Fahrstufe 32. Reverse und Forward wählen die Richtung. Halte vor dem Richtungswechsel an. Stop setzt die Geschwindigkeit der gewählten Lok auf null. Emergency steuert den Nothalt der Zentrale und betrifft auch andere Züge."
+    ],
+    [
+      "Automata és félautomata vezérlés",
+      "Automatic and semi-automatic control",
+      "Automatik- und Halbautomatikbetrieb"
+    ],
+    [
+      "A LocoPanel és a mozdonykártya mozdonyonként vált nézetet. Szekvenciánál a kék Automata, Quick Route esetén a lila Félautomata jelzés jelenik meg. A csúszka, a százalékos sebességgombok és a kézi irányváltás helyén az aktív útvonalat és a menet állapotát látod. A Hub a beállított utazósebességgel vezeti a mozdonyt, és gondoskodik a fékezésről és a várakozásról. A sebességkijelző és a funkciógombok elérhetők maradnak.",
+      "LocoPanel and the cards switch views for each locomotive. A blue Automatic badge identifies a sequence. A purple Semi-automatic badge identifies a Quick Route. The route and run status replace the slider, percentage presets and manual direction buttons. The Hub uses the locomotive’s configured cruising speed and manages braking and waits. The speed display and function buttons remain available.",
+      "LocoPanel und Lokkarten wechseln die Ansicht für jede Lok einzeln. Die blaue Anzeige „Automatik“ kennzeichnet eine Sequenz, die violette Anzeige „Halbautomatik“ eine Quick Route. Anstelle von Schieberegler, Prozenttasten und Richtungstasten siehst du die Fahrstraße und den Fahrtstatus. Der Hub verwendet die eingestellte Reisegeschwindigkeit und steuert Bremsvorgänge und Wartezeiten. Geschwindigkeitsanzeige und Funktionstasten bleiben verfügbar."
+    ],
+    [
+      "Melyik mozdonyt vezethetem kézzel?",
+      "Which locomotive can I drive manually?",
+      "Welche Lok kann ich von Hand fahren?"
+    ],
+    [
+      "Mindig az adott kártya üzemmódját nézd. A képen a Szergej szekvenciát futtat, Bobó a kijelölt célblokk felé halad, a Csörgőt pedig kézzel vezetheted. A kártya kiválasztásakor a többi mozdony üzemmódja változatlan marad. Amikor a Hub lezárja a menetet és elengedi a mozdonyt, visszatérnek a kézi kezelőszervek.",
+      "Check the mode on each card. Here Szergej is running a sequence, Bobó is heading for the selected destination and Csörgő is available for manual driving. Selecting a card leaves the other trains in their current modes. Manual controls return when the Hub ends the run and releases the locomotive.",
+      "Achte auf die Betriebsart jeder Karte. Hier fährt Szergej eine Sequenz, Bobó zum gewählten Zielblock und Csörgő lässt sich von Hand fahren. Die Auswahl einer Karte ändert die Betriebsart der anderen Loks nicht. Sobald der Hub die Fahrt beendet und die Lok freigibt, kehren die Bedienelemente für den Handbetrieb zurück."
+    ],
+    [
+      "A teljes menet leállítása",
+      "Stopping the entire run",
+      "Die gesamte Fahrt beenden"
+    ],
+    [
+      "A sárga Állj (Stop) megállítja a kiválasztott mozdonyt, és megszakítja a teljes menetét. A TaskManban és a Mozgásoknál ugyanezt teszi a menet sorában a négyzet. Ha várakozás közben állítod le a menetet, a hátralévő szakaszok, az ingamenet visszaútja és az ismétlések is elmaradnak. A mentett terv megmarad.",
+      "The yellow Stop button halts the selected locomotive and cancels its entire run. The square on the run’s row in TaskMan or Movements does the same. Even during a wait, Stop cancels all remaining legs, the shuttle return and any repeats. The saved plan remains available.",
+      "Die gelbe Taste Stopp (Stop) hält die gewählte Lok an und beendet ihre gesamte Fahrt. Das Quadrat in der entsprechenden Zeile im TaskMan oder unter Bewegungen hat dieselbe Wirkung. Auch während einer Wartezeit entfallen alle weiteren Abschnitte, die Rückfahrt im Pendelbetrieb und alle Wiederholungen. Der gespeicherte Plan bleibt erhalten."
+    ],
+    [
+      "Mi történik az Abort után?",
+      "What happens after Abort?",
+      "Was passiert nach dem Abbruch?"
+    ],
+    [
+      "A piros Megszakítás (Abort) lezárja a kiválasztott menetet, és E-STOP-ot kér a központtól. Ez a többi vonatot is érinti. A veszély elhárítása után a Folytatás (Resume) feloldja a központ vészleállítását. A megszakított menetet külön kell újraindítani.",
+      "The red Abort button ends the selected run and requests E-STOP at the command station. This affects other trains too. Once the danger has passed, Resume releases the station’s emergency stop. Start a new run separately.",
+      "Die rote Taste Abbruch (Abort) beendet die gewählte Fahrt und fordert bei der Zentrale einen E-STOP an. Das betrifft auch andere Züge. Ist die Gefahr beseitigt, hebt Fortsetzen (Resume) den Nothalt der Zentrale auf. Eine neue Fahrt musst du separat starten."
+    ],
+    [
+      "Hol találom a vészleállítót?",
+      "Where is the emergency stop?",
+      "Wo finde ich den Nothalt?"
+    ],
+    [
+      "A központi E-STOP a pályanézet állapotsorában érhető el. Mobilon és a programozási nézetben az aktív menet fölött külön vészleállító gomb marad. Vészhelyzetben azonnal használd az E-STOP-ot.",
+      "The global E-STOP is in the layout status bar. On mobile and on the programming page, a separate emergency button remains above the active run. In an emergency, use E-STOP immediately.",
+      "Den zentralen E-STOP findest du in der Statusleiste des Gleisbilds. Auf Mobilgeräten und auf der Programmierseite bleibt über der aktiven Fahrt eine eigene Nothalttaste verfügbar. Bei Gefahr sofort E-STOP betätigen."
+    ],
+    [
+      "Miért számít az utazósebesség a precíziós fékezésnél?",
+      "Why does cruising speed matter for precision braking?",
+      "Warum ist die Reisegeschwindigkeit für die Präzisionsbremsung wichtig?"
+    ],
+    [
+      "A precíziós fékezés az adott utazósebességnél mért fékúttal számol. Ha a vonat két blokk között megáll, újraindításkor a fékezés kezdetéig már kevés lehet a távolság az utazósebesség eléréséhez. Ilyenkor a vonat a tervezett megállási pont előtt vagy után állhat meg. Új menet indítása előtt ellenőrizd a vonat tényleges helyét és a blokkhoz rendelését.",
+      "Precision braking uses the stopping distance measured at cruising speed. After a stop between blocks, the train may have too little track left to reach that speed before braking begins. It could then stop short of or beyond the intended position. Check the train’s actual location and block assignment before starting a new run.",
+      "Die Präzisionsbremsung verwendet den bei Reisegeschwindigkeit gemessenen Bremsweg. Nach einem Halt zwischen zwei Blöcken reicht die Strecke bis zum Bremsbeginn möglicherweise nicht aus, um diese Geschwindigkeit wieder zu erreichen. Der Zug kann dann vor oder hinter dem vorgesehenen Haltepunkt zum Stehen kommen. Prüfe vor einem neuen Start den tatsächlichen Standort des Zuges und seine Blockzuordnung."
     ],
     [
       "4. Loco Card – több mozdony egy helyen",
@@ -48,9 +108,9 @@ const locoPanel = [
       "4. Loco Card – mehrere Loks im Blick"
     ],
     [
-      "A kártya üres részére kattintva válassz mozdonyt. A zöld keret jelzi a kiválasztást. A két nyíl az irányt váltja, a négyzet megállítja a kártyán látható mozdonyt. A csúszka mellett a jobb felső szám a DCC-fokozatot mutatja. Alul a Manual vagy az aktuális feladat látszik. A jobb felső csúszkák ikonjával térhetsz vissza a teljes vezérlőhöz.",
-      "Click an empty area of a card to select it. A green outline marks the selection. The arrows choose direction and the square stops that card’s locomotive. The number at the top right shows the DCC speed step set with the slider. The bottom line shows Manual or the current task. Use the sliders icon at the top right of the panel to return to full controls.",
-      "Klicke zum Auswählen auf eine freie Stelle der Karte. Der grüne Rahmen zeigt die Auswahl. Die Pfeile wählen die Richtung, das Quadrat hält die Lok dieser Karte an. Rechts oben steht die DCC-Fahrstufe des Schiebereglers. Unten siehst du Manual oder die aktuelle Aufgabe. Das Reglersymbol rechts oben im Bedienfeld führt zum großen Fahrregler zurück."
+      "Kattints a kártya üres részére a kiválasztáshoz. A zöld keret jelzi a kijelölt mozdonyt. Kézi módban a nyilakkal választhatsz irányt, a csúszkával állíthatod a sebességet, a négyzettel megállíthatod a mozdonyt. A kártya ugyanazt a sebességegységet használja, mint a főpanel. A jobb felső csúszkák ikonjával térhetsz vissza a teljes vezérlőhöz.",
+      "Click an empty area of a card to select it. A green outline marks the selected locomotive. In manual mode use the arrows to select direction, the slider to set speed and the square to stop. The card uses the same speed unit as the main panel. Click the sliders icon at the top right to return to full controls.",
+      "Klicke zum Auswählen auf eine freie Stelle der Karte. Der grüne Rahmen markiert die gewählte Lok. Im Handbetrieb wählst du mit den Pfeilen die Richtung, stellst mit dem Regler die Geschwindigkeit ein und hältst die Lok mit dem Quadrat an. Die Karte verwendet dieselbe Geschwindigkeitseinheit wie der Hauptregler. Das Reglersymbol rechts oben führt zurück zur Einzelansicht."
     ],
     [
       "5. Honnan jön a kép, a név és a sebesség?",
@@ -93,14 +153,14 @@ const locoPanel = [
       "Der Browser merkt sich diese Ansicht. Name und Symbol stammen weiterhin aus den Einstellungen der jeweiligen Lok. Der Stern neben dem Horn kennzeichnet eine Momentfunktion."
     ],
     [
-      "9. Számlálók a panelen",
-      "9. Counter display settings",
-      "9. Zähleranzeige einstellen"
+      "9. LocoPanel beállítások",
+      "9. LocoPanel settings",
+      "9. LocoPanel-Einstellungen"
     ],
     [
-      "A fogaskerék a panel közös megjelenítését állítja. A Show Km a távolságot, a Show Worktime az üzemórát mutatja. A Show daily values a Hub szerverének indulása óta gyűjtött értékeket mutatja. Ha a szerver délben indult, a számlálás is déltől értendő. Kapcsold ki az összesített értékekhez.",
-      "The gear controls the shared panel display. Show Km displays distance and Show Worktime displays operating hours. Show daily values counts from the last Hub server startup. If the server started at noon, the session begins at noon. Switch it off for lifetime totals.",
-      "Das Zahnrad öffnet die gemeinsamen Anzeigeeinstellungen. Show Km zeigt die Strecke, Show Worktime die Betriebsstunden. Show daily values zählt seit dem letzten Start des Hub-Servers. Startete der Server mittags, beginnt die Zählung mittags. Schalte die Option für die Gesamtwerte aus."
+      "Kattints a fogaskerékre. A Sebességkijelzés alatt válaszd a becsült sebességet (km/h, alapértelmezett) vagy az aktuális DCC-fokozatot. A beállítás azonnal érvényes a fő panelen és az összes mozdonykártyán. A böngésző megjegyzi a választást. A sebességegység váltása csak a kijelzést módosítja.",
+      "Click the gear icon. Under Speed display, choose the estimated speed in km/h (default) or the current DCC speed step. The main panel and all locomotive cards update immediately. The browser remembers your choice. Changing the speed unit only changes the display.",
+      "Klicke auf das Zahnrad. Wähle unter Geschwindigkeitsanzeige die geschätzte Geschwindigkeit in km/h (Standard) oder die aktuelle DCC-Fahrstufe. Die Auswahl gilt sofort für den Hauptregler und alle Lokkarten. Der Browser speichert deine Auswahl. Der Wechsel der Geschwindigkeitseinheit ändert nur die Anzeige."
     ],
     [
       "10. A mozdony saját számlálói",
@@ -108,9 +168,9 @@ const locoPanel = [
       "10. Zähler der einzelnen Lok"
     ],
     [
-      "A Locomotives → Mechanical counters fülön a kiválasztott gép kilométer- és üzemóra-értékeit találod. A Calibrated maximum speed a sebességkijelző számításához kell. Ha 100 a legnagyobb DCC-fokozat és 120 km/h a kalibrált maximum, a 20-as fokozat kijelzett értéke 24 km/h. Ez számított becslés.",
-      "Under Locomotives → Mechanical counters you can find the selected locomotive’s distance and operating hours. Calibrated maximum speed is used to calculate the speed display. With a maximum DCC step of 100 and a calibrated maximum of 120 km/h, step 20 displays 24 km/h. This is an estimate.",
-      "Unter Locomotives → Mechanical counters findest du Kilometerstand und Betriebsstunden der gewählten Lok. Calibrated maximum speed dient zur Berechnung der Anzeige. Bei maximaler DCC-Fahrstufe 100 und einer kalibrierten Höchstgeschwindigkeit von 120 km/h zeigt Fahrstufe 20 geschätzte 24 km/h an."
+      "A Locomotives → Mechanical counters fülön találod a kiválasztott mozdony számlálóit. A Calibrated maximum speed a km/h-ban megadott becsléshez kell. Ha 100 a legnagyobb DCC-fokozat és 120 km/h a kalibrált végsebesség, a 20-as fokozat kijelzése 24 km/h vagy 20 DCC.",
+      "Under Locomotives → Mechanical counters you can find the selected locomotive’s distance and operating hours. Calibrated maximum speed sets the scale for the km/h estimate. With a maximum DCC step of 100 and a calibrated maximum of 120 km/h, step 20 reads 24 km/h or 20 DCC.",
+      "Unter Locomotives → Mechanical counters findest du Kilometerstand und Betriebsstunden der gewählten Lok. Calibrated maximum speed bestimmt die Umrechnung in geschätzte km/h. Bei maximaler DCC-Fahrstufe 100 und einer kalibrierten Höchstgeschwindigkeit von 120 km/h zeigt Fahrstufe 20 entweder 24 km/h oder 20 DCC an."
     ]
   ],
   [
@@ -131,8 +191,50 @@ const locoPanel = [
         "Estimated km/h appears above distance and operating hours. Of F0–F28, the blue F0 and F1 are active.",
         "Oben steht die geschätzte Geschwindigkeit in km/h, darunter Strecke und Betriebsstunden. Die blauen Tasten F0 und F1 sind aktiv."
       ],
-      760,
-      1560
+      840,
+      1570
+    ],
+    null,
+    [
+      "docs/images/loco-auto-panel.png",
+      [
+        "A 12-es Szergej a második útvonalon halad a 24-es DCC-fokozaton. Az F0 és az F1 aktív.",
+        "Szergej at address 12 is on the second route at DCC step 24. F0 and F1 are active.",
+        "Szergej mit Adresse 12 fährt auf der zweiten Fahrstraße mit DCC-Fahrstufe 24. F0 und F1 sind aktiv."
+      ],
+      840,
+      1384
+    ],
+    [
+      "docs/images/loco-auto-cards.png",
+      [
+        "A három kártya felülről lefelé automata, félautomata és kézi üzemet mutat. Csak a Csörgőnél látszik a sebességcsúszka.",
+        "From top to bottom the cards show automatic, semi-automatic and manual operation. Only Csörgő has a speed slider.",
+        "Die Karten zeigen von oben nach unten Automatik, Halbautomatik und Handbetrieb. Nur Csörgő hat einen Geschwindigkeitsregler."
+      ],
+      840,
+      1284
+    ],
+    null,
+    [
+      "docs/images/loco-abort-cards.png",
+      [
+        "A piros Resume gomb és az E-STOP ACTIVE felirat jelzi a vészleállítást. A sebesség nulla, a csúszka le van tiltva.",
+        "The red Resume button and E-STOP ACTIVE indicate an emergency stop. Speed is zero and the slider is disabled.",
+        "Die rote Taste Resume und E-STOP ACTIVE zeigen den Nothalt an. Die Geschwindigkeit ist null und der Regler ist gesperrt."
+      ],
+      840,
+      466
+    ],
+    [
+      "docs/images/loco-mobile-estop.png",
+      [
+        "Mobilon az ESTOP gomb a mozdony fölött látszik, a menet saját Stop és Abort gombjai az útvonal alatt maradnak.",
+        "On mobile, ESTOP is above the locomotive. Stop and Abort for this run are below the route.",
+        "Auf dem Mobilgerät steht ESTOP über der Lok. Stop und Abort für diese Fahrt befinden sich unter der Fahrstraße."
+      ],
+      1688,
+      780
     ],
     null,
     [
@@ -142,8 +244,8 @@ const locoPanel = [
         "The light and engine are blue on Csörgő. The horn is off. F3 and F4 still work without custom icons.",
         "Bei der Csörgő sind Licht und Motor blau, das Horn ist aus. F3 und F4 lassen sich auch ohne eigenes Symbol bedienen."
       ],
-      760,
-      770
+      840,
+      762
     ],
     [
       "docs/images/loco-profile.png",
@@ -188,12 +290,12 @@ const locoPanel = [
     [
       "docs/images/loco-settings.png",
       [
-        "Integer digits és Digit height az egész számjegyek számát és magasságát adja meg. A két Decimals mező külön állítja a tizedesjegyeket. A Red fractional drums pirossal emeli ki őket.",
-        "Integer digits and Digit height set the number of whole digits and their height. The two Decimals fields set precision separately. Red fractional drums highlights decimal places in red.",
-        "Integer digits und Digit height bestimmen die Anzahl der Vorkommastellen und die Ziffernhöhe. Die beiden Decimals-Felder regeln die Nachkommastellen getrennt. Red fractional drums hebt sie rot hervor."
+        "A megtett távolságot és az üzemórát külön kapcsolhatod be. A napi értékek a Hub legutóbbi indítása óta gyűlnek. Kapcsold ki ezt az opciót az összesített értékekhez. Beállíthatod a számjegyek számát és magasságát, számlálónként a tizedesjegyek számát, valamint a piros kiemelést.",
+        "Show distance and operating hours independently. Show daily values counts from the last Hub startup. Turn it off for lifetime totals. Set the number and height of whole digits, choose decimal places for each counter and optionally highlight the fractional digits in red.",
+        "Strecke und Betriebsstunden lassen sich einzeln einblenden. Die Tageswerte zählen ab dem letzten Hub-Start. Schalte diese Option für die Gesamtwerte aus. Lege die Anzahl der Vorkommastellen und die Ziffernhöhe fest. Wähle die Nachkommastellen für jeden Zähler einzeln und hebe sie bei Bedarf rot hervor."
       ],
       880,
-      836
+      1044
     ],
     [
       "docs/images/loco-values.png",
