@@ -115,3 +115,14 @@ body:has(#viewer[open]) {overflow:hidden}
 .rail-example button[aria-pressed=true] {background:#a1e5ff;border-color:#a1e5ff;color:#102637;font-weight:700}
 .rail-example button:focus-visible {outline:3px solid #ffca88;outline-offset:2px}
 @media(max-width:680px){.rail-example span{width:100%;text-align:center}.rail-example button{min-width:0;padding:7px 9px}}
+
+/* Installation steps and copyable examples */
+#raspberry-pi .subsection {overflow-wrap:anywhere}
+#raspberry-pi .subsection p + p {margin-top:1em}
+.guide-command {margin:16px 0;background:#101b28;color:#f0f6ff;border:1px solid #394d60;border-radius:12px}
+.guide-command > div {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 8px 16px;background:#1c3043;color:#cae8ff;font-size:.88rem;font-weight:600;border-radius:11px 11px 0 0}
+.guide-command button {background:#254965;color:#fff;border:1px solid #6287a5;border-radius:7px;min-width:6em;padding:6px 10px;font:inherit;cursor:pointer}
+.guide-command button:hover {background:#326184}
+.guide-command button:focus-visible {outline:2px solid #92e4fa;outline-offset:2px}
+.guide-command pre {margin:0;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font: .9rem/1.65 Consolas, monospace}
+.guide-command code {font:inherit;background:transparent;color:inherit;padding:0}

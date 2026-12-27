@@ -36,7 +36,7 @@ After editing a chapter in all three languages, run `node docs/build-guide.cjs` 
 
 ## User guide · v0.1.0-alpha.15
 
-[Alpha 15 downloads](https://github.com/DCCExpress/DCCExpressHub/releases/tag/alpha15) · [Installation](https://github.com/DCCExpress/DCCExpressHub#installation) · [Raspberry Pi (64-bit)](https://github.com/DCCExpress/DCCExpressHub#raspberry-pi-64-bit)
+[Alpha 15 downloads](https://github.com/DCCExpress/DCCExpressHub/releases/tag/alpha15) · [Installation](https://github.com/DCCExpress/DCCExpressHub#installation) · [Raspberry Pi (64-bit)](https://dccexpress.github.io/DCCExpressHubWeb/guide.html?lang=en#raspberry-pi)
 
 - Your first train — [HU](docs/start.hu.md) · [EN](docs/start.en.md) · [DE](docs/start.de.md)
 - Manual driving with one turnout — [HU](docs/demo.hu.md) · [EN](docs/demo.en.md) · [DE](docs/demo.de.md)
@@ -47,3 +47,4 @@ After editing a chapter in all three languages, run `node docs/build-guide.cjs` 
 - Automatic signals — [HU](docs/signals.hu.md) · [EN](docs/signals.en.md) · [DE](docs/signals.de.md)
 - Timetable and model clock — [HU](docs/timetable.hu.md) · [EN](docs/timetable.en.md) · [DE](docs/timetable.de.md)
 - Games on the layout — [HU](docs/games.hu.md) · [EN](docs/games.en.md) · [DE](docs/games.de.md)
+- Raspberry Pi installation — [English](https://dccexpress.github.io/DCCExpressHubWeb/guide.html?lang=en#raspberry-pi) · [Deutsch](https://dccexpress.github.io/DCCExpressHubWeb/guide.html?lang=de#raspberry-pi) · [Magyar](https://dccexpress.github.io/DCCExpressHubWeb/guide.html?lang=hu#raspberry-pi)
