@@ -210,3 +210,94 @@ Run the next command only if you want to return to manual startup. Stop the trai
 ```bash
 systemctl --user disable --now dccexpresshub.service
 ```
+
+## 10. The ~/hub shortcut
+
+After step 9 the Hub starts automatically. To control the service manually as well, paste the following block once on the Pi while logged in as the account that runs the Hub. This example uses hubtest. The shortcut adapts to your account, so you can paste the block without editing the username.
+
+The block creates ~/hub and leaves any existing file with that name untouched. Run both the packaged start-hub.sh script and ~/hub without sudo.
+
+```bash
+(
+  set -eC
+  umask 077
+  test "$(id -u)" != 0
+  cat > "$HOME/hub" <<'HUB'
+#!/bin/sh
+set -eu
+uid=$(id -u)
+if [ "$uid" = 0 ] || [ "$uid" != "$(stat -c %u -- "$0")" ]; then
+    echo 'Run as the Hub user without sudo.' >&2
+    exit 1
+fi
+unset DBUS_SESSION_BUS_ADDRESS
+export XDG_RUNTIME_DIR="/run/user/$uid"
+unit=dccexpresshub.service
+case "${1:-start}" in
+    start) systemctl --user start "$unit"; systemctl --user is-active "$unit" ;;
+    status) systemctl --user --no-pager status "$unit" ;;
+    stop|restart) systemctl --user "$1" "$unit" ;;
+    *) echo 'Usage: ~/hub [start|status|stop|restart]' >&2; exit 2 ;;
+esac
+HUB
+  chmod 700 "$HOME/hub"
+)
+```
+
+Check the status. The message active (running) means the service is running. Check the command station connection in the browser as described in step 7.
+
+```bash
+~/hub status
+```
+
+Start the Hub. If it is already running, this command leaves it running without interruption.
+
+```bash
+~/hub
+```
+
+Stop the Hub. Stop all trains first. The Hub starts again the next time you power on the Pi if automatic startup from step 9 is still enabled.
+
+```bash
+~/hub stop
+```
+
+Restart the Hub. Use this only when all trains are stationary. The browser briefly loses its connection.
+
+```bash
+~/hub restart
+```
+
+## 11. Connection error after sudo su
+
+If systemctl reports Failed to connect to user scope bus after sudo su hubtest, look for DBUS_SESSION_BUS_ADDRESS or XDG_RUNTIME_DIR in the message. Switching users can leave these variables unset. The command cannot reach the user service manager, even if the Hub is running.
+
+Run whoami to check that you are using the Hub account. If so, run ~/hub status from step 10 directly. The shortcut locates the service manager for the current user.
+
+If you have not created the shortcut yet, open a new SSH session from your computer directly as the Hub user as in step 1. Then check the service on the Pi. Running sudo systemctl --user would target a different user.
+
+```bash
+systemctl --user status dccexpresshub.service --no-pager
+```
+
+## 12. If the Hub cannot read .env.linux
+
+If the service shows failed and the ExecStartPre check using test -r exited with status=1, the settings file may be missing or unreadable. As the Hub user, check the file under WorkingDirectory from step 9. Adjust the example path if you installed elsewhere.
+
+```bash
+ls -l "$HOME/dcc-test15/DCCExpressHub-0.1.0-alpha.15-linux-arm64/desktop/DCCExpressHub.Net/.env.linux"
+```
+
+If the file is missing, use --configure from step 8 to save the settings in the correct installation directory. After saving, stop the Hub that started in the terminal with Ctrl+C.
+
+If ls shows root as the owner and -rw------- as the permissions, only root can read the file. This can happen if you saved the settings with sudo. Only in this case, run the following repair from an administrator account. Replace both occurrences of hubtest with the Hub username and check the full path. The command changes the owner and group of this file only.
+
+```bash
+sudo chown -h --from=root hubtest: /home/hubtest/dcc-test15/DCCExpressHub-0.1.0-alpha.15-linux-arm64/desktop/DCCExpressHub.Net/.env.linux
+```
+
+Return to the Hub account and run ~/hub. If you skipped step 10, log in directly via SSH as the Hub user and start the service with the following command.
+
+```bash
+systemctl --user start dccexpresshub.service
+```

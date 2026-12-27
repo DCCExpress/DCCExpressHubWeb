@@ -210,3 +210,94 @@ Csak akkor futtasd az alábbi parancsot, ha visszatérnél a kézi indításhoz.
 ```bash
 systemctl --user disable --now dccexpresshub.service
 ```
+
+## 10. A ~/hub segédparancs
+
+A 9. lépés után a Hub magától indul. Ha kézzel is szeretnéd kezelni a szolgáltatást, egyszer másold be az alábbi blokkot a Pi-n a Hubot futtató felhasználóként. A példában ez a hubtest. A parancs a saját fiókodhoz igazodik, a felhasználónevet nem kell átírnod.
+
+A blokk létrehozza a ~/hub fájlt. Ha már létezik ilyen fájl, érintetlenül hagyja. A csomaghoz tartozó start-hub.sh fájlt és a ~/hub parancsot is sudo nélkül futtasd.
+
+```bash
+(
+  set -eC
+  umask 077
+  test "$(id -u)" != 0
+  cat > "$HOME/hub" <<'HUB'
+#!/bin/sh
+set -eu
+uid=$(id -u)
+if [ "$uid" = 0 ] || [ "$uid" != "$(stat -c %u -- "$0")" ]; then
+    echo 'Run as the Hub user without sudo.' >&2
+    exit 1
+fi
+unset DBUS_SESSION_BUS_ADDRESS
+export XDG_RUNTIME_DIR="/run/user/$uid"
+unit=dccexpresshub.service
+case "${1:-start}" in
+    start) systemctl --user start "$unit"; systemctl --user is-active "$unit" ;;
+    status) systemctl --user --no-pager status "$unit" ;;
+    stop|restart) systemctl --user "$1" "$unit" ;;
+    *) echo 'Usage: ~/hub [start|status|stop|restart]' >&2; exit 2 ;;
+esac
+HUB
+  chmod 700 "$HOME/hub"
+)
+```
+
+Állapotlekérdezés. Az active (running) azt jelenti, hogy a szolgáltatás fut. A központ kapcsolatát a böngészőben ellenőrizd a 7. lépés szerint.
+
+```bash
+~/hub status
+```
+
+Indítás. Ha már fut a Hub, ez a parancs nem szakítja meg a működését.
+
+```bash
+~/hub
+```
+
+Leállítás. Előbb állítsd meg a vonatokat. A Pi következő bekapcsolásakor a Hub ismét elindul, ha a 9. lépésben engedélyezett automatikus indítás bekapcsolva maradt.
+
+```bash
+~/hub stop
+```
+
+Újraindítás. Csak álló vonatoknál használd. A böngésző kapcsolata rövid időre megszakad.
+
+```bash
+~/hub restart
+```
+
+## 11. Kapcsolati hiba a sudo su után
+
+Ha a sudo su hubtest után a systemctl a Failed to connect to user scope bus hibát írja ki, nézd meg, szerepel-e az üzenetben a DBUS_SESSION_BUS_ADDRESS vagy az XDG_RUNTIME_DIR neve. Felhasználóváltáskor ezek hiányozhatnak. Ilyenkor a parancs nem éri el a felhasználói szolgáltatáskezelőt, a Hub közben akár futhat is.
+
+A whoami parancsnak a Hub felhasználóját kell mutatnia. Ha már ebben a fiókban vagy, a 10. lépésben létrehozott ~/hub status parancsot közvetlenül használhatod. A segédparancs a megfelelő felhasználói munkamenetet keresi meg.
+
+Ha még nincs segédparancsod, nyiss új SSH-kapcsolatot a számítógépről közvetlenül a Hub felhasználójaként az 1. lépés szerint. Ezután a Pi-n ellenőrizd a szolgáltatást. A sudo systemctl --user másik felhasználó szolgáltatásait keresné.
+
+```bash
+systemctl --user status dccexpresshub.service --no-pager
+```
+
+## 12. Ha a Hub nem olvashatja a .env.linux fájlt
+
+Ha a szolgáltatás állapota failed, és az ExecStartPre sorban a test -r ellenőrzés status=1 eredménnyel zárult, a beállításfájl hiányozhat vagy nem olvasható. A Hub felhasználójaként ellenőrizd a 9. lépés WorkingDirectory mappájában lévő fájlt. Eltérő telepítési útvonal esetén igazítsd hozzá a példát.
+
+```bash
+ls -l "$HOME/dcc-test15/DCCExpressHub-0.1.0-alpha.15-linux-arm64/desktop/DCCExpressHub.Net/.env.linux"
+```
+
+Ha a fájl hiányzik, a 8. lépésben bemutatott --configure paranccsal mentsd a beállításokat a megfelelő mappában. A mentés után állítsd le a terminálban elindult Hubot a Ctrl+C billentyűkkel.
+
+Ha az ls kimenetében a fájl tulajdonosa root, a jogosultság pedig -rw-------, csak a root olvashatja. Ez például akkor fordulhat elő, ha a beállításokat sudo használatával mentetted. Csak ebben az esetben futtasd az alábbi javítást egy rendszergazdai fiókból. Mindkét helyen cseréld a hubtest nevet a Hub felhasználónevére, és ellenőrizd a teljes útvonalat. A parancs csak ennek az egy fájlnak a tulajdonosát és csoportját módosítja.
+
+```bash
+sudo chown -h --from=root hubtest: /home/hubtest/dcc-test15/DCCExpressHub-0.1.0-alpha.15-linux-arm64/desktop/DCCExpressHub.Net/.env.linux
+```
+
+Ezután a Hub felhasználójaként futtasd a ~/hub parancsot. Ha a 10. lépést kihagytad, közvetlen SSH-belépés után így indíthatod a szolgáltatást.
+
+```bash
+systemctl --user start dccexpresshub.service
+```

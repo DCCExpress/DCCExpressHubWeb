@@ -365,16 +365,19 @@ function prepareGuide(lang){
     });
   }
   // Use the rendered headings so chapter links follow the current numbering and language.
-  for (const [source, target] of [
+  for (const [source, ...targets] of [
     ['#platforms-step-2 p', '#raspberry-pi'],
-    ['#raspberry-pi .section-intro', '#raspberry-pi-step-9']
+    ['#raspberry-pi .section-intro', '#raspberry-pi-step-9', '#raspberry-pi-step-10',
+      '#raspberry-pi-step-11', '#raspberry-pi-step-12']
   ]) {
     const links = document.createElement('div');
     links.className = 'loco-links';
-    const link = document.createElement('a');
-    link.href = target;
-    link.textContent = document.querySelector(target + ' :is(h2,h3)').textContent + ' →';
-    links.append(link);
+    for (const target of targets) {
+      const link = document.createElement('a');
+      link.href = target;
+      link.textContent = document.querySelector(target + ' :is(h2,h3)').textContent + ' →';
+      links.append(link);
+    }
     document.querySelector(source).after(links);
   }
   addOrientationExamples(lang);

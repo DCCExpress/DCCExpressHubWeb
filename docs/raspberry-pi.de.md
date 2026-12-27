@@ -210,3 +210,94 @@ Führe den folgenden Befehl nur aus, wenn du wieder manuell starten möchtest. H
 ```bash
 systemctl --user disable --now dccexpresshub.service
 ```
+
+## 10. Der Kurzbefehl ~/hub
+
+Nach Schritt 9 startet der Hub automatisch. Möchtest du den Dienst auch von Hand steuern, melde dich auf dem Pi mit dem Hub-Konto an und füge den folgenden Block einmal ein. Im Beispiel heißt das Konto hubtest. Der Kurzbefehl passt sich deinem Konto an, du musst den Benutzernamen im Block also nicht ändern.
+
+Der Block legt die Datei ~/hub an. Eine vorhandene Datei dieses Namens bleibt unverändert. Führe sowohl das mitgelieferte Skript start-hub.sh als auch ~/hub ohne sudo aus.
+
+```bash
+(
+  set -eC
+  umask 077
+  test "$(id -u)" != 0
+  cat > "$HOME/hub" <<'HUB'
+#!/bin/sh
+set -eu
+uid=$(id -u)
+if [ "$uid" = 0 ] || [ "$uid" != "$(stat -c %u -- "$0")" ]; then
+    echo 'Run as the Hub user without sudo.' >&2
+    exit 1
+fi
+unset DBUS_SESSION_BUS_ADDRESS
+export XDG_RUNTIME_DIR="/run/user/$uid"
+unit=dccexpresshub.service
+case "${1:-start}" in
+    start) systemctl --user start "$unit"; systemctl --user is-active "$unit" ;;
+    status) systemctl --user --no-pager status "$unit" ;;
+    stop|restart) systemctl --user "$1" "$unit" ;;
+    *) echo 'Usage: ~/hub [start|status|stop|restart]' >&2; exit 2 ;;
+esac
+HUB
+  chmod 700 "$HOME/hub"
+)
+```
+
+Status prüfen. Die Anzeige active (running) bedeutet, dass der Dienst läuft. Prüfe die Verbindung zur Zentrale im Browser wie in Schritt 7.
+
+```bash
+~/hub status
+```
+
+Hub starten. Läuft der Hub bereits, läuft er ohne Unterbrechung weiter.
+
+```bash
+~/hub
+```
+
+Hub stoppen. Halte zuerst alle Züge an. Wenn der Autostart aus Schritt 9 aktiviert bleibt, startet der Hub beim nächsten Einschalten des Pi wieder.
+
+```bash
+~/hub stop
+```
+
+Hub neu starten. Verwende diesen Befehl nur, wenn alle Züge stehen. Die Verbindung zum Browser wird kurz unterbrochen.
+
+```bash
+~/hub restart
+```
+
+## 11. Verbindungsfehler nach sudo su
+
+Meldet systemctl nach sudo su hubtest den Fehler Failed to connect to user scope bus, achte auf DBUS_SESSION_BUS_ADDRESS oder XDG_RUNTIME_DIR in der Meldung. Nach einem Benutzerwechsel können diese Variablen fehlen. Der Befehl erreicht dann den Dienstmanager des Benutzers nicht, obwohl der Hub möglicherweise läuft.
+
+Prüfe mit whoami, ob du das Hub-Konto verwendest. In diesem Konto kannst du direkt ~/hub status aus Schritt 10 ausführen. Der Kurzbefehl findet den Dienstmanager des aktuellen Benutzers.
+
+Hast du den Kurzbefehl noch nicht eingerichtet, öffne vom Rechner aus wie in Schritt 1 eine neue SSH-Verbindung direkt mit dem Hub-Konto. Prüfe dann den Dienst auf dem Pi. Mit sudo systemctl --user würdest du die Dienste eines anderen Benutzers ansprechen.
+
+```bash
+systemctl --user status dccexpresshub.service --no-pager
+```
+
+## 12. Wenn der Hub .env.linux nicht lesen kann
+
+Zeigt der Dienst failed und endet die Prüfung mit test -r in der Zeile ExecStartPre mit status=1, fehlt möglicherweise die Einstellungsdatei oder sie ist nicht lesbar. Prüfe die Datei als Hub-Benutzer im Verzeichnis aus WorkingDirectory in Schritt 9. Passe den Beispielpfad bei Bedarf an.
+
+```bash
+ls -l "$HOME/dcc-test15/DCCExpressHub-0.1.0-alpha.15-linux-arm64/desktop/DCCExpressHub.Net/.env.linux"
+```
+
+Fehlt die Datei, speichere die Einstellungen mit --configure aus Schritt 8 im richtigen Installationsordner. Beende danach den im Terminal gestarteten Hub mit Strg+C.
+
+Zeigt ls als Eigentümer root und als Rechte -rw------- an, kann nur root die Datei lesen. Das kann passieren, wenn du die Einstellungen mit sudo gespeichert hast. Führe nur in diesem Fall die folgende Korrektur mit einem Administratorkonto aus. Ersetze hubtest an beiden Stellen durch den Namen des Hub-Kontos und prüfe den vollständigen Pfad. Der Befehl ändert nur Eigentümer und Gruppe dieser einen Datei.
+
+```bash
+sudo chown -h --from=root hubtest: /home/hubtest/dcc-test15/DCCExpressHub-0.1.0-alpha.15-linux-arm64/desktop/DCCExpressHub.Net/.env.linux
+```
+
+Wechsle zurück zum Hub-Konto und führe ~/hub aus. Wenn du Schritt 10 übersprungen hast, melde dich direkt per SSH mit dem Hub-Konto an und starte den Dienst mit dem folgenden Befehl.
+
+```bash
+systemctl --user start dccexpresshub.service
+```
