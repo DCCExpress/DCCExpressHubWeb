@@ -20,11 +20,19 @@ Keresd ki a dekóder leírásából a funkció F-számát. A sorban add meg a ne
 
 ![A Csörgőn az F2 a kürt. Másik dekódernél ellenőrizd a kiosztást.](images/loco-keys.png)
 
-## Binding · Kapcsolat a Flow eseményeivel
+## Binding · Funkciók hozzárendelése és egyedi nevek
 
-Kattints az F2 sorában a Binding mező három pontjára. Válaszd a Kürt szerepet, majd OK és Save. Ha egy másik mozdonyon az F5 a kürt, ott az F5-höz rendeld ugyanezt a szerepet. Így egy Flow eseményére reagáló művelet a Kürt szerepet kérheti, a Hub pedig az adott géphez tartozó F-számot használja. Az eseményt és a műveletet a Flow szerkesztőben kapcsolod össze. Erről a készülő Flow-dokumentációban olvashatsz majd részletesen.
+A kötés egy funkció szerepét azonosítja. Nyisd meg a Csörgő beállításainál a Functions fület. Az F2 sorában kattints a Binding mező melletti három pontra. Ha a rövid kürt már szerepel a listában, jelöld ki a Short horn sort. Új szerephez kattints az Add gombra, és írd be az egyedi nevet a Name mezőbe. Kattints az OK gombra, majd a mozdony ablakában a Save gombra.
 
-![A 3 a Kürt azonosítója. A Csörgőn ehhez az F2 tartozik. Az Add új szerepet hoz létre.](images/dlg-binding.png)
+![A kék keret a kijelölt sort mutatja. A 3 a Short horn azonosítója. A Csörgőn az F2 kapcsolja a kürtöt.](images/dlg-binding.png)
+
+A közös listában minden név csak egyszer szerepelhet. A Hub figyelmen kívül hagyja a kis- és nagybetűk közötti különbséget és a név elején vagy végén lévő szóközöket. A Short horn és a SHORT HORN ezért ütközik. Ha a második sor a hosszú kürté, nevezd át Long hornra. Ha ugyanazt a szerepet akartad használni, töröld az új, felesleges sort, és jelöld ki a meglévőt.
+
+![Mindkét ütköző mező piros. Az OK gomb a névütközés megszüntetése után válik elérhetővé.](images/dlg-binding-duplicate.png)
+
+Másik mozdonyon a rövid kürt lehet például F5. Ott az F5 sorában válaszd ki ugyanezt a Short horn kötést. A Flow és a menet eseményei az azonosítót használják. Két rövid kürtjelhez ugyanazt a kötést válaszd ki két Impulzus sorban. A 17. fejezetben erre is találsz példát.
+
+Régi listában az első azonos nevű kötés megtartja a nevét. A további azonos nevekhez a Hub hozzáfűzi az azonosítót, például Short horn #4. A hozzárendelések megmaradnak. Ellenőrizd a neveket, majd mentsd a listát.
 
 ## Advanced settings · A szerelvény méretei
 

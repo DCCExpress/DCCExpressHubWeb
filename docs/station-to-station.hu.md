@@ -109,3 +109,45 @@ Az első közös próbán kapcsold ki az Ismétlést. A következő próbán ind
 ## Melyik várakozó vonat indul előbb?
 
 Ha két állomási menetnek ugyanaz a blokk, váltó vagy pályaszakasz kell a következő megállóig, az indulásra kész vonatok közül a régebb óta váró kap elsőbbséget. A vonat a végállomáson és a VIA-megállónál is az előírt várakozás letelte után áll sorba. Tegyük fel, hogy Szergej az A1 vágányon már B1-re vár, amikor a TRAXX 15 másodperces várakozása lejár A2-ben. Ha B1 felszabadul és mindkét vonat útja szabad, Szergej indul előbb. Ha A1 felől még foglalt az út, a TRAXX elindulhat, Szergej pedig megtartja a helyét a sorban. Amint a Dispatcher lefoglalja a vonatnak az első szakaszt, a vonat kikerül a sorból. A következő megállónál újra sorba áll. Egymástól független útvonalakon a vonatok egyszerre is indulhatnak. Az Auto és a Véletlen beállítás a vágányválasztást szabályozza.
+
+## Események és műveletek · 1. Készítsd elő a mozdonyt
+
+A Regional Express világítása a teljes menet alatt ég. Riverside-ban leáll a motorhang, visszaindulás előtt újra felpörög a motor, majd bemondás és rövid kürtjel hallatszik. A mozdony funkcióinál a Binding oszlop három pontjával rendeld hozzá a szerepeket. A példában Lights = F0, Engine sound = F1 és Short horn = F2. A saját dekódered kiosztását kövesd. Ha az új mozdonyon például hiányzik a Short horn kötése, a szerkesztő megjelöli a sort. Mentéskor a kötés megmarad. Indításkor a Hub egyszer figyelmeztet a hiányzó azonosítókra. A kürt kimarad, a beállított utólagos várakozás és a többi művelet megmarad. A következő indítás előtt a mozdony funkcióinál pótolhatod a kötést. Ha a Short horn egyszerre F2 és F5 funkcióhoz tartozik, a Hub egyiket sem kapcsolja. A központ által nem támogatott funkciószámnál is csak figyelmeztet és kihagyja az érintett műveletet. A kötés neve a közös listában egyedi, de ugyanazt a kötést egy eseményben többször is használhatod. Két kürtjelhez rendeld a Short horn szerepet egyetlen funkcióhoz, majd adj hozzá két Impulzus sort ugyanazon az eseményfülön. Az első sor Utána vár mezőjébe írj például 300 ms-ot a két kürtjel közötti szünethez.
+
+## 2. Kapcsold be a világítást és a motorhangot
+
+Nyisd meg a Regional Express feladatot, majd az Események és műveletek → Menet indítása fület. Kattints kétszer a Művelet hozzáadása gombra. Mindkét sorban válaszd a Be műveletet. Az első sor legyen Lights, a második Engine sound. A második sor Utána vár mezőjébe írj 15000-et. Ez a két lépés egyszer fut le, akkor is, ha a vonat több kört tesz meg.
+
+![A sorok felülről lefelé futnak. A pontozott fogantyúval vagy a nyilakkal módosíthatod a sorrendet. A füleken a kész példa műveletszámai látszanak.](images/station-shuttle-startfn.png)
+
+## 3. Csak Riverside-ban állítsd le a motorhangot
+
+A Megérkezés fülön adj hozzá egy sort. Helyszínnek válaszd Riverside-ot, a funkció legyen Engine sound, a művelet Ki. A vonat megáll, kikapcsolja a motorhangot, majd elkezdődik a 20 másodperces állomási várakozás. Junction 15 másodperces megállójában így tovább jár a motor.
+
+![A Minden alkalommal beállítás a köztes megállásokra is vonatkozna.](images/station-shuttle-arrival.png)
+
+## 4. Indítsd újra a motort, majd játssz le egy bemondást
+
+Az Indulás előkészítése fülön mindkét sor helyszíne Riverside legyen. Először állítsd az Engine sound funkciót Be értékre, utána várj 15000 ms-ot. A Hang lejátszása gombbal adj hozzá egy sort. A mappa ikonnal válaszd ki a saját hangfájlodat a Hub tárhelyéről. Jelöld be a Várja meg a hang végét opciót, majd állíts be további 1000 ms várakozást.
+
+![Az előkészítéshez le kell telnie az állomási várakozásnak, és a Hubnak le kell foglalnia az utat a következő megállóig. Foglalt út esetén a bemondás is vár.](images/station-shuttle-prepare.png)
+
+## 5. Indulás előtt adj rövid kürtjelet
+
+A Közvetlenül indulás előtt fülön válaszd a Minden alkalommal helyszínt, a Short horn funkciót és az Impulzus műveletet. Az impulzus legyen 500 ms, az utána következő várakozás 0 ms. A Hub fél másodperc után kikapcsolja a kürtöt, majd ismét ellenőrzi az indulás feltételeit. Ha csak szünetet szeretnél két sor közé, adj hozzá önálló késleltetést.
+
+![A kürt Junctionból induláskor is megszólal. Ha csak a visszainduláskor kéred, helyszínnek válaszd Riverside-ot.](images/station-shuttle-horn.png)
+
+## 6. Válaszd ki, mi történjen menet közben
+
+Az Elindult esemény az indulási parancs után fut. A VIA-áthaladás akkor fut, ha a vonat megállás nélkül halad át a kijelölt VIA-ponton. A példában Junction megálló, ezért ott a Megérkezés érvényes. Áthaladás kipróbálásához az Útvonal és várakozások fülön válts áthaladásra. A 0 másodperces fix várakozás is megállást jelent. Menet közbeni késleltetéssel a következő műveletet időzíted, a vonat közben továbbhalad.
+
+## 7. Kapcsold ki a funkciókat a menet végén
+
+A Menet befejezése fülön állítsd először az Engine sound, majd a Lights funkciót Ki értékre. Mentsd a feladatot. Indítsd el Centralból, majd az első odaúton kattints a kék zászlóra. A vonat visszatér Centralba, és mindkét funkció kikapcsol. Ismétléskor a köztes körök végén a világítás égve marad. A Stop és az Abort megszakítja a menetet, ilyenkor a befejező műveletek elmaradnak.
+
+![A Megérkezés minden kiválasztott megállásnál lefut. A Menet befejezése csak egyszer, a teljes feladat szabályos lezárásakor.](images/station-shuttle-endfn.png)
+
+## 8. Ellenőrizd az időzítést és a hangot
+
+Riverside-ban 4 másodperces bemondással legalább 40,5 másodperc telik el az indulásig. A 20 másodperces megálláshoz 15 másodperc motorindítás, 4 másodperc bemondás, 1 másodperc szünet és fél másodperc kürtjel adódik. Ha az út foglalt, a várakozás hosszabb. A Feladatkezelőben nézd meg, mire vár a vonat. A lejátszás gomb helyi előhallgatást ad. Az automatikus hanghoz kattints a pályaablak alsó állapotsorában a hangszóróra azon az eszközön, amelyen a bemondást hallani szeretnéd. A zöld ikon aktív lejátszót jelez. Hagyd nyitva a lapot. Ha nincs aktív lejátszó, a Hub figyelmeztet, kihagyja a hangot, és a beállított utólagos várakozás után folytatja a menetet. Ha a kiválasztott fájl hiányzik, a figyelmeztetésben láthatod a fájl nevét. A Hub a következő lejátszáskor ismét ellenőrzi a fájlt.

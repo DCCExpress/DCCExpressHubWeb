@@ -43,14 +43,14 @@ const locomotivesGuide = [
       "Suche die F-Nummer in der Decoderanleitung. Lege in dieser Zeile Name und Symbol fest. Wähle unter Loco Card bis zu fünf Tasten. Momentary wirkt beim Gedrückthalten, On connect aktiviert die Funktion beim Verbinden. Test sendet einen Befehl an die Lok. Oben wählst du Nummern, Symbole, Text oder Symbole mit Text."
     ],
     [
-      "Binding · Kapcsolat a Flow eseményeivel",
-      "Binding · Using functions in response to Flow events",
-      "Binding · Funktionen bei Flow-Ereignissen"
+      "Binding · Funkciók hozzárendelése és egyedi nevek",
+      "Binding · Assigning functions and choosing unique names",
+      "Binding · Funktionen zuordnen und eindeutige Namen vergeben"
     ],
     [
-      "Kattints az F2 sorában a Binding mező három pontjára. Válaszd a Kürt szerepet, majd OK és Save. Ha egy másik mozdonyon az F5 a kürt, ott az F5-höz rendeld ugyanezt a szerepet. Így egy Flow eseményére reagáló művelet a Kürt szerepet kérheti, a Hub pedig az adott géphez tartozó F-számot használja. Az eseményt és a műveletet a Flow szerkesztőben kapcsolod össze. Erről a készülő Flow-dokumentációban olvashatsz majd részletesen.",
-      "Click the three dots under Binding in row F2. Select Kürt (horn), then OK and Save. If another locomotive uses F5 for its horn, assign the same role to F5 there. An action triggered by a Flow event can request the horn by role. The Hub looks up the correct F number for that locomotive. Connect the event and action in the Flow editor. The upcoming Flow guide will cover this in detail.",
-      "Klicke in Zeile F2 unter Binding auf die drei Punkte. Wähle Kürt (Horn), dann OK und Save. Liegt das Horn einer anderen Lok auf F5, ordne dort F5 dieselbe Rolle zu. Eine durch ein Flow-Ereignis ausgelöste Aktion kann so die Rolle Horn anfordern. Der Hub ermittelt die passende F-Nummer der Lok. Ereignis und Aktion verknüpfst du im Flow-Editor. Mehr dazu folgt in der geplanten Flow-Dokumentation."
+      "A kötés egy funkció szerepét azonosítja. Nyisd meg a Csörgő beállításainál a Functions fület. Az F2 sorában kattints a Binding mező melletti három pontra. Ha a rövid kürt már szerepel a listában, jelöld ki a Short horn sort. Új szerephez kattints az Add gombra, és írd be az egyedi nevet a Name mezőbe. Kattints az OK gombra, majd a mozdony ablakában a Save gombra.",
+      "A binding identifies what a function does. Open the Functions tab for Csörgő. In the F2 row, click the three dots next to Binding. If the role already exists, select Short horn. To create a role, click Add and enter a unique name under Name. Click OK, then Save in the locomotive window.",
+      "Eine Zuordnung beschreibt die Aufgabe einer Funktion. Öffne bei der Csörgő den Reiter Functions. Klicke in der Zeile F2 auf die drei Punkte neben Binding. Ist die Rolle bereits vorhanden, wähle Short horn. Für eine neue Rolle klicke auf Add und gib unter Name einen eindeutigen Namen ein. Klicke auf OK und anschließend im Lokfenster auf Save."
     ],
     [
       "Advanced settings · A szerelvény méretei",
@@ -234,16 +234,55 @@ const locomotivesGuide = [
       2124,
       842
     ],
-    [
-      "docs/images/dlg-binding.png",
-      [
-        "A 3 a Kürt azonosítója. A Csörgőn ehhez az F2 tartozik. Az Add új szerepet hoz létre.",
-        "ID 3 identifies the horn role. On Csörgő it maps to F2. Add creates a new role.",
-        "Die ID 3 bezeichnet die Rolle Horn. Bei der Csörgő ist ihr F2 zugeordnet. Add legt eine neue Rolle an."
-      ],
-      1240,
-      1052
-    ],
+    {
+      "blocks": [
+        {
+          "image": [
+            "docs/images/dlg-binding.png",
+            [
+              "A kék keret a kijelölt sort mutatja. A 3 a Short horn azonosítója. A Csörgőn az F2 kapcsolja a kürtöt.",
+              "The blue outline marks the selected row. ID 3 identifies Short horn. On Csörgő, F2 operates the horn.",
+              "Der blaue Rahmen markiert die Auswahl. Die ID 3 steht für Short horn. Bei der Csörgő betätigt F2 das Horn."
+            ],
+            620,
+            526
+          ]
+        },
+        {
+          "text": [
+            "A közös listában minden név csak egyszer szerepelhet. A Hub figyelmen kívül hagyja a kis- és nagybetűk közötti különbséget és a név elején vagy végén lévő szóközöket. A Short horn és a SHORT HORN ezért ütközik. Ha a második sor a hosszú kürté, nevezd át Long hornra. Ha ugyanazt a szerepet akartad használni, töröld az új, felesleges sort, és jelöld ki a meglévőt.",
+            "Names must be unique in the shared list. The Hub ignores capitalization and spaces at either end of a name. Short horn and SHORT HORN therefore conflict. If the new row is for a long blast, rename it Long horn. To reuse the existing role, delete the extra row you just added and select the original.",
+            "Jeder Name darf in der gemeinsamen Liste nur einmal vorkommen. Der Hub ignoriert Groß- und Kleinschreibung sowie Leerzeichen am Anfang und Ende. Deshalb gelten Short horn und SHORT HORN als identisch. Soll die neue Zeile einen langen Hornstoß auslösen, nenne sie Long horn. Möchtest du die vorhandene Rolle verwenden, lösche die gerade hinzugefügte Zeile und wähle die vorhandene aus."
+          ]
+        },
+        {
+          "image": [
+            "docs/images/dlg-binding-duplicate.png",
+            [
+              "Mindkét ütköző mező piros. Az OK gomb a névütközés megszüntetése után válik elérhetővé.",
+              "Both conflicting fields are red. OK becomes available once you resolve the conflict.",
+              "Beide betroffenen Felder sind rot. Sobald du den Namenskonflikt behoben hast, wird OK wieder aktiv."
+            ],
+            620,
+            556
+          ]
+        },
+        {
+          "text": [
+            "Másik mozdonyon a rövid kürt lehet például F5. Ott az F5 sorában válaszd ki ugyanezt a Short horn kötést. A Flow és a menet eseményei az azonosítót használják. Két rövid kürtjelhez ugyanazt a kötést válaszd ki két Impulzus sorban. A 17. fejezetben erre is találsz példát.",
+            "On another locomotive, the short horn may be F5. Select the same Short horn binding in its F5 row. Flow and movement events use the binding ID. For two short blasts, select the same binding in two Pulse rows. Chapter 17 shows how to time them.",
+            "Bei einer anderen Lok liegt das kurze Hornsignal vielleicht auf F5. Wähle dort in der Zeile F5 dieselbe Rolle Short horn. Flow und Fahrtereignisse verwenden die ID der Zuordnung. Für zwei kurze Hornstöße wähle dieselbe Rolle in zwei Impulszeilen. Kapitel 17 zeigt, wie du die Pause einstellst."
+          ]
+        },
+        {
+          "text": [
+            "Régi listában az első azonos nevű kötés megtartja a nevét. A további azonos nevekhez a Hub hozzáfűzi az azonosítót, például Short horn #4. A hozzárendelések megmaradnak. Ellenőrizd a neveket, majd mentsd a listát.",
+            "In older lists, the first occurrence keeps its name. The Hub appends the binding ID to later duplicates, for example Short horn #4. Existing assignments stay intact. Review the names and save the list.",
+            "In älteren Listen behält der erste Eintrag seinen Namen. Bei weiteren gleichnamigen Einträgen ergänzt der Hub die ID, zum Beispiel Short horn #4. Bestehende Zuordnungen bleiben erhalten. Prüfe die Namen und speichere die Liste."
+          ]
+        }
+      ]
+    },
     [
       "docs/images/dlg-train.png",
       [

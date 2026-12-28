@@ -1,7 +1,7 @@
 // Compile the illustrated Markdown chapter for offline use in guide.html.
 const fs = require('node:fs');
 process.chdir(__dirname);
-const additions = ["start", "demo", "workshop", "orientation", "feedback", "blocks", "stopping", "traffic", "station-to-station", "signals", "timetable", "games", "raspberry-pi"];
+const additions = ["start", "demo", "workshop", "elements", "orientation", "feedback", "blocks", "stopping", "traffic", "station-to-station", "signals", "timetable", "games", "raspberry-pi"];
 const handbook = {};
 const content = require('node:crypto').createHash('sha256');
 content.update(fs.readFileSync('../assets/orientation.js', 'utf8').replace(/\r\n/g, '\n'));
@@ -34,9 +34,10 @@ for (const [slug, variable] of [...additions.map(id => [id, null]), ['loco-panel
     content.update(png);
     return ['docs/' + src, images.map(m => m[1]), png.readUInt32BE(16), png.readUInt32BE(20)];
   }
-  // A step with shell examples can interleave paragraphs, commands and screenshots.
+  // A step can interleave paragraphs, commands and multiple screenshots.
   const examples = pages.some(page => page.some(p => p.startsWith('```')));
-  if (examples) {
+  const richSteps = examples || slug === 'locomotives' || slug === 'elements';
+  if (richSteps) {
     const structure = page => page.map(p => p.match(/^(##? |!\[|`{3})/)?.[0] || 'text').join(',');
     if (pages.some(page => structure(page) !== structure(pages[0]))) throw Error(slug + ': translation structure mismatch');
   }
@@ -52,11 +53,12 @@ for (const [slug, variable] of [...additions.map(id => [id, null]), ['loco-panel
   // A chapter overview belongs to the introduction, outside the numbered steps.
   if (pages.some(page => page[i]?.startsWith('!['))) chapter.push(readImage(i++));
   while (i < pages[0].length) {
-    if (examples && (!pages[0][i].startsWith('## ') || !pages[0][i + 1] || /^(## |!\[|`{3})/.test(pages[0][i + 1]))) {
+    if (richSteps && (!pages[0][i].startsWith('## ') || !pages[0][i + 1] || /^(## |!\[|`{3})/.test(pages[0][i + 1]))) {
       throw Error(slug + ': expected a heading and opening paragraph at ' + i);
     }
     chapter[3].push(texts(i++), texts(i++));
-    if (examples) {
+    const multiple = richSteps && pages[0][i + 1] && !pages[0][i].startsWith('## ') && !pages[0][i + 1].startsWith('## ');
+    if (examples || multiple) {
       const blocks = [];
       while (i < pages[0].length && !pages[0][i].startsWith('## ')) blocks.push(readBlock(i++));
       chapter[4].push({ blocks });

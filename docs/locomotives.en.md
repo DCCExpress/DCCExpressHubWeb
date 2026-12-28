@@ -20,11 +20,19 @@ Find the function number in the decoder manual. Set the name and icon in that ro
 
 ![F2 sounds the horn on Csörgő. Check the mapping for each decoder.](images/loco-keys.png)
 
-## Binding · Using functions in response to Flow events
+## Binding · Assigning functions and choosing unique names
 
-Click the three dots under Binding in row F2. Select Kürt (horn), then OK and Save. If another locomotive uses F5 for its horn, assign the same role to F5 there. An action triggered by a Flow event can request the horn by role. The Hub looks up the correct F number for that locomotive. Connect the event and action in the Flow editor. The upcoming Flow guide will cover this in detail.
+A binding identifies what a function does. Open the Functions tab for Csörgő. In the F2 row, click the three dots next to Binding. If the role already exists, select Short horn. To create a role, click Add and enter a unique name under Name. Click OK, then Save in the locomotive window.
 
-![ID 3 identifies the horn role. On Csörgő it maps to F2. Add creates a new role.](images/dlg-binding.png)
+![The blue outline marks the selected row. ID 3 identifies Short horn. On Csörgő, F2 operates the horn.](images/dlg-binding.png)
+
+Names must be unique in the shared list. The Hub ignores capitalization and spaces at either end of a name. Short horn and SHORT HORN therefore conflict. If the new row is for a long blast, rename it Long horn. To reuse the existing role, delete the extra row you just added and select the original.
+
+![Both conflicting fields are red. OK becomes available once you resolve the conflict.](images/dlg-binding-duplicate.png)
+
+On another locomotive, the short horn may be F5. Select the same Short horn binding in its F5 row. Flow and movement events use the binding ID. For two short blasts, select the same binding in two Pulse rows. Chapter 17 shows how to time them.
+
+In older lists, the first occurrence keeps its name. The Hub appends the binding ID to later duplicates, for example Short horn #4. Existing assignments stay intact. Review the names and save the list.
 
 ## Advanced settings · Train dimensions
 

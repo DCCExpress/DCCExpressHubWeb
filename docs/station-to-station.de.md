@@ -109,3 +109,45 @@ Lass Repeat beim ersten gemeinsamen Versuch ausgeschaltet. Starte beim nächsten
 ## Welcher wartende Zug fährt zuerst ab?
 
 Brauchen zwei Pendelzüge bis zum nächsten Halt denselben Block, dieselbe Weiche oder denselben Streckenabschnitt, hat unter den abfahrbereiten Zügen derjenige Vorrang, der schon länger wartet. An Endbahnhöfen und VIA-Halten reiht sich ein Zug nach Ablauf der vorgesehenen Wartezeit ein. Nehmen wir an, Szergej wartet in A1 bereits auf B1, als die 15 Sekunden Aufenthalt der TRAXX in A2 enden. Wird B1 frei, fährt Szergej zuerst, sofern sein Fahrweg frei ist. Blockiert ein anderer Zug noch seine Zufahrt, kann die TRAXX abfahren. Szergej behält seinen Platz. Sobald der Dispatcher den ersten Abschnitt für einen Zug reserviert, verlässt dieser die Warteschlange. Beim nächsten Halt reiht sich der Zug erneut ein. Auf unabhängigen Fahrwegen können Züge gleichzeitig abfahren. Auto und Zufall bestimmen die Gleiswahl.
+
+## Ereignisse und Aktionen · 1. Lok vorbereiten
+
+Beim Regional Express bleibt das Licht während der ganzen Fahrt an. In Riverside verstummt der Motor. Vor der Rückfahrt läuft er wieder an, dann folgen Durchsage und kurzer Pfiff. Weise in der Funktionsliste der Lok über die drei Punkte unter Binding die Rollen zu. Im Beispiel gilt Lights = F0, Engine sound = F1 und Short horn = F2. Maßgeblich ist die Belegung deines Decoders. Fehlt der neuen Lok etwa die Zuordnung für Short horn, markiert der Editor die Zeile. Die Rolle bleibt beim Speichern erhalten. Beim Start meldet der Hub die fehlenden IDs einmal. Der Pfiff entfällt, die anschließende Wartezeit und die übrigen Aktionen bleiben erhalten. Ergänze die Zuordnung vor der nächsten Fahrt in der Funktionsliste der Lok. Ist Short horn sowohl F2 als auch F5 zugeordnet, schaltet der Hub keine der beiden Funktionen. Auch bei einer nicht unterstützten Funktionsnummer warnt er und überspringt nur die betroffene Aktion. In der gemeinsamen Liste ist jeder Name eindeutig. In einem Ereignis kannst du dieselbe Zuordnung mehrfach verwenden. Für zwei Pfiffe ordne Short horn einer einzigen Funktion zu und füge auf demselben Ereignisreiter zwei Impulszeilen hinzu. Trage in der ersten Zeile unter Danach warten zum Beispiel 300 ms für die Pause ein.
+
+## 2. Licht und Motorgeräusch einschalten
+
+Öffne Regional Express und wähle Ereignisse und Aktionen → Fahrt gestartet. Klicke zweimal auf Aktion hinzufügen. Stelle beide Zeilen auf Ein. Wähle zuerst Lights, dann Engine sound. Trage in der zweiten Zeile bei Danach warten 15000 ein. Diese Schritte laufen auch bei mehreren Umläufen nur einmal ab.
+
+![Die Zeilen laufen von oben nach unten ab. Ziehe am gepunkteten Griff oder nutze die Pfeile. Die Zahlen auf den Reitern zeigen das fertige Beispiel.](images/station-shuttle-startfn.png)
+
+## 3. Motorgeräusch nur in Riverside ausschalten
+
+Füge unter Angekommen eine Zeile hinzu. Wähle als Ort Riverside, als Funktion Engine sound und als Aktion Aus. Der Zug hält, schaltet das Motorgeräusch aus und wartet dann 20 Sekunden. Beim 15-sekündigen Halt in Junction läuft der Motor weiter.
+
+![Jedes Mal würde auch die Zwischenhalte einschließen.](images/station-shuttle-arrival.png)
+
+## 4. Motor starten und Durchsage abspielen
+
+Wähle unter Abfahrt vorbereiten in beiden Zeilen Riverside. Schalte Engine sound ein und stelle Danach warten auf 15000 ms. Klicke auf Audio abspielen und wähle über das Ordnersymbol eine eigene Datei aus dem Hub-Speicher. Aktiviere Auf Audioende warten und trage bei Danach warten 1000 ms ein.
+
+![Die Vorbereitung beginnt erst nach Ablauf der Haltezeit und mit reservierter Fahrstraße bis zum nächsten Halt. Bei belegter Strecke wartet auch die Durchsage.](images/station-shuttle-prepare.png)
+
+## 5. Kurz vor der Abfahrt pfeifen
+
+Wähle unter Direkt vor Abfahrt die Einstellungen Jedes Mal, Short horn und Impuls. Stelle Impuls auf 500 ms und Danach warten auf 0 ms. Nach einer halben Sekunde schaltet der Hub das Horn aus und prüft erneut die Abfahrtsbedingungen. Für eine reine Pause füge zwischen zwei Zeilen eine Verzögerung ein.
+
+![Das Horn ertönt auch bei der Abfahrt in Junction. Wähle Riverside, wenn es nur vor der Rückfahrt ertönen soll.](images/station-shuttle-horn.png)
+
+## 6. Aktionen während der Fahrt auswählen
+
+Abgefahren läuft nach dem Abfahrtsbefehl. VIA-Durchfahrt gilt nur für Wegpunkte, die der Zug ohne Halt durchfährt. In diesem Beispiel hält er in Junction, daher gilt Angekommen. Wähle zum Testen unter Strecke und Wartezeiten die Durchfahrt. Auch eine feste Wartezeit von 0 Sekunden bedeutet einen Halt. Eine Verzögerung während der Fahrt verschiebt die nächste Aktion, während der Zug weiterfährt.
+
+## 7. Funktionen am Fahrtende ausschalten
+
+Stelle unter Fahrt beendet zuerst Engine sound und dann Lights auf Aus. Speichere die Aufgabe. Starte in Central und klicke auf der ersten Hinfahrt auf die blaue Flagge. Der Zug kehrt nach Central zurück und beide Funktionen gehen aus. Bei Wiederholung bleibt das Licht zwischen den Umläufen an. Stop und Abort brechen die Fahrt ab und überspringen die Abschlussaktionen.
+
+![Angekommen gilt bei jedem gewählten Halt. Fahrt beendet läuft einmal beim regulären Abschluss der gesamten Aufgabe.](images/station-shuttle-endfn.png)
+
+## 8. Zeitablauf und Ton prüfen
+
+Bei einer viersekündigen Durchsage dauert der Halt in Riverside mindestens 40,5 Sekunden. Zu 20 Sekunden Halt kommen 15 Sekunden Motorstart, 4 Sekunden Durchsage, 1 Sekunde Pause und eine halbe Sekunde Horn hinzu. Eine belegte Strecke verlängert die Wartezeit. Prüfe den Wartegrund im Taskmanager. Die Wiedergabetaste startet eine lokale Vorschau. Klicke für die automatische Wiedergabe auf dem gewünschten Gerät auf den Lautsprecher unten in der Statusleiste des Gleisplans. Grün kennzeichnet den aktiven Player. Lass den Tab geöffnet. Ist kein Player aktiv, zeigt der Hub eine Warnung an, überspringt den Ton und setzt die Fahrt nach der eingestellten Wartezeit fort. Fehlt die gewählte Datei, zeigt die Warnung ihren Namen an. Beim nächsten Abspielversuch prüft der Hub erneut, ob die Datei vorhanden ist.

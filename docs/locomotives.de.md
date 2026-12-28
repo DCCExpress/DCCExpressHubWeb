@@ -20,11 +20,19 @@ Suche die F-Nummer in der Decoderanleitung. Lege in dieser Zeile Name und Symbol
 
 ![Bei der Csörgő ist F2 das Horn. Prüfe die Belegung für jeden Decoder.](images/loco-keys.png)
 
-## Binding · Funktionen bei Flow-Ereignissen
+## Binding · Funktionen zuordnen und eindeutige Namen vergeben
 
-Klicke in Zeile F2 unter Binding auf die drei Punkte. Wähle Kürt (Horn), dann OK und Save. Liegt das Horn einer anderen Lok auf F5, ordne dort F5 dieselbe Rolle zu. Eine durch ein Flow-Ereignis ausgelöste Aktion kann so die Rolle Horn anfordern. Der Hub ermittelt die passende F-Nummer der Lok. Ereignis und Aktion verknüpfst du im Flow-Editor. Mehr dazu folgt in der geplanten Flow-Dokumentation.
+Eine Zuordnung beschreibt die Aufgabe einer Funktion. Öffne bei der Csörgő den Reiter Functions. Klicke in der Zeile F2 auf die drei Punkte neben Binding. Ist die Rolle bereits vorhanden, wähle Short horn. Für eine neue Rolle klicke auf Add und gib unter Name einen eindeutigen Namen ein. Klicke auf OK und anschließend im Lokfenster auf Save.
 
-![Die ID 3 bezeichnet die Rolle Horn. Bei der Csörgő ist ihr F2 zugeordnet. Add legt eine neue Rolle an.](images/dlg-binding.png)
+![Der blaue Rahmen markiert die Auswahl. Die ID 3 steht für Short horn. Bei der Csörgő betätigt F2 das Horn.](images/dlg-binding.png)
+
+Jeder Name darf in der gemeinsamen Liste nur einmal vorkommen. Der Hub ignoriert Groß- und Kleinschreibung sowie Leerzeichen am Anfang und Ende. Deshalb gelten Short horn und SHORT HORN als identisch. Soll die neue Zeile einen langen Hornstoß auslösen, nenne sie Long horn. Möchtest du die vorhandene Rolle verwenden, lösche die gerade hinzugefügte Zeile und wähle die vorhandene aus.
+
+![Beide betroffenen Felder sind rot. Sobald du den Namenskonflikt behoben hast, wird OK wieder aktiv.](images/dlg-binding-duplicate.png)
+
+Bei einer anderen Lok liegt das kurze Hornsignal vielleicht auf F5. Wähle dort in der Zeile F5 dieselbe Rolle Short horn. Flow und Fahrtereignisse verwenden die ID der Zuordnung. Für zwei kurze Hornstöße wähle dieselbe Rolle in zwei Impulszeilen. Kapitel 17 zeigt, wie du die Pause einstellst.
+
+In älteren Listen behält der erste Eintrag seinen Namen. Bei weiteren gleichnamigen Einträgen ergänzt der Hub die ID, zum Beispiel Short horn #4. Bestehende Zuordnungen bleiben erhalten. Prüfe die Namen und speichere die Liste.
 
 ## Advanced settings · Zugabmessungen
 

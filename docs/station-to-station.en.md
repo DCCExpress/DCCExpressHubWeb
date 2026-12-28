@@ -109,3 +109,45 @@ Leave Repeat off for the first joint test. On the next run, start one train late
 ## Which waiting train leaves first?
 
 If two station shuttles need the same block, turnout or stretch of track before their next stop, the train that has waited longest among those ready to depart goes first. At both end stations and VIA stops, a train joins the queue once its scheduled wait ends. Suppose Szergej is already waiting at A1 for B1 when TRAXX finishes its 15-second stop at A2. When B1 opens, Szergej goes first if its path is clear. If another train still blocks its approach, TRAXX can leave and Szergej keeps its place. Once the Dispatcher reserves the first section for a train, that train leaves the queue. The train joins the queue again at its next stop. Trains on independent paths can leave at the same time. Auto and Random govern track selection.
+
+## Events & actions · 1. Prepare the locomotive
+
+The Regional Express keeps its lights on throughout the run. At Riverside the engine sound stops. Before the return trip the engine starts up, followed by an announcement and a short horn blast. In the locomotive’s function list, use the three dots under Binding to assign roles. This example uses Lights = F0, Engine sound = F1 and Short horn = F2. Follow your decoder’s mapping. If the replacement locomotive lacks the Short horn binding, the editor flags the row and keeps the role when you save. At startup the Hub lists missing binding IDs once. It skips the horn but keeps the wait after it and the other actions. Assign the role in the locomotive’s function list before the next run to restore the horn. If Short horn is assigned to both F2 and F5, the Hub activates neither. An unsupported function number also produces a warning and skips only the affected action. Binding names are unique in the shared list. You can reuse the same binding several times in one event. For two horn blasts, assign Short horn to one function and add two Pulse rows on the same event tab. Set Wait after on the first row to 300 ms for a short gap.
+
+## 2. Switch on the lights and engine sound
+
+Edit Regional Express and open Events & actions → Movement started. Click Add action twice. Set both rows to On. Select Lights first and Engine sound second. Enter 15000 in Wait after on the second row. These steps run once, even when the train makes several round trips.
+
+![Rows run from top to bottom. Drag the dotted handle or use the arrows to reorder them. The tab counts show the completed example.](images/station-shuttle-startfn.png)
+
+## 3. Stop the engine sound only at Riverside
+
+Under Arrived add one row. Set Location to Riverside, select Engine sound and choose Off. The train stops, switches off the engine sound and begins its 20-second station wait. The engine keeps running during the 15-second stop at Junction.
+
+![Every occurrence would include intermediate stops too.](images/station-shuttle-arrival.png)
+
+## 4. Restart the engine and play an announcement
+
+Under Prepare departure set both locations to Riverside. Switch Engine sound On and set Wait after to 15000 ms. Click Play audio and use the folder icon to select your own file from Hub storage. Check Wait for audio end and set Wait after to 1000 ms.
+
+![Preparation requires both an expired dwell time and a reserved route to the next stop. If the route is busy, the announcement waits too.](images/station-shuttle-prepare.png)
+
+## 5. Sound the horn just before moving
+
+Under Just before departure select Every occurrence, Short horn and Pulse. Set Pulse to 500 ms and Wait after to 0 ms. The Hub switches the horn off after half a second and checks departure conditions again. To insert a pause on its own, add a Delay between rows.
+
+![The horn also sounds when leaving Junction. Select Riverside to sound it only before the return trip.](images/station-shuttle-horn.png)
+
+## 6. Choose what happens while moving
+
+Departed runs after the departure command. Passing a VIA runs only when the train passes the selected waypoint without stopping. Junction is a stop in this example, so Arrived applies. To test a pass, select Pass through under Route & waits. A fixed wait of 0 seconds still counts as a stop. A delay while moving postpones the next action while the train continues.
+
+## 7. Switch functions off at the end of the run
+
+Under Movement finished set Engine sound to Off, then Lights to Off. Save the task. Start at Central and click the blue flag on the first outbound trip. The train returns to Central and both functions switch off. During a repeating run the lights stay on between cycles. Stop and Abort interrupt the run and skip the final actions.
+
+![Arrived runs at each selected stop. Movement finished runs once when the entire task ends normally.](images/station-shuttle-endfn.png)
+
+## 8. Check timing and audio
+
+With a four-second announcement, allow at least 40.5 seconds at Riverside. Add 15 seconds for engine start, 4 for audio, 1 for the pause and 0.5 for the horn to the 20-second stop. A busy route adds more time. Check Why waiting? in TaskMan. The play button gives a local preview. For automatic playback, click the speaker in the status bar at the bottom of the layout on the device you want to use. Green indicates the active player. Keep that tab open. If no player is active, the Hub shows a warning, skips the sound and continues the movement after any configured delay. If the selected file is missing, the warning shows its name. The Hub checks for the file again the next time it should play.
