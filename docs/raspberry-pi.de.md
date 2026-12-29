@@ -47,11 +47,30 @@ Füge den Schlüssel unter Access key from installer ein und klicke auf Sign in.
 
 ## 5. Zentrale einrichten
 
-Wähle unter Hub settings die Zentrale aus. Trage bei DCC-EX TCP unter Host or IP address die Adresse der Zentrale ein. Im Beispiel sind das 192.0.2.20 und Port 2560. Die Adresse 127.0.0.1 erreicht nur Dienste auf demselben Rechner. Wähle bei USB den seriellen Modus und das passende Gerät, etwa /dev/ttyACM0.
+Wähle unter Hub settings die Zentrale aus. Trage bei DCC-EX TCP unter Host or IP address die Adresse der Zentrale ein. Im Beispiel sind das 192.0.2.20 und Port 2560. Die Adresse 127.0.0.1 erreicht nur Dienste auf demselben Rechner.
 
 ![Getrennte Ports für DCC-EX TCP und Hub](images/manager-config.png)
 
 Lass Hub HTTP port auf 5174. Für den Zugriff per Smartphone oder Tablet muss Local access only ausgeschaltet bleiben. Klicke auf Save. Die Einstellungen gelten ab dem nächsten Hub-Start.
+
+Wähle für USB die Einstellung DCC-EX Serial oder LocoNet Serial. Trage unter Serial device den Gerätepfad auf dem Linux-Rechner ein, auf dem der Hub läuft. Beispiele sind /dev/ttyACM0 und /dev/ttyUSB0. Bei einer Netzwerkverbindung kannst du die Schritte für den seriellen Zugriff überspringen.
+
+![DCC-EX verwendet über USB das Gerät /dev/ttyACM0. Der Browser erreicht den Hub weiterhin über Port 5174.](images/manager-serial.png)
+
+Das Linux-Konto, unter dem der Hub läuft, braucht Lese- und Schreibzugriff auf das Gerät. Melde dich mit diesem Konto am Linux-Rechner an. Ersetze den Beispielpfad im ersten Befehl durch deinen Gerätepfad. Fehlt die Datei, prüfe Kabel und Gerätenamen.
+
+```bash
+ls -lL /dev/ttyACM0
+id -nG
+```
+
+In der Ausgabe von ls steht die Gruppe hinter dem Eigentümer. Unter Debian und Raspberry Pi OS ist das meist dialout. Gehört das Gerät zur Gruppe dialout und fehlt diese in der Ausgabe von id, füge das Hub-Konto hinzu. Falls du ein anderes Administratorkonto verwendest, ersetze "$(id -un)" durch den Benutzernamen des Hub-Kontos. Bei einer anderen Gerätegruppe prüfe zuerst die Zugriffsregeln des Systems.
+
+```bash
+sudo usermod -aG dialout "$(id -un)"
+```
+
+Bei manuellem Start melde dich vollständig ab und wieder an. Der Manager-Dienst kann nach der Abmeldung mit den bisherigen Rechten weiterlaufen. Speichere dann deine Arbeit, halte alle Züge an, schalte den Gleisstrom aus und beende den Hub wie in Schritt 9. Starte den Linux-Rechner neu. Prüfe nach der Anmeldung mit id -nG die Gruppenmitgliedschaft und im Hub die Verbindung zur Zentrale.
 
 ## 6. Hub starten und Autostart festlegen
 
@@ -111,3 +130,13 @@ Bei Installationsfehlern öffne Linux system → Manager log. Ist der laufende H
 ```bash
 journalctl --user -u dccexpresshub.service -n 50 --no-pager
 ```
+
+## 13. Raspberry Pi über die Hub-Startseite herunterfahren
+
+Mit Hub Alpha 16 und Manager 1.0.6 kann auf unterstützten Raspberry Pi die Taste Pi herunterfahren erscheinen. Speichere Änderungen und halte alle Züge an. Gleisstrom und Pi aus sendet auch einen Abschaltbefehl an die Zentrale. Nur Pi herunterfahren lässt den Gleisstrom unverändert. Züge können daher weiterfahren. Trenne die Stromversorgung erst nach dem Herunterfahren. Fehlt die Taste, beende den Hub und nutze die Karte Linux system im Manager.
+
+![Bei Nur Pi herunterfahren kann der Gleisstrom eingeschaltet bleiben.](images/guide-pi.png)
+
+## 14. Manueller Start ohne Manager · Alpha 16
+
+Wenn du das Linux-Paket für Alpha 16 selbst entpackt hast, führe im entpackten Verzeichnis als normaler Benutzer bash start-hub.sh --config aus. Wähle Zentrale, Verbindung und Arbeitsverzeichnis und entscheide dann, ob du den Dienst installieren möchtest. Für den manuellen Start verwende bash start-hub.sh. Fehlt das Arbeitsverzeichnis, prüfe zuerst das Laufwerk. Den Dienst steuerst du als derselbe Benutzer ohne sudo mit hub status, hub stop, hub start, hub restart oder hub config. Starte neben einer Manager-Installation keine zweite Instanz.

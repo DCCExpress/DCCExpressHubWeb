@@ -14,11 +14,25 @@ Name und Select image kennzeichnen die Lok im LocoPanel. Trage unter Address die
 
 ![Minimum ist die niedrigste stabile Fahrstufe, Medium der mittlere Wert, Cruising die Fahrstufe für Automatik und Bremsversuche und Maximum die manuelle Obergrenze. Alle Werte sind DCC-Fahrstufen.](images/loco-profile.png)
 
+Neben dem Geschwindigkeitsprofil zeigt CC die Fahrstufenzahl an, die die Zentrale für diese DCC-Adresse meldet. Die Anzeige CV29 verwendet den letzten erfolgreich ausgelesenen und im Verlauf dieser Lok gespeicherten Wert von CV29. Wenn du danach nur andere CVs ausliest, bleibt der Wert erhalten. Beim Öffnen des Editors wird der Decoder nicht ausgelesen.
+
+Im Beispiel oben passen CC: 128 und CV29: 28/128 zusammen. Bit 1 von CV29 unterscheidet 14 Fahrstufen von 28/128 Fahrstufen. Ob die Zentrale 28 oder 128 Fahrstufen verwendet, lässt sich daraus nicht ablesen. Ein graues Fragezeichen bedeutet, dass die Angabe fehlt. DCC-EX meldet zum Beispiel keine Fahrstufenzahl. Der Hub vergleicht die Einstellungen nur, wenn beide bekannt sind.
+
+Bei einem orangefarbenen Warndreieck zeige mit der Maus auf CV29. Prüfe den Zeitpunkt der Auslesung und den tatsächlichen CV-Wert. Lies CV29 nach einem Decoderwechsel oder einer Neuprogrammierung im Reiter Decoder CV erneut aus. Bleibt die Warnung bestehen, prüfe die Fahrstufeneinstellung für diese Adresse an der Zentrale.
+
+![Die Zentrale meldet 128 Fahrstufen. Der ausgelesene Wert 4 in CV29 steht für 14 Fahrstufen.](images/loco-cv29-warning.png)
+
+Unter Allgemein findest du unten die Notizen. Trage dort zum Beispiel den Decodertyp, die Funktionstaste für das Horn oder das Datum der letzten Wartung ein. Das Vergrößerungssymbol öffnet denselben Text in einem größeren Fenster. Fertig, X und Esc führen zum Entwurf zurück. Klicke im Lokeditor auf Speichern. Die Notizen bleiben der Lok auch nach einem Adresswechsel zugeordnet.
+
+![Fertig führt zum Lokeditor zurück. Klicke dort auf Speichern, um die Notizen zu übernehmen.](images/guide-notes.png)
+
 ## Functions · Funktionstasten und Schnellzugriff
 
 Suche die F-Nummer in der Decoderanleitung. Lege in dieser Zeile Name und Symbol fest. Wähle unter Loco Card bis zu fünf Tasten. Momentary wirkt beim Gedrückthalten, On connect aktiviert die Funktion beim Verbinden. Test sendet einen Befehl an die Lok. Oben wählst du Nummern, Symbole, Text oder Symbole mit Text.
 
 ![Bei der Csörgő ist F2 das Horn. Prüfe die Belegung für jeden Decoder.](images/loco-keys.png)
+
+Über LocoNet per TCP oder serieller Verbindung kannst du F0–F28 schalten. Für F9–F28 muss die Zentrale OPC_IMM_PACKET unterstützen. Der Hub sendet jeweils eine ganze Gruppe (F9–F12, F13–F20 oder F21–F28). Nach dem Verbindungsaufbau kann der erste Befehl andere Funktionen derselben Gruppe ausschalten, deren Zustand noch unbekannt ist. Prüfe die Wirkung an der Lok. Die Tastenanzeige allein bestätigt die Ausführung durch den Decoder nicht.
 
 ## Binding · Funktionen zuordnen und eindeutige Namen vergeben
 
@@ -117,3 +131,7 @@ Die vier Werte oben gelten für die gesamte Flotte. Wähle unter Fleet compariso
 Scrolle unter das Diagramm und suche die Lok anhand von Name und Adresse. Die vier Spalten zeigen Sitzungs- und Gesamtwerte nebeneinander. Fleet total umfasst alle aufgeführten Loks, auch inaktive.
 
 ![In Zeile #12 stehen 22,4 Betriebsstunden. Alle sechs Loks zusammen haben 62,42 Stunden.](images/dlg-numbers.png)
+
+## Zubehördecoder · DCC-Adresse einstellen
+
+Öffne bei DCC-EX, LocoNet oder Z21 auf der Programmierseite den Reiter DCC-Adresse einstellen. Prüfe, ob andere Geräte auf dieser Adresse unerwartet schalten könnten. Versetze den Zubehördecoder gemäß seiner Anleitung in den Programmiermodus. Gib die Adresse ein und sende mit einer der beiden Richtungstasten einen Schaltbefehl über MAIN. Prüfe die Rückmeldung des Decoders. Damit stellst du die Zubehöradresse ein. Verwende für die Lokadresse das Programmiergleis.

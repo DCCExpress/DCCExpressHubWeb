@@ -215,3 +215,21 @@ The Hub has no reading for A1. UNKNOWN does not mean clear. Check the detector a
 In the simulation we reported C1 too early. Although C1 is on the plan, entry had not yet been granted. This can trigger an emergency stop. Check actual train positions, turnout settings and the order of detector events. Never toggle a detector to force the run to advance.
 
 ![Acknowledge dismisses the message. Resolve the cause before releasing the emergency stop.](images/seq-fault.png)
+
+## Events · Sound the horn only on the return trip
+
+Open the saved sequence in the list editor, even if you planned it on the track diagram. Under Route & waits, add separate legs A1 → B1 and B1 → C1. Set B1 to pass through and C1 to stop. Enable Shuttle. B1 must have its own entry to appear as a location.
+
+## Passing · Visit 4
+
+Under Events & actions → Passing, add a function action. Set Location to visit 4 (B1, return). Choose the Short horn binding and a 500 ms pulse. Save the sequence. At visit 2 the train passes B1 silently. At visit 4 it sounds the horn without stopping. If you edit the route or change a stop, check the selected locations before saving again.
+
+![Choosing 4. B1 · Return sounds the short horn for 500 ms only on the return trip.](images/guide-events.png)
+
+## When do actions run?
+
+Movement started runs once after any approach to the starting block. Use Arrived at stops. For example, set a 10 second wait at C1. Under Prepare departure, switch on the engine sound and add a delay of 15,000 ms after the action. The earliest departure is 25 seconds after arrival if the route is clear. Actions under Just before departure add to this time. Departed runs after the start command.
+
+## Repeating a sequence or changing locomotives
+
+Movement finished runs once at the normal end of the entire movement. With repeat enabled, a lights-off action here leaves the lights on between laps. After Stop or Abort, check which functions remain on. At startup the Hub resolves bindings for the selected locomotive. If a binding is missing, it warns you, skips that action and continues. See chapter 13 for bindings and sections 17.23–17.30 for announcements and timing.

@@ -201,6 +201,16 @@ const locomotivesGuide = [
       "Görgess a diagram alá, és keresd meg a mozdonyt a neve és címe alapján. A táblázat négy oszlopa egymás mellett mutatja az aktuális és összesített adatokat. Az alsó Fleet total sor minden felsorolt gépet tartalmaz, az inaktívakat is.",
       "Scroll below the chart and find the locomotive by name and address. The four columns show session and lifetime values side by side. Fleet total includes all listed locomotives, including inactive ones.",
       "Scrolle unter das Diagramm und suche die Lok anhand von Name und Adresse. Die vier Spalten zeigen Sitzungs- und Gesamtwerte nebeneinander. Fleet total umfasst alle aufgeführten Loks, auch inaktive."
+    ],
+    [
+      "Kiegészítődekóder · DCC-cím beállítása",
+      "Accessory decoder · Set DCC address",
+      "Zubehördecoder · DCC-Adresse einstellen"
+    ],
+    [
+      "DCC-EX, LocoNet és Z21 használatakor nyisd meg a programozóoldal DCC-cím beállítása fülét. Ellenőrizd, hogy az új címen más eszköz nem fog váratlanul átváltani. Állítsd a kiegészítődekódert a saját útmutatója szerint programozási módba, írd be a címet, majd az egyik iránygombbal küldj kapcsolási parancsot a MAIN kimenetre. Ellenőrizd a dekóder visszajelzését. Ez a művelet a kapcsolási cím beállítására szolgál. A mozdony címét a programozóvágányon állítsd be.",
+      "For DCC-EX, LocoNet or Z21, open Set DCC address on the programming page. Check for other devices that might switch unexpectedly at the new address. Put the accessory decoder into programming mode as described in its manual. Enter the address and press either direction button to send a switching command on MAIN. Check the decoder’s response. This sets an accessory address. Use the programming track to change a locomotive address.",
+      "Öffne bei DCC-EX, LocoNet oder Z21 auf der Programmierseite den Reiter DCC-Adresse einstellen. Prüfe, ob andere Geräte auf dieser Adresse unerwartet schalten könnten. Versetze den Zubehördecoder gemäß seiner Anleitung in den Programmiermodus. Gib die Adresse ein und sende mit einer der beiden Richtungstasten einen Schaltbefehl über MAIN. Prüfe die Rückmeldung des Decoders. Damit stellst du die Zubehöradresse ein. Verwende für die Lokadresse das Programmiergleis."
     ]
   ],
   [
@@ -214,26 +224,97 @@ const locomotivesGuide = [
       2880,
       1576
     ],
-    [
-      "docs/images/loco-profile.png",
-      [
-        "Minimum a legkisebb stabil fokozat, Medium a közepes beállítás, Cruising az automatikus menetek és a fékpróba sebessége, Maximum a kézi felső határ. Mindegyik DCC-fokozat.",
-        "Minimum is the lowest stable step, Medium the intermediate setting, Cruising the step for automatic runs and braking trials, and Maximum the manual limit. All four use DCC steps.",
-        "Minimum ist die niedrigste stabile Fahrstufe, Medium der mittlere Wert, Cruising die Fahrstufe für Automatik und Bremsversuche und Maximum die manuelle Obergrenze. Alle Werte sind DCC-Fahrstufen."
-      ],
-      2124,
-      920
-    ],
-    [
-      "docs/images/loco-keys.png",
-      [
-        "A Csörgőn az F2 a kürt. Másik dekódernél ellenőrizd a kiosztást.",
-        "F2 sounds the horn on Csörgő. Check the mapping for each decoder.",
-        "Bei der Csörgő ist F2 das Horn. Prüfe die Belegung für jeden Decoder."
-      ],
-      2124,
-      842
-    ],
+    {
+      "blocks": [
+        {
+          "image": [
+            "docs/images/loco-profile.png",
+            [
+              "Minimum a legkisebb stabil fokozat, Medium a közepes beállítás, Cruising az automatikus menetek és a fékpróba sebessége, Maximum a kézi felső határ. Mindegyik DCC-fokozat.",
+              "Minimum is the lowest stable step, Medium the intermediate setting, Cruising the step for automatic runs and braking trials, and Maximum the manual limit. All four use DCC steps.",
+              "Minimum ist die niedrigste stabile Fahrstufe, Medium der mittlere Wert, Cruising die Fahrstufe für Automatik und Bremsversuche und Maximum die manuelle Obergrenze. Alle Werte sind DCC-Fahrstufen."
+            ],
+            2108,
+            820
+          ]
+        },
+        {
+          "text": [
+            "A Sebességprofil mellett a CC az adott DCC-címhez tartozó, a parancsközpont által jelzett fokozatszámot mutatja. A CV29 jelvény a mozdony előzményeiben mentett legutóbbi sikeres CV29-olvasásból származik. Ha azóta csak más CV-ket olvastál, ez az érték megmarad. A szerkesztő megnyitása nem indít dekóderolvasást.",
+            "Next to Speed profile, CC shows the speed step mode the command station reports for this DCC address. The CV29 badge uses the most recent successful CV29 read saved in this locomotive’s history. Later reads of other CVs leave it unchanged. Opening the editor does not initiate a decoder read.",
+            "Neben dem Geschwindigkeitsprofil zeigt CC die Fahrstufenzahl an, die die Zentrale für diese DCC-Adresse meldet. Die Anzeige CV29 verwendet den letzten erfolgreich ausgelesenen und im Verlauf dieser Lok gespeicherten Wert von CV29. Wenn du danach nur andere CVs ausliest, bleibt der Wert erhalten. Beim Öffnen des Editors wird der Decoder nicht ausgelesen."
+          ]
+        },
+        {
+          "text": [
+            "A képen a CC: 128 és a CV29: 28/128 összhangban van. A CV29 1-es bitje a 14 fokozatot különbözteti meg a 28/128 fokozatú üzemmódtól. A szürke kérdőjel hiányzó adatot jelent. A DCC-EX például nem jelenti a fokozatszámot. A Hub csak akkor jelez eltérést, ha mindkét adat ismert.",
+            "In the example above, CC: 128 and CV29: 28/128 agree. Bit 1 of CV29 distinguishes 14 steps from 28/128 steps. It cannot tell 28 and 128 apart. A grey question mark means data is unavailable. For example, DCC-EX does not report the step count. The Hub checks for a mismatch only when both values are known.",
+            "Im Beispiel oben passen CC: 128 und CV29: 28/128 zusammen. Bit 1 von CV29 unterscheidet 14 Fahrstufen von 28/128 Fahrstufen. Ob die Zentrale 28 oder 128 Fahrstufen verwendet, lässt sich daraus nicht ablesen. Ein graues Fragezeichen bedeutet, dass die Angabe fehlt. DCC-EX meldet zum Beispiel keine Fahrstufenzahl. Der Hub vergleicht die Einstellungen nur, wenn beide bekannt sind."
+          ]
+        },
+        {
+          "text": [
+            "Ha narancssárga háromszöget látsz, mutass a CV29 jelvényre. Ellenőrizd a kiolvasás időpontját és a tényleges CV-értéket. Dekódercsere vagy átprogramozás után olvasd ki újra a CV29-et a Dekóder CV-k fülön. Ha az eltérés megmarad, ellenőrizd a központban az adott cím fokozatbeállítását.",
+            "If you see an orange triangle, hover over the CV29 badge to check the time of the read and the actual CV value. After replacing or reprogramming the decoder, read CV29 again on the Decoder CV tab. If the warning persists, check the speed step mode for this address on the command station.",
+            "Bei einem orangefarbenen Warndreieck zeige mit der Maus auf CV29. Prüfe den Zeitpunkt der Auslesung und den tatsächlichen CV-Wert. Lies CV29 nach einem Decoderwechsel oder einer Neuprogrammierung im Reiter Decoder CV erneut aus. Bleibt die Warnung bestehen, prüfe die Fahrstufeneinstellung für diese Adresse an der Zentrale."
+          ]
+        },
+        {
+          "image": [
+            "docs/images/loco-cv29-warning.png",
+            [
+              "A központ 128 fokozatot jelez. A kiolvasott CV29 értéke 4, ami 14 fokozatú üzemmódot jelent.",
+              "The station reports 128 steps. The CV29 value read from the decoder is 4, which indicates 14-step mode.",
+              "Die Zentrale meldet 128 Fahrstufen. Der ausgelesene Wert 4 in CV29 steht für 14 Fahrstufen."
+            ],
+            892,
+            314
+          ]
+        },
+        {
+          "text": [
+            "Az Általános fül alján a Jegyzetek mezőbe írd be például a dekóder típusát, a kürt funkciószámát és az utolsó karbantartás dátumát. A nagyítás ikonnal ugyanazt a szöveget szerkesztheted nagyobb ablakban. A Kész, az X és az Esc visszavisz a piszkozathoz. A mozdony adatlapján kattints a Mentés gombra. A jegyzet a mozdonyhoz tartozik, így címcsere után is megmarad.",
+            "At the bottom of General, use Notes to record the decoder model, horn key or last service date. The expand icon opens the same text in a larger editor. Done, X and Esc return to the draft. Select Save in the locomotive editor to keep the changes. The notes stay with the locomotive when you change its address.",
+            "Unter Allgemein findest du unten die Notizen. Trage dort zum Beispiel den Decodertyp, die Funktionstaste für das Horn oder das Datum der letzten Wartung ein. Das Vergrößerungssymbol öffnet denselben Text in einem größeren Fenster. Fertig, X und Esc führen zum Entwurf zurück. Klicke im Lokeditor auf Speichern. Die Notizen bleiben der Lok auch nach einem Adresswechsel zugeordnet."
+          ]
+        },
+        {
+          "image": [
+            "docs/images/guide-notes.png",
+            [
+              "A nagyított jegyzetben a Kész gombbal térhetsz vissza a mozdony adatlapjára. A Mentés ott található.",
+              "Done returns to the locomotive editor. Select Save there to keep these sample notes.",
+              "Fertig führt zum Lokeditor zurück. Klicke dort auf Speichern, um die Notizen zu übernehmen."
+            ],
+            960,
+            696
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "image": [
+            "docs/images/loco-keys.png",
+            [
+              "A Csörgőn az F2 a kürt. Másik dekódernél ellenőrizd a kiosztást.",
+              "F2 sounds the horn on Csörgő. Check the mapping for each decoder.",
+              "Bei der Csörgő ist F2 das Horn. Prüfe die Belegung für jeden Decoder."
+            ],
+            2124,
+            842
+          ]
+        },
+        {
+          "text": [
+            "LocoNeten TCP- és soros kapcsolattal is használhatod az F0–F28 funkciókat. Az F9–F28 vezérléséhez a központnak fogadnia kell az OPC_IMM_PACKET parancsot. A Hub együtt küldi az F9–F12, F13–F20 és F21–F28 csoport egyes tagjainak állapotát. Csatlakozás után az első kapcsolás kikapcsolhatja ugyanabban a csoportban a még ismeretlen állapotú funkciókat. Ellenőrizd a mozdonyon is a hatást, mert a gomb állapota önmagában nem igazolja a végrehajtást.",
+            "LocoNet over TCP or serial supports F0–F28. For F9–F28 the station must accept OPC_IMM_PACKET. The Hub sends a whole group at once (F9–F12, F13–F20 or F21–F28). After connecting, the first command in a group can switch off other functions in that group whose state is still unknown. Check the effect on the locomotive. A highlighted button alone cannot confirm that the decoder responded.",
+            "Über LocoNet per TCP oder serieller Verbindung kannst du F0–F28 schalten. Für F9–F28 muss die Zentrale OPC_IMM_PACKET unterstützen. Der Hub sendet jeweils eine ganze Gruppe (F9–F12, F13–F20 oder F21–F28). Nach dem Verbindungsaufbau kann der erste Befehl andere Funktionen derselben Gruppe ausschalten, deren Zustand noch unbekannt ist. Prüfe die Wirkung an der Lok. Die Tastenanzeige allein bestätigt die Ausführung durch den Decoder nicht."
+          ]
+        }
+      ]
+    },
     {
       "blocks": [
         {
@@ -405,6 +486,7 @@ const locomotivesGuide = [
       ],
       2056,
       872
-    ]
+    ],
+    null
   ]
 ];

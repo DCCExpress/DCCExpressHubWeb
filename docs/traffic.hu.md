@@ -91,3 +91,57 @@ A Nyugtázás után az E-STOP aktív marad. Nézd meg, hol áll Bobó és a telj
 Csatlakozáskor vagy a kapcsolat helyreállása után a Forgalomirányítás még várhat a Dispatcher útvonalfoglalásaira vagy a SwitchMan váltózáraira. Amíg valamelyik adat hiányzik, a helyén gondolatjel (—) áll. Az „Adatokra vár” jelzés eltűnik, amint mindkét adat megérkezett. Ha tartósan látszik, ellenőrizd a kapcsolatot a Hubbal.
 
 ![A képen még mindkét érték ismeretlen. Ha az Útvonalfoglalások vagy a Váltózárak alatt 0 áll, az adott szolgáltatás már jelezte, hogy nincs ilyen foglalás vagy zár. A vágányok foglaltságát külön ellenőrizd.](images/taskman-awaiting.png)
+
+## Miért látszik a mozdony egy lezárt vágányon is?
+
+Az 5-ös mozdony D1-ben áll. Ha kézzel elindítod a jelzett irányba, a V2 és a V3 jelenlegi állása mellett a lezárt A1-be jutna. A vágányzár kizárja A1-et az automatikus útvonalfoglalásból, kézi vezetéskor viszont a vonatot neked kell megállítanod. Indulás előtt ellenőrizd a váltók tényleges állását és a szabad utat. Betöltéskor a Hub visszaállíthatja a mentett váltórajzot. A követés csak akkor számol az adott váltóval, ha a Hub azóta állításból vagy visszajelzésből ismeri az állását. Az előnézet hiánya sem garantál szabad utat.
+
+![A piros D1 az 5-ös mozdony helye. A1-en a piros sraffozás és a két piros tábla a vágányzárat jelzi. A szaggatott sárga keretben látható mozdony csak előnézet, A1-et a Hub nem foglalta le.](images/turnout-preview.png)
+
+## Vágányzár · Hogyan zárd le az A1 blokkot?
+
+Karbantartás előtt ellenőrizd a terepasztalon, hogy a teljes szerelvény elhagyta A1-et. Kezelő módban kattints az A1 blokk téglalapjára, majd a piros lakatra (Vágány lezárása). Ha a blokkhoz mozdony tartozik, vagy egy menet már lefoglalta a vágányt, várd meg, amíg felszabadul.
+
+![A piros lakatot a blokk felugró menüjében találod. A képen A1 még szabad.](images/closure-menu.png)
+
+## A lezárás megerősítése
+
+Az indok megadása nem kötelező. Írd be például, hogy „Vágánykarbantartás”, majd kattints a Vágány lezárása gombra. A Hub a munkaterületen tárolja a zárat, ezért újraindítás után is érvényben marad. A lezárt blokkot automatikus és félautomata menet sem használhatja. Kézi vezetéskor neked kell megállítanod a vonatot.
+
+![Ha a Hub elutasítja a lezárást, ellenőrizd a foglalásokat és az érzékelő címét. Foglaltságérzékelésnél a Hubnak szabad jelzés kell. Reedrelénél az impulzusok közötti csendből nem lehet megállapítani, hogy üres-e a vágány.](images/closure-close.png)
+
+## Mi történik egy már futó szekvenciával?
+
+Az A2 → D1 → A1 menet közben lezárod a még le nem foglalt A1-et. A vonat D1-ben vár, a szekvencia aktív marad. A kártyán a „Várakozás a vágányzár feloldására · A1” sor megmutatja, melyik blokk miatt áll. Ha nem szeretnéd, hogy a vonat a feloldás után továbbinduljon, előbb állítsd le a menetet a négyzet alakú Stop gombbal.
+
+![A narancssárga D1 az aktuális blokk. A várakozás oka a lezárt A1. A szekvenciát nem kell újra elindítani.](images/closure-wait.png)
+
+## Hogyan ismered fel a vágányzárat?
+
+A piros sraffozás és a blokk két végén látható piros táblák jelzik a zárat. Ha rámutatsz a blokkra, az indokot is elolvashatod. Ha a lezárt vágány érzékelője jelez, a Hub piros figyelmeztetést küld. Ellenőrizd a vágányt és a vonatok helyét. A figyelmeztetés önmagában nem állítja meg a vonatot.
+
+![Kezelő módban kattints újra A1-re. A türkiz nyitott lakattal megnyithatod a feloldás ablakát. A zár ekkor még érvényben van.](images/closure-menu-open.png)
+
+## Vágányzár feloldása
+
+Csak akkor oldd fel a zárat, ha befejezted a munkát, eltávolítottad a szerszámokat, és a vágány szabad. Ellenőrizd a blokk nevét és az indokot, majd kattints a Vágányzár feloldása gombra. A várakozó szekvencia újra ellenőrzi az útvonalat. Ha minden feltétel teljesül, a vonat automatikusan továbbindulhat.
+
+![A feloldás után a vonat akár azonnal elindulhat. Ha még dolgozol a pályán, válaszd a Mégse gombot.](images/closure-reopen.png)
+
+## Menet blokkhoz · Miért nincs megerősítve a mozdony helye?
+
+„A mozdony pozíciója nincs megerősítve.” A Hub ismeri a mozdonyhoz rendelt blokkot, de a követés még bizonytalan, ezért a menet nem indult el. A LIKELY azt jelentheti, hogy a vonat már elért egy köztes érzékelőt, de a várt blokkjel még hiányzik. Az AMBIGUOUS azt jelzi, hogy több mozdony vagy útvonal is magyarázhatja a jelzést.
+
+![Ha a vonat még két blokk között van, várd meg a tényleges megérkezését. A Követés alaphelyzet gombot csak az álló vonatok helyének ellenőrzése után használd.](images/tracking-unconfirmed.png)
+
+## Követés alaphelyzet · Mikor és hogyan használd?
+
+Állíts le minden vonatot, és ellenőrizd, hogy nincs aktív vagy várakozó menet. Nyisd meg az Automatizálás → Követés fület. A Követett mozdonyok táblázatban minden mozdony blokkját vesd össze a tényleges helyével és az érzékelők jelzéseivel. A hibás hozzárendelést előbb javítsd a pályarajzon. Ha minden hozzárendelés helyes, de a bizonytalanság megmaradt, kattints a narancssárga Követés alaphelyzet gombra. A gomb csak aktív követésnél használható.
+
+![Az 5-ös mozdony sorában D1 mellett LIKELY látszik. A jobb felső Reset tracking gomb az összes mozdonyra hat. A mellette lévő Clear csak a naplót törli.](images/tracking-reset.png)
+
+## Mit ellenőrizz az alaphelyzetbe állítás után?
+
+A Hub törli a korábbi követési állapotokat és a követéshez megjegyzett útvonalakat, majd a meglévő blokk-hozzárendelésekből újraépíti a követést. A mozdonyok helyét nem méri újra. Ellenőrizd az AKTÍV és a GRÁF KÉSZ jelzést, a helyes blokkot és a zöld CERTAIN értéket a Confidence oszlopban. Ezután indítsd újra kézzel a Menet blokkhoz műveletet. Ha a hiba visszatér, nézd át a Követési naplót, az érzékelők sorrendjét és a váltók tényleges állását.
+
+![Az 5-ös mozdony D1-ben már CERTAIN. A Verification oszlopban az UNVERIFIED a RailCom-azonosításra vonatkozik. A követés RailCom nélkül is lehet CERTAIN.](images/tracking-certain.png)

@@ -91,3 +91,57 @@ E-STOP stays active after you select Acknowledge. Locate Bobó and the entire tr
 When you connect or reconnect, Traffic control may still be waiting for Dispatcher to report route reservations or SwitchMan to report turnout locks. A dash (—) marks each unknown count. Once both reports arrive, the badge disappears. If it stays visible, check the connection to the Hub.
 
 ![Both counts are still unknown. A zero under Reservations or Locks would mean the service has reported none. Always check track occupancy separately.](images/taskman-awaiting.png)
+
+## Why does the locomotive also appear on a closed track?
+
+Locomotive #5 is in D1. If you drive it manually in the indicated direction with V2 and V3 set as shown, it will head into closed block A1. The closure prevents automatic reservation of A1. Under manual control you must stop the train yourself. Check the actual turnout positions and the track ahead before moving. When loading a layout, the Hub can restore the saved turnout drawings. Tracking uses a turnout for prediction only after the Hub has received feedback or issued a successful command for it. A missing preview does not guarantee a clear path.
+
+![Red block D1 shows where #5 is. Red hatching and two red stop boards mark the closure of A1. The locomotive inside the dashed yellow outline is a preview only. A1 has not been reserved.](images/turnout-preview.png)
+
+## Track closure · How to close block A1
+
+Before starting maintenance, check the layout to make sure the entire train has cleared A1. In operating mode, click the A1 block rectangle, then the red padlock (Close track). If a locomotive is assigned to the block or a movement has reserved it, wait until the block is free.
+
+![The red padlock is in the block menu. A1 is still open in this picture.](images/closure-menu.png)
+
+## Confirm the closure
+
+You can enter a reason such as “Track maintenance” or leave the field blank. Click Close track. The Hub saves the closure in the workspace, so it remains in effect after a restart. Automatic and semi-automatic movements cannot use the closed block. When driving manually, you must stop the train yourself.
+
+![If the Hub rejects the closure, check reservations and the detector address. In occupancy mode the detector must report clear. With reed contacts, silence between pulses does not tell you whether the track is empty.](images/closure-close.png)
+
+## What happens to a running sequence?
+
+Suppose the A2 → D1 → A1 sequence is running and you close A1 before it has been reserved. The train waits in D1 and the sequence stays active. The card shows “Waiting for track to reopen · A1”. If you want the train to stay put after reopening, end the sequence first with the square Stop button.
+
+![D1 in orange is the current block. The train is waiting for A1 to reopen. You do not need to restart the sequence.](images/closure-wait.png)
+
+## How to recognise a closed track
+
+Look for red hatching and a red stop board at each end of the block. Hover over the block to read the reason, if one was entered. If the detector on a closed track activates, the Hub displays a red warning. Check the track and the positions of the trains. The warning itself does not stop a train.
+
+![In operating mode, click A1 again. The turquoise open padlock opens the confirmation dialog. The track is still closed at this point.](images/closure-menu-open.png)
+
+## Reopen the track
+
+Finish the work, remove your tools and make sure the track is clear. Check the block name and the reason for the closure, then click Reopen track. The waiting sequence checks the route again. If all requirements are met, the train can resume automatically.
+
+![The train may depart immediately. If you are still working on the track, click Cancel.](images/closure-reopen.png)
+
+## Drive to Block · Why is the position unconfirmed?
+
+“The locomotive’s position is not confirmed.” The Hub knows the assigned block but tracking is still uncertain, so the movement did not start. LIKELY can appear after an intermediate sensor reports the train and before the expected block report arrives. AMBIGUOUS means more than one locomotive or route could account for the detection.
+
+![If the train is between blocks, wait for it to arrive. Use Reset tracking only after checking where all the stopped trains are.](images/tracking-unconfirmed.png)
+
+## Reset tracking · When and how to use it
+
+Stop all trains and make sure no movement is running or waiting. Open Automation → Tracking. Under Tracked locomotives, compare every block assignment with the locomotive’s actual position and the detector reports. Correct any wrong assignments on the track plan first. If all assignments are correct but tracking is still uncertain, click the orange Reset tracking button. It is available only when tracking is active.
+
+![Locomotive #5 shows D1 and LIKELY. Reset tracking at the top right affects every locomotive. The adjacent Clear button only clears the log.](images/tracking-reset.png)
+
+## What to check after a reset
+
+The Hub clears previous tracking states and the paths it was following, then rebuilds tracking from the existing block assignments. It does not measure locomotive positions again. Check for ACTIVE and GRAPH READY, the correct block and a green CERTAIN badge under Confidence. Then start Drive to Block again manually. If the problem recurs, check the Tracking log, the order of sensor reports and the actual turnout positions.
+
+![Locomotive #5 now shows CERTAIN in D1. UNVERIFIED under Verification refers to RailCom identification. Tracking can be CERTAIN even without RailCom.](images/tracking-certain.png)

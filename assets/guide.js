@@ -321,7 +321,7 @@ function prepareGuide(lang){
   const notice = byId('guide-update');
   notice.hidden = !guideChanged;
   if (guideChanged) {
-    notice.textContent = {
+    byId('guide-update-text').textContent = {
       hu: 'A dokumentáció az utolsó megnyitás óta frissült.',
       en: 'The guide has been updated since you last opened it.',
       de: 'Seit deinem letzten Besuch wurde die Anleitung aktualisiert.'
@@ -367,6 +367,13 @@ function prepareGuide(lang){
   }
   // Use the rendered headings so chapter links follow the current numbering and language.
   for (const [source, ...targets] of [
+    ['#blocks-step-9 p', '#traffic-step-38'],
+    ['#traffic-step-8 p', '#traffic-step-44'],
+    ['#traffic-step-37 p', '#traffic-step-38', '#traffic-step-42'],
+    ['#quick-route-step-8 p', '#traffic-step-43', '#traffic-step-38'],
+    ['#sequential-step-35 p', '#traffic-step-40'],
+    ['#sequential-step-1 p', '#sequential-step-37'],
+    ['#sequential-step-40 p', '#locomotives-binding', '#station-to-station-step-23'],
     ['#platforms-step-2 p', '#raspberry-pi'],
     ['#elements .section-intro', ...Array.from(document.querySelectorAll('#elements .subsection'), row => '#' + row.id)],
     ['#elements-step-1 p', '#orientation', '#editing'],

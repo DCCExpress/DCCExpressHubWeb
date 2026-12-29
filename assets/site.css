@@ -37,8 +37,17 @@
 [data-theme=dark] .primary:hover {background:#a2f5e5}
 [data-theme=dark] .notice {background:#0e2d36;color:#d0ede9;border-color:#29565b;border-left-color:var(--accent)}
 #alpha-notice {margin-bottom:12px}
-#guide-update {background:#e8f2ff;color:#143e75;border-color:#accdf4;border-left-color:#2275cc}
-[data-theme=dark] #guide-update {background:#102b48;color:#d4eaff;border-color:#315a83;border-left-color:#69b6ff}
+#guide-update:not([hidden]) {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:#991b1b;
+  color:#ffea75;
+  border-color:#c53030;
+  border-left-color:currentColor;
+  font-weight:700;
+}
+#guide-update svg {flex:none}
 #docs-notice {background:#fff7d1;color:#624800;border-color:#e9cf73;border-left-color:#d6a000}
 [data-theme=dark] #docs-notice {background:#352d12;color:#ffe58a;border-color:#766225;border-left-color:#ffd43b}
 [data-theme=dark] .subsection+.subsection {border-color:var(--border)}

@@ -14,11 +14,25 @@ A Name és a Select image alapján azonosítod a mozdonyt a LocoPanelen. Az Addr
 
 ![Minimum a legkisebb stabil fokozat, Medium a közepes beállítás, Cruising az automatikus menetek és a fékpróba sebessége, Maximum a kézi felső határ. Mindegyik DCC-fokozat.](images/loco-profile.png)
 
+A Sebességprofil mellett a CC az adott DCC-címhez tartozó, a parancsközpont által jelzett fokozatszámot mutatja. A CV29 jelvény a mozdony előzményeiben mentett legutóbbi sikeres CV29-olvasásból származik. Ha azóta csak más CV-ket olvastál, ez az érték megmarad. A szerkesztő megnyitása nem indít dekóderolvasást.
+
+A képen a CC: 128 és a CV29: 28/128 összhangban van. A CV29 1-es bitje a 14 fokozatot különbözteti meg a 28/128 fokozatú üzemmódtól. A szürke kérdőjel hiányzó adatot jelent. A DCC-EX például nem jelenti a fokozatszámot. A Hub csak akkor jelez eltérést, ha mindkét adat ismert.
+
+Ha narancssárga háromszöget látsz, mutass a CV29 jelvényre. Ellenőrizd a kiolvasás időpontját és a tényleges CV-értéket. Dekódercsere vagy átprogramozás után olvasd ki újra a CV29-et a Dekóder CV-k fülön. Ha az eltérés megmarad, ellenőrizd a központban az adott cím fokozatbeállítását.
+
+![A központ 128 fokozatot jelez. A kiolvasott CV29 értéke 4, ami 14 fokozatú üzemmódot jelent.](images/loco-cv29-warning.png)
+
+Az Általános fül alján a Jegyzetek mezőbe írd be például a dekóder típusát, a kürt funkciószámát és az utolsó karbantartás dátumát. A nagyítás ikonnal ugyanazt a szöveget szerkesztheted nagyobb ablakban. A Kész, az X és az Esc visszavisz a piszkozathoz. A mozdony adatlapján kattints a Mentés gombra. A jegyzet a mozdonyhoz tartozik, így címcsere után is megmarad.
+
+![A nagyított jegyzetben a Kész gombbal térhetsz vissza a mozdony adatlapjára. A Mentés ott található.](images/guide-notes.png)
+
 ## Functions · Funkciók és gyorsgombok
 
 Keresd ki a dekóder leírásából a funkció F-számát. A sorban add meg a nevet és az ikont. A Loco Card oszlopban legfeljebb öt gombot választhatsz. A Momentary nyomva tartásig működik, az On connect csatlakozáskor aktiválja a funkciót. A Test parancsot küld a mozdonyra. A felső nézetválasztóval számot, ikont, feliratot vagy ikont és feliratot jeleníthetsz meg.
 
 ![A Csörgőn az F2 a kürt. Másik dekódernél ellenőrizd a kiosztást.](images/loco-keys.png)
+
+LocoNeten TCP- és soros kapcsolattal is használhatod az F0–F28 funkciókat. Az F9–F28 vezérléséhez a központnak fogadnia kell az OPC_IMM_PACKET parancsot. A Hub együtt küldi az F9–F12, F13–F20 és F21–F28 csoport egyes tagjainak állapotát. Csatlakozás után az első kapcsolás kikapcsolhatja ugyanabban a csoportban a még ismeretlen állapotú funkciókat. Ellenőrizd a mozdonyon is a hatást, mert a gomb állapota önmagában nem igazolja a végrehajtást.
 
 ## Binding · Funkciók hozzárendelése és egyedi nevek
 
@@ -117,3 +131,7 @@ A felső négy érték a teljes állományt összesíti. A Fleet comparison jobb
 Görgess a diagram alá, és keresd meg a mozdonyt a neve és címe alapján. A táblázat négy oszlopa egymás mellett mutatja az aktuális és összesített adatokat. Az alsó Fleet total sor minden felsorolt gépet tartalmaz, az inaktívakat is.
 
 ![A #12 sorában 22,4 üzemóra szerepel. A 62,42 óra a hat mozdony együttes értéke.](images/dlg-numbers.png)
+
+## Kiegészítődekóder · DCC-cím beállítása
+
+DCC-EX, LocoNet és Z21 használatakor nyisd meg a programozóoldal DCC-cím beállítása fülét. Ellenőrizd, hogy az új címen más eszköz nem fog váratlanul átváltani. Állítsd a kiegészítődekódert a saját útmutatója szerint programozási módba, írd be a címet, majd az egyik iránygombbal küldj kapcsolási parancsot a MAIN kimenetre. Ellenőrizd a dekóder visszajelzését. Ez a művelet a kapcsolási cím beállítására szolgál. A mozdony címét a programozóvágányon állítsd be.

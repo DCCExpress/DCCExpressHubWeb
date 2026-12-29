@@ -371,6 +371,46 @@ const sequential = [
       "A szimulációban a C1 jelzését túl korán adtuk meg. Hiába szerepel C1 a tervben, a Hub még nem engedélyezte a belépést. Ilyenkor vészleállítás történhet. Ellenőrizd a vonatok valódi helyét, a váltókat és az érzékelők sorrendjét. Ne kapcsold át kézzel a jelzést a továbbhaladás kikényszerítéséhez.",
       "In the simulation we reported C1 too early. Although C1 is on the plan, entry had not yet been granted. This can trigger an emergency stop. Check actual train positions, turnout settings and the order of detector events. Never toggle a detector to force the run to advance.",
       "In der Simulation wurde C1 zu früh belegt gemeldet. C1 steht zwar im Plan, die Einfahrt war aber noch nicht freigegeben. Das kann einen Nothalt auslösen. Prüfe die tatsächlichen Zugpositionen, die Weichen und die Reihenfolge der Meldungen. Erzwinge die Weiterfahrt nicht durch manuelles Umschalten eines Melders."
+    ],
+    [
+      "Események · Csak visszafelé szóljon a kürt",
+      "Events · Sound the horn only on the return trip",
+      "Ereignisse · Nur auf der Rückfahrt hupen"
+    ],
+    [
+      "A mentett menetet a listás szerkesztőben nyisd meg, akkor is, ha a pályarajzon készítetted. Az Útvonal és várakozások fülön külön sorokkal építsd fel az A1 → B1 → C1 utat. B1 legyen áthaladás, C1 megálló. Kapcsold be az ingamenetet. Ha B1 csak egy hosszabb útvonal része, helyszínként nem választhatod ki.",
+      "Open the saved sequence in the list editor, even if you planned it on the track diagram. Under Route & waits, add separate legs A1 → B1 and B1 → C1. Set B1 to pass through and C1 to stop. Enable Shuttle. B1 must have its own entry to appear as a location.",
+      "Öffne die gespeicherte Fahrt im Listeneditor, auch wenn du sie im Gleisbild geplant hast. Lege A1 → B1 und B1 → C1 als getrennte Abschnitte an. Stelle für B1 die Durchfahrt und für C1 einen Halt ein. Aktiviere den Pendelbetrieb. B1 lässt sich nur mit einem eigenen Eintrag als Ort auswählen."
+    ],
+    [
+      "Áthaladás · A negyedik látogatás",
+      "Passing · Visit 4",
+      "Durchfahrt · Vierter Besuch"
+    ],
+    [
+      "Az Események és műveletek → Áthaladás fülön adj hozzá egy funkcióműveletet. A Helyszín mezőben válaszd a 4. látogatást (B1, visszaút). Válaszd a rövid kürt kötését és egy 500 ms-os impulzust. Mentsd a menetet. A 2. látogatáskor a vonat csendben halad át B1-en. A 4. látogatáskor megállás nélkül kürtöl. Ha módosítod az útvonalat vagy a megállásokat, mentés előtt ellenőrizd újra a helyszíneket.",
+      "Under Events & actions → Passing, add a function action. Set Location to visit 4 (B1, return). Choose the Short horn binding and a 500 ms pulse. Save the sequence. At visit 2 the train passes B1 silently. At visit 4 it sounds the horn without stopping. If you edit the route or change a stop, check the selected locations before saving again.",
+      "Füge unter Ereignisse und Aktionen → Durchfahrt eine Funktionsaktion hinzu. Wähle als Ort den vierten Besuch (B1, Rückfahrt). Wähle die Zuordnung für das kurze Horn und einen Impuls von 500 ms. Speichere die Fahrt. Beim zweiten Besuch fährt der Zug lautlos durch B1, beim vierten hupt er ohne anzuhalten. Prüfe nach Änderungen an Strecke oder Halten vor dem Speichern die gewählten Orte."
+    ],
+    [
+      "Mikor futnak le a műveletek?",
+      "When do actions run?",
+      "Wann laufen die Aktionen ab?"
+    ],
+    [
+      "A Menet indítása a rájárás után egyszer fut le. Megálláskor a Megérkezés eseményt használd. C1-ben például állíts be 10 másodperc várakozást, majd az Indulás előkészítése alatt kapcsold be a motorhangot 15 000 ms utólagos késleltetéssel. A vonat legkorábban 25 másodperc múlva indul, ha az út szabad. A Közvetlenül indulás előtt műveletei tovább növelik ezt az időt. Az Elindult az indulási parancs után fut le.",
+      "Movement started runs once after any approach to the starting block. Use Arrived at stops. For example, set a 10 second wait at C1. Under Prepare departure, switch on the engine sound and add a delay of 15,000 ms after the action. The earliest departure is 25 seconds after arrival if the route is clear. Actions under Just before departure add to this time. Departed runs after the start command.",
+      "Fahrt gestartet wird einmal nach einer eventuellen Anfahrt zum Startblock ausgelöst. Für Halte gibt es Angekommen. Stelle zum Beispiel in C1 eine Wartezeit von 10 Sekunden ein. Schalte unter Abfahrt vorbereiten den Motorsound ein und füge danach 15 000 ms Verzögerung hinzu. Bei freier Strecke fährt der Zug frühestens nach 25 Sekunden ab. Aktionen unter Direkt vor Abfahrt verlängern diese Zeit. Abgefahren folgt auf den Fahrbefehl."
+    ],
+    [
+      "Ismétlés és mozdonycsere",
+      "Repeating a sequence or changing locomotives",
+      "Wiederholung und Lokwechsel"
+    ],
+    [
+      "A Menet befejezése a teljes menet szabályos végén egyszer fut le. Ismétlésnél a körök között nem kapcsolja le a világítást. Stop vagy Abort után ellenőrizd a bekapcsolva maradt funkciókat. A Hub induláskor a kiválasztott mozdonyhoz rendeli a kötéseket. Hiányzó kötésnél figyelmeztet, kihagyja az érintett műveletet és folytatja a menetet. A kötéseket a 13. fejezet, a bemondásokat és az időzítést a 17.23–17.30. pont mutatja be.",
+      "Movement finished runs once at the normal end of the entire movement. With repeat enabled, a lights-off action here leaves the lights on between laps. After Stop or Abort, check which functions remain on. At startup the Hub resolves bindings for the selected locomotive. If a binding is missing, it warns you, skips that action and continues. See chapter 13 for bindings and sections 17.23–17.30 for announcements and timing.",
+      "Fahrt beendet wird einmal am regulären Ende der gesamten Fahrt ausgelöst. Bei Wiederholung bleibt das Licht zwischen den Runden an, wenn du es erst hier ausschaltest. Prüfe nach Stop oder Abort die noch aktiven Funktionen. Beim Start ermittelt der Hub die Funktionszuordnungen der gewählten Lok. Fehlt eine Zuordnung, warnt er, überspringt die betroffene Aktion und setzt die Fahrt fort. Zuordnungen findest du in Kapitel 13, Ansagen und Zeitabläufe in den Abschnitten 17.23–17.30."
     ]
   ],
   [
@@ -724,6 +764,19 @@ const sequential = [
       ],
       704,
       867
-    ]
+    ],
+    null,
+    [
+      "docs/images/guide-events.png",
+      [
+        "A 4. B1 · Return kiválasztásával a rövid kürt csak visszafelé szól 500 ms-ig.",
+        "Choosing 4. B1 · Return sounds the short horn for 500 ms only on the return trip.",
+        "Mit 4. B1 · Return ertönt das kurze Horn nur auf der Rückfahrt für 500 ms."
+      ],
+      1240,
+      202
+    ],
+    null,
+    null
   ]
 ];

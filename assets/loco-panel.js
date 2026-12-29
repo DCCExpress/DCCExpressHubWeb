@@ -254,8 +254,8 @@ const locoPanel = [
         "Csörgő uses cruising step 20 and maximum step 100.",
         "Die Csörgő fährt mit Reisefahrstufe 20 und maximaler Fahrstufe 100."
       ],
-      2124,
-      920
+      2108,
+      820
     ],
     [
       "docs/images/loco-keys.png",

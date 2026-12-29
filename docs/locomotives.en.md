@@ -14,11 +14,25 @@ Name and Select image identify the locomotive in LocoPanel. Enter the decoder’
 
 ![Minimum is the lowest stable step, Medium the intermediate setting, Cruising the step for automatic runs and braking trials, and Maximum the manual limit. All four use DCC steps.](images/loco-profile.png)
 
+Next to Speed profile, CC shows the speed step mode the command station reports for this DCC address. The CV29 badge uses the most recent successful CV29 read saved in this locomotive’s history. Later reads of other CVs leave it unchanged. Opening the editor does not initiate a decoder read.
+
+In the example above, CC: 128 and CV29: 28/128 agree. Bit 1 of CV29 distinguishes 14 steps from 28/128 steps. It cannot tell 28 and 128 apart. A grey question mark means data is unavailable. For example, DCC-EX does not report the step count. The Hub checks for a mismatch only when both values are known.
+
+If you see an orange triangle, hover over the CV29 badge to check the time of the read and the actual CV value. After replacing or reprogramming the decoder, read CV29 again on the Decoder CV tab. If the warning persists, check the speed step mode for this address on the command station.
+
+![The station reports 128 steps. The CV29 value read from the decoder is 4, which indicates 14-step mode.](images/loco-cv29-warning.png)
+
+At the bottom of General, use Notes to record the decoder model, horn key or last service date. The expand icon opens the same text in a larger editor. Done, X and Esc return to the draft. Select Save in the locomotive editor to keep the changes. The notes stay with the locomotive when you change its address.
+
+![Done returns to the locomotive editor. Select Save there to keep these sample notes.](images/guide-notes.png)
+
 ## Functions · Function keys and shortcuts
 
 Find the function number in the decoder manual. Set the name and icon in that row. Pick up to five shortcuts under Loco Card. Momentary operates while held. On connect activates the function when connecting. Test sends a command to the locomotive. The selector at the top displays numbers, icons, text or icons with text.
 
 ![F2 sounds the horn on Csörgő. Check the mapping for each decoder.](images/loco-keys.png)
+
+LocoNet over TCP or serial supports F0–F28. For F9–F28 the station must accept OPC_IMM_PACKET. The Hub sends a whole group at once (F9–F12, F13–F20 or F21–F28). After connecting, the first command in a group can switch off other functions in that group whose state is still unknown. Check the effect on the locomotive. A highlighted button alone cannot confirm that the decoder responded.
 
 ## Binding · Assigning functions and choosing unique names
 
@@ -117,3 +131,7 @@ The four figures at the top cover the whole fleet. In Fleet comparison choose di
 Scroll below the chart and find the locomotive by name and address. The four columns show session and lifetime values side by side. Fleet total includes all listed locomotives, including inactive ones.
 
 ![Row #12 shows 22.4 operating hours. The six locomotives together have 62.42 hours.](images/dlg-numbers.png)
+
+## Accessory decoder · Set DCC address
+
+For DCC-EX, LocoNet or Z21, open Set DCC address on the programming page. Check for other devices that might switch unexpectedly at the new address. Put the accessory decoder into programming mode as described in its manual. Enter the address and press either direction button to send a switching command on MAIN. Check the decoder’s response. This sets an accessory address. Use the programming track to change a locomotive address.

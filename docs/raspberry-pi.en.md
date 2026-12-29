@@ -47,11 +47,30 @@ Open Updates. In the lower Hub updates card, select Check for Hub updates. Hub v
 
 ## 5. Configure the command station
 
-In Hub settings, choose the command station. For DCC-EX TCP, enter the command station’s own address in Host or IP address. The example uses 192.0.2.20 and port 2560. The address 127.0.0.1 only reaches a service on the same host. For USB, select serial mode and the actual device, for example /dev/ttyACM0.
+In Hub settings, choose the command station. For DCC-EX TCP, enter the command station’s own address in Host or IP address. The example uses 192.0.2.20 and port 2560. The address 127.0.0.1 only reaches a service on the same host.
 
 ![Separate DCC-EX TCP and Hub ports](images/manager-config.png)
 
 Leave Hub HTTP port at 5174. For phone or tablet access, leave Local access only off. Select Save. The settings take effect the next time the Hub starts.
+
+For USB, choose DCC-EX Serial or LocoNet Serial. Enter the device path on the Linux host running the Hub in Serial device. Common examples are /dev/ttyACM0 and /dev/ttyUSB0. Skip the serial access steps for network connections.
+
+![DCC-EX uses /dev/ttyACM0 over USB. The browser still connects to the Hub on port 5174.](images/manager-serial.png)
+
+The Linux account running the Hub needs read and write access to the device. Sign in to the Linux host with that account. Replace the example path in the first command with your device path. If the file is missing, check the cable and device name.
+
+```bash
+ls -lL /dev/ttyACM0
+id -nG
+```
+
+In the ls output, the group follows the owner. On Debian and Raspberry Pi OS this is usually dialout. If the group is dialout but id does not list it, add the Hub account. When working from a different administrator account, replace "$(id -un)" with the Hub username. If the device belongs to another group, check your system’s access policy first.
+
+```bash
+sudo usermod -aG dialout "$(id -un)"
+```
+
+For a manual launch, log out completely and sign back in. The Manager service can keep its old permissions after logout. In that case save your work, stop all trains, switch off track power and stop the Hub as in step 9. Reboot the Linux host. After signing in, run id -nG again to verify membership and check the command station connection in the Hub.
 
 ## 6. Start the Hub and set boot behavior
 
@@ -111,3 +130,13 @@ For installation errors, open Linux system → Manager log. If the Hub runs but 
 ```bash
 journalctl --user -u dccexpresshub.service -n 50 --no-pager
 ```
+
+## 13. Shut down the Raspberry Pi from the Hub home page
+
+With Hub Alpha 16 and Manager 1.0.6, supported Raspberry Pi installations can show Shut down Pi. Save your changes and stop all trains. Power OFF + shut down also sends a track power off command to the station. Shut down Pi only leaves track power unchanged, so trains may keep moving. Wait for shutdown to finish before unplugging the Pi. If the button is absent, stop the Hub and use the Linux system card in the Manager.
+
+![Shut down Pi only can leave the track powered.](images/guide-pi.png)
+
+## 14. Manual startup without Manager · Alpha 16
+
+If you extracted the Alpha 16 Linux package yourself, run bash start-hub.sh --config as your regular user in the extracted directory. Choose the station, connection and workspace, then decide whether to install the service. For manual startup use bash start-hub.sh. If the workspace is missing, check the drive first. For a service, use hub status, hub stop, hub start, hub restart or hub config as the same user without sudo. Avoid running a second instance alongside a Manager installation.

@@ -215,3 +215,21 @@ A képen a Hub nem ismeri A1 érzékelőjének állapotát. Az UNKNOWN nem jelen
 A szimulációban a C1 jelzését túl korán adtuk meg. Hiába szerepel C1 a tervben, a Hub még nem engedélyezte a belépést. Ilyenkor vészleállítás történhet. Ellenőrizd a vonatok valódi helyét, a váltókat és az érzékelők sorrendjét. Ne kapcsold át kézzel a jelzést a továbbhaladás kikényszerítéséhez.
 
 ![Az Acknowledge nyugtázza az üzenetet. A vészleállítás feloldása előtt keresd meg az okot.](images/seq-fault.png)
+
+## Események · Csak visszafelé szóljon a kürt
+
+A mentett menetet a listás szerkesztőben nyisd meg, akkor is, ha a pályarajzon készítetted. Az Útvonal és várakozások fülön külön sorokkal építsd fel az A1 → B1 → C1 utat. B1 legyen áthaladás, C1 megálló. Kapcsold be az ingamenetet. Ha B1 csak egy hosszabb útvonal része, helyszínként nem választhatod ki.
+
+## Áthaladás · A negyedik látogatás
+
+Az Események és műveletek → Áthaladás fülön adj hozzá egy funkcióműveletet. A Helyszín mezőben válaszd a 4. látogatást (B1, visszaút). Válaszd a rövid kürt kötését és egy 500 ms-os impulzust. Mentsd a menetet. A 2. látogatáskor a vonat csendben halad át B1-en. A 4. látogatáskor megállás nélkül kürtöl. Ha módosítod az útvonalat vagy a megállásokat, mentés előtt ellenőrizd újra a helyszíneket.
+
+![A 4. B1 · Return kiválasztásával a rövid kürt csak visszafelé szól 500 ms-ig.](images/guide-events.png)
+
+## Mikor futnak le a műveletek?
+
+A Menet indítása a rájárás után egyszer fut le. Megálláskor a Megérkezés eseményt használd. C1-ben például állíts be 10 másodperc várakozást, majd az Indulás előkészítése alatt kapcsold be a motorhangot 15 000 ms utólagos késleltetéssel. A vonat legkorábban 25 másodperc múlva indul, ha az út szabad. A Közvetlenül indulás előtt műveletei tovább növelik ezt az időt. Az Elindult az indulási parancs után fut le.
+
+## Ismétlés és mozdonycsere
+
+A Menet befejezése a teljes menet szabályos végén egyszer fut le. Ismétlésnél a körök között nem kapcsolja le a világítást. Stop vagy Abort után ellenőrizd a bekapcsolva maradt funkciókat. A Hub induláskor a kiválasztott mozdonyhoz rendeli a kötéseket. Hiányzó kötésnél figyelmeztet, kihagyja az érintett műveletet és folytatja a menetet. A kötéseket a 13. fejezet, a bemondásokat és az időzítést a 17.23–17.30. pont mutatja be.

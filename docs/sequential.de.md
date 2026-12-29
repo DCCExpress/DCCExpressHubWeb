@@ -215,3 +215,21 @@ Dem Hub fehlt die Rückmeldung für A1. UNKNOWN bedeutet nicht frei. Prüfe Meld
 In der Simulation wurde C1 zu früh belegt gemeldet. C1 steht zwar im Plan, die Einfahrt war aber noch nicht freigegeben. Das kann einen Nothalt auslösen. Prüfe die tatsächlichen Zugpositionen, die Weichen und die Reihenfolge der Meldungen. Erzwinge die Weiterfahrt nicht durch manuelles Umschalten eines Melders.
 
 ![Acknowledge bestätigt die Meldung. Beseitige die Ursache, bevor du den Nothalt aufhebst.](images/seq-fault.png)
+
+## Ereignisse · Nur auf der Rückfahrt hupen
+
+Öffne die gespeicherte Fahrt im Listeneditor, auch wenn du sie im Gleisbild geplant hast. Lege A1 → B1 und B1 → C1 als getrennte Abschnitte an. Stelle für B1 die Durchfahrt und für C1 einen Halt ein. Aktiviere den Pendelbetrieb. B1 lässt sich nur mit einem eigenen Eintrag als Ort auswählen.
+
+## Durchfahrt · Vierter Besuch
+
+Füge unter Ereignisse und Aktionen → Durchfahrt eine Funktionsaktion hinzu. Wähle als Ort den vierten Besuch (B1, Rückfahrt). Wähle die Zuordnung für das kurze Horn und einen Impuls von 500 ms. Speichere die Fahrt. Beim zweiten Besuch fährt der Zug lautlos durch B1, beim vierten hupt er ohne anzuhalten. Prüfe nach Änderungen an Strecke oder Halten vor dem Speichern die gewählten Orte.
+
+![Mit 4. B1 · Return ertönt das kurze Horn nur auf der Rückfahrt für 500 ms.](images/guide-events.png)
+
+## Wann laufen die Aktionen ab?
+
+Fahrt gestartet wird einmal nach einer eventuellen Anfahrt zum Startblock ausgelöst. Für Halte gibt es Angekommen. Stelle zum Beispiel in C1 eine Wartezeit von 10 Sekunden ein. Schalte unter Abfahrt vorbereiten den Motorsound ein und füge danach 15 000 ms Verzögerung hinzu. Bei freier Strecke fährt der Zug frühestens nach 25 Sekunden ab. Aktionen unter Direkt vor Abfahrt verlängern diese Zeit. Abgefahren folgt auf den Fahrbefehl.
+
+## Wiederholung und Lokwechsel
+
+Fahrt beendet wird einmal am regulären Ende der gesamten Fahrt ausgelöst. Bei Wiederholung bleibt das Licht zwischen den Runden an, wenn du es erst hier ausschaltest. Prüfe nach Stop oder Abort die noch aktiven Funktionen. Beim Start ermittelt der Hub die Funktionszuordnungen der gewählten Lok. Fehlt eine Zuordnung, warnt er, überspringt die betroffene Aktion und setzt die Fahrt fort. Zuordnungen findest du in Kapitel 13, Ansagen und Zeitabläufe in den Abschnitten 17.23–17.30.

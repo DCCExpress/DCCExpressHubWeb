@@ -47,11 +47,30 @@ Az Updates fülön az alsó Hub updates kártyán kattints a Check for Hub updat
 
 ## 5. A parancsközpont beállítása
 
-A Hub settings alatt válaszd ki a parancsközpontot. DCC-EX TCP esetén a Host or IP address mezőbe a parancsközpont saját címét írd. A példában ez 192.0.2.20, a Port értéke 2560. A 127.0.0.1 csak ugyanazon a gépen futó szolgáltatást ér el. USB-s kapcsolatnál válaszd a soros módot és a megfelelő eszközt, például /dev/ttyACM0.
+A Hub settings alatt válaszd ki a parancsközpontot. DCC-EX TCP esetén a Host or IP address mezőbe a parancsközpont saját címét írd. A példában ez 192.0.2.20, a Port értéke 2560. A 127.0.0.1 csak ugyanazon a gépen futó szolgáltatást ér el.
 
 ![DCC-EX TCP és a Hub külön portja](images/manager-config.png)
 
 A Hub HTTP port maradhat 5174. Telefonos vagy tabletes vezérléshez hagyd kikapcsolva a Local access only kapcsolót. Kattints a Save gombra. A beállítások a Hub következő indításakor lépnek életbe.
+
+USB-s kapcsolathoz válaszd a DCC-EX Serial vagy a LocoNet Serial módot. A Serial device mezőbe a Hubot futtató Linux gép eszköznevét írd. Ez lehet például /dev/ttyACM0 vagy /dev/ttyUSB0. Hálózati kapcsolatnál a soros port beállítását kihagyhatod.
+
+![A DCC-EX USB-portja a /dev/ttyACM0. A böngésző továbbra is az 5174-es porton éri el a Hubot.](images/manager-serial.png)
+
+A Hubot futtató Linux-fióknak olvasási és írási jog kell az eszközhöz. Lépj be ezzel a fiókkal a Linux gépre. Az első parancsban cseréld a példa útvonalát a sajátodra. Ha a fájl nem található, ellenőrizd a kábelt és az eszköz nevét.
+
+```bash
+ls -lL /dev/ttyACM0
+id -nG
+```
+
+Az ls kimenetében a tulajdonos után látható az eszköz csoportja. Debian és Raspberry Pi OS alatt ez általában dialout. Ha a csoport dialout, de az id listájából hiányzik, add hozzá a Hub felhasználóját. Ha másik rendszergazdai fiókból dolgozol, a "$(id -un)" helyére a Hubot futtató felhasználó nevét írd. Eltérő eszközcsoportnál előbb ellenőrizd a rendszer hozzáférési szabályait.
+
+```bash
+sudo usermod -aG dialout "$(id -un)"
+```
+
+Kézi indításnál jelentkezz ki teljesen, majd lépj be újra. A Manager szolgáltatása kijelentkezés után is futhat a régi jogosultságokkal. Ilyenkor mentsd a munkádat, állítsd meg a vonatokat, kapcsold ki a sínáramot és állítsd le a Hubot a 9. pont szerint. Indítsd újra a Linux gépet. Belépés után ellenőrizd az id -nG paranccsal a csoporttagságot, majd a Hubban a központ kapcsolatát.
 
 ## 6. Első indítás és automatikus indulás
 
@@ -111,3 +130,13 @@ Telepítési hibánál nyisd meg a Linux system → Manager log naplót. Ha a Hu
 ```bash
 journalctl --user -u dccexpresshub.service -n 50 --no-pager
 ```
+
+## 13. A Raspberry Pi leállítása a Hub kezdőlapjáról
+
+A Hub Alpha 16 és a Manager 1.0.6 használatakor a támogatott Raspberry Pi-n megjelenhet a Pi leállítása gomb. Mentsd a módosításokat és állítsd meg a vonatokat. A Sínáram ki és leállítás a központnak is küld kikapcsolási parancsot. A Csak a Pi leállítása változatlanul hagyja a sínáramot, így a mozdonyok tovább mozoghatnak. A tápot csak a rendszer leállása után húzd ki. Ha nincs gomb, használd a Manager Linux system kártyáját a Hub leállítása után.
+
+![A Csak a Pi leállítása gomb a sínáramot bekapcsolva hagyhatja.](images/guide-pi.png)
+
+## 14. Kézi indítás Manager nélkül · Alpha 16
+
+Ha az Alpha 16 Linux-csomagot kézzel bontottad ki, a csomag könyvtárában saját felhasználóként futtasd a bash start-hub.sh --config parancsot. Válaszd ki a központot, a kapcsolatot és a munkamappát, majd dönts az automatikus indításról. Szolgáltatás nélkül a bash start-hub.sh indítja a Hubot. Hiányzó munkamappánál előbb ellenőrizd, hogy elérhető-e a meghajtó. Szolgáltatásnál ugyanazzal a felhasználóval, sudo nélkül használd a hub status, hub stop, hub start, hub restart és hub config parancsokat. A Managerrel telepített példány mellett ne indíts másodikat.

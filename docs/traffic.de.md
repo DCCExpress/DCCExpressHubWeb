@@ -91,3 +91,57 @@ Nach dem Bestätigen bleibt der Nothalt aktiv. Prüfe, wo Bobó und alle Wagen s
 Nach dem Verbindungsaufbau oder einer erneuten Verbindung fehlen der Verkehrssteuerung eventuell noch die Fahrwegreservierungen des Dispatchers oder die Weichensperren von SwitchMan. Ein Strich (—) kennzeichnet jeden unbekannten Wert. Sobald beide Meldungen vorliegen, verschwindet der Hinweis. Bleibt er sichtbar, prüfe die Verbindung zum Hub.
 
 ![Hier sind beide Werte noch unbekannt. Eine 0 unter Reservations oder Locks bedeutet, dass der jeweilige Dienst keine Reservierungen bzw. Sperren gemeldet hat. Prüfe die Gleisbelegung separat.](images/taskman-awaiting.png)
+
+## Warum erscheint die Lok auch auf einem gesperrten Gleis?
+
+Lok Nr. 5 steht in D1. Wenn du sie bei der gezeigten Stellung von V2 und V3 in Pfeilrichtung von Hand fährst, gelangt sie in den gesperrten Block A1. Die Gleissperrung verhindert eine automatische Reservierung von A1. Im Handbetrieb musst du den Zug selbst anhalten. Prüfe vor der Abfahrt die tatsächliche Weichenstellung und den Fahrweg. Beim Laden kann der Hub die gespeicherte Weichenstellung wieder anzeigen. Für die Vorhersage berücksichtigt er eine Weiche erst nach einer Rückmeldung oder einem erfolgreichen Stellbefehl. Auch ohne Vorschau kann der Fahrweg gesperrt sein.
+
+![Der rote Block D1 zeigt den Standort von Lok Nr. 5. Die rote Schraffur und zwei rote Halttafeln kennzeichnen die Sperrung von A1. Die Lok im gelb gestrichelten Rahmen ist nur eine Vorschau. A1 ist nicht reserviert.](images/turnout-preview.png)
+
+## Gleissperrung · So sperrst du Block A1
+
+Prüfe vor Beginn der Arbeiten an der Anlage, ob der ganze Zug A1 verlassen hat. Klicke im Betriebsmodus auf das Blockrechteck A1 und dann auf das rote Schloss (Gleis sperren). Ist dem Block noch eine Lok zugeordnet oder ist er für eine Fahrt reserviert, warte, bis er frei ist.
+
+![Das rote Schloss findest du im Blockmenü. Auf dem Bild ist A1 noch frei.](images/closure-menu.png)
+
+## Sperrung bestätigen
+
+Du kannst einen Grund wie „Gleisarbeiten“ eintragen oder das Feld leer lassen. Klicke auf Gleis sperren. Der Hub speichert die Sperrung im Arbeitsbereich. Sie bleibt auch nach einem Neustart bestehen. Automatische und halbautomatische Fahrten dürfen den gesperrten Block nicht nutzen. Im Handbetrieb musst du den Zug selbst anhalten.
+
+![Lehnt der Hub die Sperrung ab, prüfe die Reservierungen und die Melderadresse. Bei Belegtmeldung muss der Melder das Gleis als frei melden. Bei Reedkontakten lässt sich aus der Pause zwischen zwei Impulsen nicht ablesen, ob das Gleis frei ist.](images/closure-close.png)
+
+## Was passiert mit einer laufenden Sequenz?
+
+Während der Sequenz A2 → D1 → A1 sperrst du A1, bevor der Block reserviert ist. Der Zug wartet in D1 und die Sequenz bleibt aktiv. Auf der Karte steht „Warten auf Gleisfreigabe · A1“. Soll der Zug nach der Freigabe stehen bleiben, beende die Sequenz vorher mit der quadratischen Stopptaste.
+
+![D1 ist orange markiert und zeigt den aktuellen Standort. Der Zug wartet auf die Freigabe von A1. Du musst die Sequenz nicht neu starten.](images/closure-wait.png)
+
+## Woran erkennst du ein gesperrtes Gleis?
+
+Die rote Schraffur und die roten Halttafeln an beiden Enden kennzeichnen den gesperrten Block. Zeige mit der Maus auf den Block, um den eingetragenen Grund zu lesen. Spricht der Melder am gesperrten Gleis an, zeigt der Hub eine rote Warnung. Prüfe das Gleis und die Standorte der Züge. Die Warnung allein hält den Zug nicht an.
+
+![Klicke im Betriebsmodus erneut auf A1. Das türkisfarbene offene Schloss öffnet den Bestätigungsdialog. Das Gleis bleibt zunächst gesperrt.](images/closure-menu-open.png)
+
+## Gleissperrung aufheben
+
+Beende die Arbeiten, entferne das Werkzeug und prüfe, ob das Gleis frei ist. Kontrolliere den Blocknamen und den Grund der Sperrung. Klicke dann auf Gleissperrung aufheben. Die wartende Sequenz prüft den Fahrweg erneut. Sind alle Bedingungen erfüllt, kann der Zug automatisch weiterfahren.
+
+![Der Zug kann sofort anfahren. Wenn du noch am Gleis arbeitest, klicke auf Abbrechen.](images/closure-reopen.png)
+
+## Zum Block fahren · Warum ist die Position nicht bestätigt?
+
+„Die Position der Lok ist nicht bestätigt.“ Der Hub kennt den zugeordneten Block, aber die Zugverfolgung ist noch unsicher. Deshalb wurde die Fahrt nicht gestartet. LIKELY kann erscheinen, wenn ein Zwischenmelder den Zug erfasst hat, die erwartete Blockmeldung aber noch fehlt. AMBIGUOUS bedeutet, dass mehrere Loks oder Fahrwege für die Meldung infrage kommen.
+
+![Befindet sich der Zug noch zwischen zwei Blöcken, warte seine Ankunft ab. Prüfe vor dem Zurücksetzen die Standorte aller stehenden Züge.](images/tracking-unconfirmed.png)
+
+## Tracking zurücksetzen · Wann und wie?
+
+Halte alle Züge an und prüfe, dass keine Fahrt läuft oder wartet. Öffne Automatisierung → Verfolgung. Vergleiche unter Verfolgte Lokomotiven jede Blockzuordnung mit dem tatsächlichen Standort der Lok und den Rückmeldungen. Korrigiere falsche Zuordnungen zuerst im Gleisbild. Sind alle Zuordnungen richtig, die Position aber weiterhin unsicher, klicke auf die orangefarbene Schaltfläche Tracking zurücksetzen. Sie ist nur bei aktiver Zugverfolgung verfügbar.
+
+![Bei Lok Nr. 5 stehen D1 und LIKELY. Reset tracking oben rechts wirkt sich auf alle Loks aus. Clear daneben löscht nur das Protokoll.](images/tracking-reset.png)
+
+## Was prüfst du nach dem Zurücksetzen?
+
+Der Hub löscht die bisherigen Zustände und Fahrwege aus der Zugverfolgung und baut sie anhand der vorhandenen Blockzuordnungen neu auf. Er ermittelt die Standorte der Loks dabei nicht neu. Prüfe die Anzeigen AKTIV und GRAPH BEREIT, den richtigen Block und das grüne CERTAIN in der Spalte Confidence. Starte Zum Block fahren dann erneut von Hand. Tritt das Problem wieder auf, prüfe das Tracking-Protokoll, die Reihenfolge der Rückmeldungen und die tatsächlichen Weichenstellungen.
+
+![Lok Nr. 5 steht jetzt mit CERTAIN in D1. UNVERIFIED in der Spalte Verification bezieht sich auf die Identifizierung per RailCom. Auch ohne RailCom kann die Zugverfolgung CERTAIN anzeigen.](images/tracking-certain.png)
