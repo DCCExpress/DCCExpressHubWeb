@@ -8,6 +8,10 @@ Choose a locomotive on the left or click New locomotive. The blue outline marks 
 
 ![Roster on the left, seven tabs on the right, Save and Close below.](images/dlg-overview.png)
 
+Drag a card to its new position. On a touchscreen, use the dotted handle on the left. Hold near the top or bottom of the list to scroll. Release inside the blue outline or press Esc to cancel the drag. With a keyboard, focus the handle and use the up and down arrows. Select Save to keep the new order.
+
+![The dashed outline opens a space exactly the size of the M41 card.](images/loco-reorder.png)
+
 ## General · Address, image and speed
 
 Name and Select image identify the locomotive in LocoPanel. Enter the decoder’s actual DCC address under Address. Editing this field changes where the Hub sends commands. Programming the decoder address is a separate operation. Mirror flips the picture locally. Invert DCC command direction swaps forward and reverse commands and the interpretation of direction feedback.

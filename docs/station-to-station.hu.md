@@ -151,3 +151,9 @@ A Menet befejezése fülön állítsd először az Engine sound, majd a Lights f
 ## 8. Ellenőrizd az időzítést és a hangot
 
 Riverside-ban 4 másodperces bemondással legalább 40,5 másodperc telik el az indulásig. A 20 másodperces megálláshoz 15 másodperc motorindítás, 4 másodperc bemondás, 1 másodperc szünet és fél másodperc kürtjel adódik. Ha az út foglalt, a várakozás hosszabb. A Feladatkezelőben nézd meg, mire vár a vonat. A lejátszás gomb helyi előhallgatást ad. Az automatikus hanghoz kattints a pályaablak alsó állapotsorában a hangszóróra azon az eszközön, amelyen a bemondást hallani szeretnéd. A zöld ikon aktív lejátszót jelez. Hagyd nyitva a lapot. Ha nincs aktív lejátszó, a Hub figyelmeztet, kihagyja a hangot, és a beállított utólagos várakozás után folytatja a menetet. Ha a kiválasztott fájl hiányzik, a figyelmeztetésben láthatod a fájl nevét. A Hub a következő lejátszáskor ismét ellenőrzi a fájlt.
+
+## Futó menet beállításainak megtekintése
+
+A menet kártyáján a ceruza helyén megjelenő szem ikonra kattints. Ez várakozás és a menet befejezése közben is működik. A Route & waits fülön ellenőrizheted a két állomás várakozási idejét és az oda- és visszaút VIA-pontjait. Az Events & actions fülön megnézheted az eseményeket. A Read only jelzés mellett nem módosíthatsz és nem menthetsz. A Close csak az ablakot zárja be. Ha szerkeszteni szeretnél, a menet vége után nyisd meg újra a ceruzával.
+
+![A Coast shuttle mindkét állomáson 3 másodperces várakozásra van beállítva. A menet a megtekintés alatt folytatódik.](images/station-view.png)

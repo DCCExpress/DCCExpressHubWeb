@@ -8,6 +8,10 @@ Wähle links eine Lok oder klicke auf New locomotive. Der blaue Rahmen zeigt, we
 
 ![Links die Lokliste, rechts die sieben Reiter, unten Save und Close.](images/dlg-overview.png)
 
+Ziehe die Karte an die gewünschte Stelle. Auf dem Touchscreen verwendest du den gepunkteten Griff links. Am oberen und unteren Listenrand scrollt die Liste automatisch. Lass die Karte im blauen Rahmen los oder brich das Ziehen mit Esc ab. Mit der Tastatur kannst du den Griff fokussieren und die Karte mit den Pfeiltasten nach oben oder unten verschieben. Klicke auf Save, um die Reihenfolge zu speichern.
+
+![Der gestrichelte Rahmen zeigt eine Lücke, die genau so groß ist wie die Karte der M41.](images/loco-reorder.png)
+
 ## General · Adresse, Bild und Geschwindigkeit
 
 Name und Select image kennzeichnen die Lok im LocoPanel. Trage unter Address die tatsächliche DCC-Adresse des Decoders ein. Eine Änderung bestimmt, an welche Adresse der Hub Befehle sendet. Die Decoderadresse wird separat programmiert. Mirror spiegelt das Bild nur lokal. Invert DCC command direction vertauscht Vorwärts und Rückwärts bei Befehlen und Rückmeldungen.

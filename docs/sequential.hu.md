@@ -233,3 +233,9 @@ A Menet indítása a rájárás után egyszer fut le. Megálláskor a Megérkez�
 ## Ismétlés és mozdonycsere
 
 A Menet befejezése a teljes menet szabályos végén egyszer fut le. Ismétlésnél a körök között nem kapcsolja le a világítást. Stop vagy Abort után ellenőrizd a bekapcsolva maradt funkciókat. A Hub induláskor a kiválasztott mozdonyhoz rendeli a kötéseket. Hiányzó kötésnél figyelmeztet, kihagyja az érintett műveletet és folytatja a menetet. A kötéseket a 13. fejezet, a bemondásokat és az időzítést a 17.23–17.30. pont mutatja be.
+
+## Futó szekvencia megtekintése
+
+Kattints a szekvencia kártyáján a szem ikonra. A listás nézetben a Route & waits fülön megnézheted az útvonalakat és a várakozásokat. Az Events & actions fülön válassz eseményt a műveletek sorrendjének és időzítésének ellenőrzéséhez. Ha másik eszközről indítják el a szekvenciát, a már nyitott szerkesztő is csak olvashatóvá válik. A mentéshez a menet vége után zárd be és nyisd meg újra a szerkesztőt.
+
+![A Prepare departure alatt a két egymást követő késleltetés összesen 5 másodperccel növeli az indulás előtti várakozást.](images/sequence-view.png)

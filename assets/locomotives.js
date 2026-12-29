@@ -214,16 +214,41 @@ const locomotivesGuide = [
     ]
   ],
   [
-    [
-      "docs/images/dlg-overview.png",
-      [
-        "Balra a mozdonylista, jobbra a hét fül, alul a Save és a Close gomb.",
-        "Roster on the left, seven tabs on the right, Save and Close below.",
-        "Links die Lokliste, rechts die sieben Reiter, unten Save und Close."
-      ],
-      2880,
-      1576
-    ],
+    {
+      "blocks": [
+        {
+          "image": [
+            "docs/images/dlg-overview.png",
+            [
+              "Balra a mozdonylista, jobbra a hét fül, alul a Save és a Close gomb.",
+              "Roster on the left, seven tabs on the right, Save and Close below.",
+              "Links die Lokliste, rechts die sieben Reiter, unten Save und Close."
+            ],
+            2880,
+            1576
+          ]
+        },
+        {
+          "text": [
+            "Húzd a kártyát a kívánt helyre. Érintőképernyőn a bal oldali pontozott fogantyút fogd meg. A lista szélén a nézet automatikusan görget. Engedd el a kártyát a kék keretben, vagy nyomj Esc-et a húzás megszakításához. Billentyűzettel a fogantyún állva a fel és le nyíllal rendezhetsz. Az új sorrendet a Save gombbal mentsd el.",
+            "Drag a card to its new position. On a touchscreen, use the dotted handle on the left. Hold near the top or bottom of the list to scroll. Release inside the blue outline or press Esc to cancel the drag. With a keyboard, focus the handle and use the up and down arrows. Select Save to keep the new order.",
+            "Ziehe die Karte an die gewünschte Stelle. Auf dem Touchscreen verwendest du den gepunkteten Griff links. Am oberen und unteren Listenrand scrollt die Liste automatisch. Lass die Karte im blauen Rahmen los oder brich das Ziehen mit Esc ab. Mit der Tastatur kannst du den Griff fokussieren und die Karte mit den Pfeiltasten nach oben oder unten verschieben. Klicke auf Save, um die Reihenfolge zu speichern."
+          ]
+        },
+        {
+          "image": [
+            "docs/images/loco-reorder.png",
+            [
+              "A szaggatott keret pontosan akkora helyet nyit az M41 számára, amekkorát a kártyája elfoglal.",
+              "The dashed outline opens a space exactly the size of the M41 card.",
+              "Der gestrichelte Rahmen zeigt eine Lücke, die genau so groß ist wie die Karte der M41."
+            ],
+            321,
+            643
+          ]
+        }
+      ]
+    },
     {
       "blocks": [
         {

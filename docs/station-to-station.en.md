@@ -151,3 +151,9 @@ Under Movement finished set Engine sound to Off, then Lights to Off. Save the ta
 ## 8. Check timing and audio
 
 With a four-second announcement, allow at least 40.5 seconds at Riverside. Add 15 seconds for engine start, 4 for audio, 1 for the pause and 0.5 for the horn to the 20-second stop. A busy route adds more time. Check Why waiting? in TaskMan. The play button gives a local preview. For automatic playback, click the speaker in the status bar at the bottom of the layout on the device you want to use. Green indicates the active player. Keep that tab open. If no player is active, the Hub shows a warning, skips the sound and continues the movement after any configured delay. If the selected file is missing, the warning shows its name. The Hub checks for the file again the next time it should play.
+
+## Inspect a running shuttle
+
+Select the eye icon that replaces the pencil on the task card. It also works while the train is waiting or finishing its run. Open Route & waits to compare station waits and outbound and return VIA points. Open Events & actions to inspect the triggers. Read only means you cannot change or save settings. Close dismisses the window while the shuttle continues. To edit, reopen it with the pencil after the run ends.
+
+![Coast shuttle has a fixed wait of 3 seconds at each station. Viewing the settings leaves the run in progress.](images/station-view.png)

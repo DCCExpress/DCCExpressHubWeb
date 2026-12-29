@@ -411,6 +411,16 @@ const sequential = [
       "A Menet befejezése a teljes menet szabályos végén egyszer fut le. Ismétlésnél a körök között nem kapcsolja le a világítást. Stop vagy Abort után ellenőrizd a bekapcsolva maradt funkciókat. A Hub induláskor a kiválasztott mozdonyhoz rendeli a kötéseket. Hiányzó kötésnél figyelmeztet, kihagyja az érintett műveletet és folytatja a menetet. A kötéseket a 13. fejezet, a bemondásokat és az időzítést a 17.23–17.30. pont mutatja be.",
       "Movement finished runs once at the normal end of the entire movement. With repeat enabled, a lights-off action here leaves the lights on between laps. After Stop or Abort, check which functions remain on. At startup the Hub resolves bindings for the selected locomotive. If a binding is missing, it warns you, skips that action and continues. See chapter 13 for bindings and sections 17.23–17.30 for announcements and timing.",
       "Fahrt beendet wird einmal am regulären Ende der gesamten Fahrt ausgelöst. Bei Wiederholung bleibt das Licht zwischen den Runden an, wenn du es erst hier ausschaltest. Prüfe nach Stop oder Abort die noch aktiven Funktionen. Beim Start ermittelt der Hub die Funktionszuordnungen der gewählten Lok. Fehlt eine Zuordnung, warnt er, überspringt die betroffene Aktion und setzt die Fahrt fort. Zuordnungen findest du in Kapitel 13, Ansagen und Zeitabläufe in den Abschnitten 17.23–17.30."
+    ],
+    [
+      "Futó szekvencia megtekintése",
+      "Inspect a running sequence",
+      "Eine laufende Sequenz ansehen"
+    ],
+    [
+      "Kattints a szekvencia kártyáján a szem ikonra. A listás nézetben a Route & waits fülön megnézheted az útvonalakat és a várakozásokat. Az Events & actions fülön válassz eseményt a műveletek sorrendjének és időzítésének ellenőrzéséhez. Ha másik eszközről indítják el a szekvenciát, a már nyitott szerkesztő is csak olvashatóvá válik. A mentéshez a menet vége után zárd be és nyisd meg újra a szerkesztőt.",
+      "Select the eye icon on the sequence card. In the list editor, open Route & waits to review the route and the wait at each visit. Under Events & actions, select a trigger to check the order and timing of its actions. If someone starts the sequence on another device, an open editor also switches to Read only. After the run ends, close and reopen the editor before making and saving changes.",
+      "Klicke auf das Augensymbol auf der Sequenzkarte. Im Listeneditor zeigt Route & waits die Fahrstraßen und die Wartezeit bei jedem Besuch. Wähle unter Events & actions ein Ereignis aus, um die Reihenfolge und die Dauer der Aktionen zu prüfen. Startet jemand die Sequenz auf einem anderen Gerät, wechselt auch der offene Editor zu Read only. Schließe ihn nach Fahrtende und öffne ihn erneut, um Änderungen vorzunehmen und zu speichern."
     ]
   ],
   [
@@ -777,6 +787,16 @@ const sequential = [
       202
     ],
     null,
-    null
+    null,
+    [
+      "docs/images/sequence-view.png",
+      [
+        "A Prepare departure alatt a két egymást követő késleltetés összesen 5 másodperccel növeli az indulás előtti várakozást.",
+        "Under Prepare departure the two consecutive delays add 5 seconds to the wait before departure.",
+        "Unter Prepare departure verlängern zwei aufeinanderfolgende Verzögerungen die Wartezeit vor der Abfahrt um insgesamt 5 Sekunden."
+      ],
+      1206,
+      730
+    ]
   ]
 ];

@@ -233,3 +233,9 @@ Fahrt gestartet wird einmal nach einer eventuellen Anfahrt zum Startblock ausgel
 ## Wiederholung und Lokwechsel
 
 Fahrt beendet wird einmal am regulären Ende der gesamten Fahrt ausgelöst. Bei Wiederholung bleibt das Licht zwischen den Runden an, wenn du es erst hier ausschaltest. Prüfe nach Stop oder Abort die noch aktiven Funktionen. Beim Start ermittelt der Hub die Funktionszuordnungen der gewählten Lok. Fehlt eine Zuordnung, warnt er, überspringt die betroffene Aktion und setzt die Fahrt fort. Zuordnungen findest du in Kapitel 13, Ansagen und Zeitabläufe in den Abschnitten 17.23–17.30.
+
+## Eine laufende Sequenz ansehen
+
+Klicke auf das Augensymbol auf der Sequenzkarte. Im Listeneditor zeigt Route & waits die Fahrstraßen und die Wartezeit bei jedem Besuch. Wähle unter Events & actions ein Ereignis aus, um die Reihenfolge und die Dauer der Aktionen zu prüfen. Startet jemand die Sequenz auf einem anderen Gerät, wechselt auch der offene Editor zu Read only. Schließe ihn nach Fahrtende und öffne ihn erneut, um Änderungen vorzunehmen und zu speichern.
+
+![Unter Prepare departure verlängern zwei aufeinanderfolgende Verzögerungen die Wartezeit vor der Abfahrt um insgesamt 5 Sekunden.](images/sequence-view.png)

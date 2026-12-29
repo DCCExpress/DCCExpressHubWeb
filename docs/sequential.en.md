@@ -233,3 +233,9 @@ Movement started runs once after any approach to the starting block. Use Arrived
 ## Repeating a sequence or changing locomotives
 
 Movement finished runs once at the normal end of the entire movement. With repeat enabled, a lights-off action here leaves the lights on between laps. After Stop or Abort, check which functions remain on. At startup the Hub resolves bindings for the selected locomotive. If a binding is missing, it warns you, skips that action and continues. See chapter 13 for bindings and sections 17.23–17.30 for announcements and timing.
+
+## Inspect a running sequence
+
+Select the eye icon on the sequence card. In the list editor, open Route & waits to review the route and the wait at each visit. Under Events & actions, select a trigger to check the order and timing of its actions. If someone starts the sequence on another device, an open editor also switches to Read only. After the run ends, close and reopen the editor before making and saving changes.
+
+![Under Prepare departure the two consecutive delays add 5 seconds to the wait before departure.](images/sequence-view.png)

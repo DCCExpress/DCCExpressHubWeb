@@ -151,3 +151,9 @@ Stelle unter Fahrt beendet zuerst Engine sound und dann Lights auf Aus. Speicher
 ## 8. Zeitablauf und Ton prüfen
 
 Bei einer viersekündigen Durchsage dauert der Halt in Riverside mindestens 40,5 Sekunden. Zu 20 Sekunden Halt kommen 15 Sekunden Motorstart, 4 Sekunden Durchsage, 1 Sekunde Pause und eine halbe Sekunde Horn hinzu. Eine belegte Strecke verlängert die Wartezeit. Prüfe den Wartegrund im Taskmanager. Die Wiedergabetaste startet eine lokale Vorschau. Klicke für die automatische Wiedergabe auf dem gewünschten Gerät auf den Lautsprecher unten in der Statusleiste des Gleisplans. Grün kennzeichnet den aktiven Player. Lass den Tab geöffnet. Ist kein Player aktiv, zeigt der Hub eine Warnung an, überspringt den Ton und setzt die Fahrt nach der eingestellten Wartezeit fort. Fehlt die gewählte Datei, zeigt die Warnung ihren Namen an. Beim nächsten Abspielversuch prüft der Hub erneut, ob die Datei vorhanden ist.
+
+## Eine laufende Pendelfahrt ansehen
+
+Klicke auf das Augensymbol, das auf der Aufgabenkarte den Stift ersetzt. Das geht auch beim Warten und während die Fahrt beendet wird. Unter Route & waits kannst du die Wartezeiten beider Bahnhöfe und die VIA-Punkte für Hin- und Rückfahrt vergleichen. Unter Events & actions siehst du die Ereignisse. Bei Read only kannst du nichts ändern oder speichern. Close schließt nur das Fenster. Zum Bearbeiten öffnest du die Einstellungen nach Fahrtende erneut mit dem Stift.
+
+![Für Coast shuttle sind an beiden Bahnhöfen jeweils 3 Sekunden Wartezeit eingestellt. Die Fahrt läuft während der Ansicht weiter.](images/station-view.png)

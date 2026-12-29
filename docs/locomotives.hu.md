@@ -8,6 +8,10 @@ Balra válassz mozdonyt, vagy kattints a New locomotive gombra. A kék keret mut
 
 ![Balra a mozdonylista, jobbra a hét fül, alul a Save és a Close gomb.](images/dlg-overview.png)
 
+Húzd a kártyát a kívánt helyre. Érintőképernyőn a bal oldali pontozott fogantyút fogd meg. A lista szélén a nézet automatikusan görget. Engedd el a kártyát a kék keretben, vagy nyomj Esc-et a húzás megszakításához. Billentyűzettel a fogantyún állva a fel és le nyíllal rendezhetsz. Az új sorrendet a Save gombbal mentsd el.
+
+![A szaggatott keret pontosan akkora helyet nyit az M41 számára, amekkorát a kártyája elfoglal.](images/loco-reorder.png)
+
 ## General · Cím, kép és sebesség
 
 A Name és a Select image alapján azonosítod a mozdonyt a LocoPanelen. Az Address mezőbe a dekóder tényleges DCC-címe kerül. A mező átírásával a Hub más címre küldi a parancsokat, a dekóder címét külön kell programozni. A Mirror csak helyben tükrözi a képet. Az Invert DCC command direction felcseréli az elküldött előre és hátra parancsokat, valamint a visszajelzett irány értelmezését.
