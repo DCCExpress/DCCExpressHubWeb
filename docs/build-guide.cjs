@@ -58,7 +58,7 @@ for (const [slug, variable] of [...additions.map(id => [id, null]), ['loco-panel
     }
     chapter[3].push(texts(i++), texts(i++));
     const multiple = richSteps && pages[0][i + 1] && !pages[0][i].startsWith('## ') && !pages[0][i + 1].startsWith('## ');
-    if (examples || multiple) {
+    if (examples || multiple || slug === 'troubleshooting') {
       const blocks = [];
       while (i < pages[0].length && !pages[0][i].startsWith('## ')) blocks.push(readBlock(i++));
       chapter[4].push({ blocks });
