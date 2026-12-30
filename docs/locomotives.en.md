@@ -94,9 +94,7 @@ Kilometre counter and Operating hours belong to this locomotive. Calibrated maxi
 
 Uncouple all wagons. Leave the saved wagon length and Pull or Push setting in place. The Hub learns how the locomotive stops in both directions at its saved cruising speed. Couple the wagons again once training is complete.
 
-If you see No approved profile after adding a wagon, check the top of the tab before starting a new trial. If Stored braking measurements appears, verify the locomotive name, address and DCC step. Tick the box only if you took those measurements with this same locomotive alone, with the same decoder direction and settings. Click Approve stored measurements. The locomotive stays stopped.
-
-![If you cannot confirm how the measurements were taken, run a new trial. Start trial begins a new session and clears the previous measurements for that DCC step.](images/dlg-solo-restore.png)
+If there is no approved profile for the cruising speed, run a new trial. Start trial clears previous measurements for the selected DCC step. Changing wagons alone does not require a new trial.
 
 You can usually keep the current decoder settings for the first trial. A CV is a numbered decoder setting. CV3 controls acceleration and CV4 controls deceleration.
 

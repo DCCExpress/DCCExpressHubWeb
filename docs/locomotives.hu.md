@@ -94,9 +94,7 @@ A Kilometre counter és az Operating hours az adott gép számlálóértékei. A
 
 Kapcsold le az összes kocsit. A mentett kocsihosszt és a Pull vagy Push beállítást hagyd változatlanul. A Hub mindkét irányban a mozdonyt tanítja be az elmentett utazósebességen. A kocsikat csak a próba lezárása után kapcsold vissza.
 
-Ha kocsi hozzáadása után a No approved profile üzenetet látod, új próba indítása előtt nézd meg a fül tetejét. Ha megjelenik a Mentett fékmérések panel, ellenőrizd a nevet, a címet és a DCC-fokozatot. Csak akkor pipáld ki a megerősítést, ha a mérések ugyanezzel a mozdonnyal, kocsik nélkül, változatlan dekóderiránnyal és beállításokkal készültek. Kattints a Mentett mérések jóváhagyása gombra. A mozdony állva marad.
-
-![A korábbi méréseket az Approve stored measurements gombbal fogadhatod el. Ha a feltételek nem teljesülnek vagy bizonytalan vagy, végezz új próbát. A Start trial új tanítást kezd, és törli az adott DCC-fokozat korábbi méréseit.](images/dlg-solo-restore.png)
+Ha az adott utazósebességhez nincs jóváhagyott fékprofil, végezz új próbát. A Start trial törli a kiválasztott DCC-fokozat korábbi méréseit. Pusztán a kocsik cseréje miatt nem kell újrakezdened a fékpróbát.
 
 Az első próbához általában megtarthatod a dekóder beállításait. A CV a dekóder számozott beállítása. A CV3 a gyorsítást, a CV4 a lassítást szabályozza.
 

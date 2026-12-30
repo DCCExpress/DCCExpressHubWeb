@@ -94,9 +94,7 @@ Kilometre counter und Operating hours gehören zur einzelnen Lok. Calibrated max
 
 Kupple alle Wagen ab. Lass die gespeicherte Wagenlänge und die Einstellung Pull oder Push unverändert. Der Hub ermittelt das Bremsverhalten der Lok in beiden Richtungen bei der gespeicherten Reisegeschwindigkeit. Kupple die Wagen erst nach Abschluss des Versuchs wieder an.
 
-Erscheint nach dem Ankuppeln No approved profile, prüfe vor einem neuen Versuch den oberen Bereich der Registerkarte. Wenn dort Stored braking measurements erscheint, kontrolliere Lokname, Adresse und DCC-Fahrstufe. Setze das Häkchen nur, wenn du diese Werte mit derselben Lok ohne Wagen, bei gleicher Decoder-Fahrtrichtung und unveränderten Einstellungen gemessen hast. Klicke auf Approve stored measurements. Die Lok bleibt stehen.
-
-![Wenn du die Messbedingungen nicht bestätigen kannst, führe einen neuen Versuch durch. Start trial beginnt eine neue Messreihe und löscht die bisherigen Messwerte dieser Fahrstufe.](images/dlg-solo-restore.png)
+Fehlt für die Reisegeschwindigkeit ein freigegebenes Bremsprofil, führe einen neuen Versuch durch. Start trial löscht die bisherigen Messwerte der gewählten DCC-Fahrstufe. Ein Wagenwechsel allein erfordert keinen neuen Bremsversuch.
 
 Für den ersten Versuch kannst du die Decodereinstellungen meist beibehalten. Eine CV ist eine nummerierte Einstellung im Decoder. CV3 steuert die Beschleunigung, CV4 die Verzögerung.
 

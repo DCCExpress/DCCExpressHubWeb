@@ -535,21 +535,9 @@ const locomotivesGuide = [
       "blocks": [
         {
           "text": [
-            "Ha kocsi hozzáadása után a No approved profile üzenetet látod, új próba indítása előtt nézd meg a fül tetejét. Ha megjelenik a Mentett fékmérések panel, ellenőrizd a nevet, a címet és a DCC-fokozatot. Csak akkor pipáld ki a megerősítést, ha a mérések ugyanezzel a mozdonnyal, kocsik nélkül, változatlan dekóderiránnyal és beállításokkal készültek. Kattints a Mentett mérések jóváhagyása gombra. A mozdony állva marad.",
-            "If you see No approved profile after adding a wagon, check the top of the tab before starting a new trial. If Stored braking measurements appears, verify the locomotive name, address and DCC step. Tick the box only if you took those measurements with this same locomotive alone, with the same decoder direction and settings. Click Approve stored measurements. The locomotive stays stopped.",
-            "Erscheint nach dem Ankuppeln No approved profile, prüfe vor einem neuen Versuch den oberen Bereich der Registerkarte. Wenn dort Stored braking measurements erscheint, kontrolliere Lokname, Adresse und DCC-Fahrstufe. Setze das Häkchen nur, wenn du diese Werte mit derselben Lok ohne Wagen, bei gleicher Decoder-Fahrtrichtung und unveränderten Einstellungen gemessen hast. Klicke auf Approve stored measurements. Die Lok bleibt stehen."
-          ]
-        },
-        {
-          "image": [
-            "docs/images/dlg-solo-restore.png",
-            [
-              "A korábbi méréseket az Approve stored measurements gombbal fogadhatod el. Ha a feltételek nem teljesülnek vagy bizonytalan vagy, végezz új próbát. A Start trial új tanítást kezd, és törli az adott DCC-fokozat korábbi méréseit.",
-              "If you cannot confirm how the measurements were taken, run a new trial. Start trial begins a new session and clears the previous measurements for that DCC step.",
-              "Wenn du die Messbedingungen nicht bestätigen kannst, führe einen neuen Versuch durch. Start trial beginnt eine neue Messreihe und löscht die bisherigen Messwerte dieser Fahrstufe."
-            ],
-            1485,
-            281
+            "Ha az adott utazósebességhez nincs jóváhagyott fékprofil, végezz új próbát. A Start trial törli a kiválasztott DCC-fokozat korábbi méréseit. Pusztán a kocsik cseréje miatt nem kell újrakezdened a fékpróbát.",
+            "If there is no approved profile for the cruising speed, run a new trial. Start trial clears previous measurements for the selected DCC step. Changing wagons alone does not require a new trial.",
+            "Fehlt für die Reisegeschwindigkeit ein freigegebenes Bremsprofil, führe einen neuen Versuch durch. Start trial löscht die bisherigen Messwerte der gewählten DCC-Fahrstufe. Ein Wagenwechsel allein erfordert keinen neuen Bremsversuch."
           ]
         },
         {
