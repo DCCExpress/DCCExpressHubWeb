@@ -54,7 +54,7 @@ Löst die Zugspitze den Melder am Anfang eines 400 mm langen Blocks aus und soll
 
 ## CV3 · Erreicht die Lok die Reisegeschwindigkeit?
 
-CV3 (Acceleration) bestimmt, wie schnell die Lok beschleunigt. Bei einem größeren Wert beschleunigt sie sanfter und braucht mehr Zeit und Strecke, um die Reisegeschwindigkeit zu erreichen. Bei einem kleineren Wert erreicht sie diese früher. Wähle für den Bremsversuch eine Anlaufstrecke, auf der die Lok die eingestellte Geschwindigkeit schon vor dem Melder des Zielblocks erreicht.
+CV3 (Acceleration) bestimmt, wie schnell die Lok beschleunigt. Bei einem größeren Wert beschleunigt sie sanfter und braucht mehr Zeit und Strecke, um die Reisegeschwindigkeit zu erreichen. Bei einem kleineren Wert erreicht sie diese früher. Beim Bremsversuch muss die Lok in beiden Richtungen spätestens bei der Freimeldung des Startblocks (OFF) die Reisegeschwindigkeit erreicht haben. Dann beginnt die Geschwindigkeitsmessung. Sie endet mit der Belegtmeldung des Zielblocks (ON).
 
 ## Tipp · Ändere jeweils nur eine Einstellung
 

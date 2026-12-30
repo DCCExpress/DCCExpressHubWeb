@@ -100,7 +100,7 @@ Für den ersten Versuch kannst du die Decodereinstellungen meist beibehalten. Ei
 
 ## CV3 – Reicht die Strecke zum Beschleunigen?
 
-CV3 (Acceleration) bestimmt, wie schnell die Lok beschleunigt. Bei einem größeren Wert braucht sie länger, um die Reisegeschwindigkeit zu erreichen, bei einem kleineren erreicht sie diese früher. Beschleunigt die Lok am Melder des Zielblocks noch, kann die Messung irreführend sein. Wähle zuerst eine längere Anlaufstrecke. Verringere CV3 nur, wenn die Lok auch bei anderen Fahrten schneller beschleunigen soll.
+CV3 (Acceleration) bestimmt, wie schnell die Lok beschleunigt. Je größer der Wert ist, desto mehr Strecke braucht die Lok, um die Reisegeschwindigkeit zu erreichen. Prüfe in beiden Endblöcken, ob die Strecke vom Haltepunkt bis zur Freimeldung des Blocks zum Beschleunigen ausreicht. Wähle bei Platzmangel zuerst einen längeren Startblock. Verringere CV3 nur, wenn die Lok auch bei anderen Fahrten schneller beschleunigen soll.
 
 ## CV4 – Warum rollt die Lok bei Fahrstufe null noch weiter?
 
@@ -114,15 +114,17 @@ Der experimentelle Versuch sendet echte Fahrbefehle ohne Fahrstraßenreservierun
 
 ## Zwei unterschiedliche Strecken
 
+Wichtig! Die Lok muss in beiden Richtungen spätestens bei der Freimeldung des Startblocks (OFF) die Reisegeschwindigkeit erreicht haben und sie bis zur Belegtmeldung des Zielblocks (ON) halten. Beschleunigt sie nach OFF noch, fällt die gemessene Durchschnittsgeschwindigkeit zu niedrig aus. Plane vor der Freimeldung mehr Strecke zum Beschleunigen ein.
+
 Der Hub misst die Geschwindigkeit bei jeder Fahrt neu. Gib unter Travel distance die Strecke zwischen der Freimeldung des Startblocks (OFF) und der Belegtmeldung des Zielblocks (ON) ein. In beiden Richtungen muss OFF zuerst eintreffen. Überlappen sich die Belegungen, wähle eine längere Messstrecke. Der Versuch verwendet keine gespeicherte Geschwindigkeitskalibrierung. Gib nach einem Fahrwegwechsel die Messstrecke für den neuen Fahrweg ein.
 
 ![Der mittlere Pfeil zeigt die 2110 mm lange Messstrecke zwischen den Meldungen. Folge nach dem Halt den äußeren roten Pfeilen. Miss von der gestrichelten Einfahrgrenze bis zum vorausfahrenden Ende der Lok, in A nach links und in C nach rechts. Gib in beiden Richtungen positive Millimeterwerte ein.](images/dlg-geometry.png)
 
 ## Warum ist Start trial gesperrt?
 
-Die Lok muss mit dem gewünschten Abstand vor der Lokspitze in beide Endblöcke passen. Im Bild benötigen die 200 mm lange Lok und 220 mm Abstand zusammen 420 mm. Beide Blöcke sind nur 400 mm lang. Im weiteren Beispiel wählen wir 20 mm Abstand. Der Zielpunkt liegt damit 380 mm hinter der Einfahrgrenze. Die Lok muss vor der Einfahrt die Reisegeschwindigkeit erreichen.
+Die Lok muss mit dem gewünschten Abstand vor der Lokspitze in beide Endblöcke passen. Im Bild benötigen die 200 mm lange Lok und 220 mm Abstand zusammen 420 mm. Beide Blöcke sind nur 400 mm lang. Im weiteren Beispiel wählen wir 20 mm Abstand. Der Zielpunkt liegt damit 380 mm hinter der Einfahrgrenze. Der orangefarbene Hinweis allein verhindert den Start des Bremsversuchs nicht.
 
-![Prüfe alle Warnungen. Setze das Häkchen erst, wenn alle Wagen abgekuppelt sind und die Teststrecke isoliert ist.](images/dlg-trial.png)
+![Der Hinweis unter Travel distance erinnert daran, dass die Lok bei der Freimeldung (OFF) bereits mit Reisegeschwindigkeit fahren muss. Prüfe alle Warnungen. Setze das Häkchen erst, wenn alle Wagen abgekuppelt sind und die Teststrecke isoliert ist.](images/dlg-trial.png)
 
 ## Basismessung, Feinabstimmung und Freigabe
 

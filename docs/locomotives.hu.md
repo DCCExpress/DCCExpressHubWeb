@@ -100,7 +100,7 @@ Az első próbához általában megtarthatod a dekóder beállításait. A CV a 
 
 ## CV3 – Elég hosszú a gyorsításhoz a pálya?
 
-A CV3 (Acceleration) a gyorsítást szabályozza. Nagyobb értéknél a mozdony lassabban éri el a beállított utazósebességet, kisebbnél hamarabb. Ha a célblokk érzékelőjénél még gyorsul, a mérés félrevezető lehet. Először válassz hosszabb utat a gyorsításhoz. A CV3-at akkor csökkentsd, ha azt szeretnéd, hogy a mozdony a többi menetben is gyorsabban érje el az utazósebességet.
+A CV3 (Acceleration) a gyorsítást szabályozza. Nagyobb értéknél a mozdony hosszabb úton éri el az utazósebességét. Ellenőrizd mindkét végblokkban, hogy a megállási ponttól a blokk felszabadulásáig van-e elég hely a gyorsításhoz. Ha kevés a hely, először próbálj hosszabb induló blokkot választani. A CV3-at csak akkor csökkentsd, ha azt szeretnéd, hogy a mozdony a többi menetben is hamarabb érje el az utazósebességét.
 
 ## CV4 – Miért gurul még a mozdony a nullparancs után?
 
@@ -114,15 +114,17 @@ A kísérleti próba valódi sebességparancsokat küld, és nem foglal útvonal
 
 ## Két különböző távolság
 
+Fontos! A mozdony mindkét irányban érje el az utazósebességét, mire az induló blokk felszabadul (OFF), és tartsa ezt a sebességet a célblokk foglalttá válásáig (ON). Ha az OFF jel után még gyorsul, a mért átlagsebesség túl alacsony lesz. A gyorsításhoz az OFF jel előtt kell több helyet hagyni.
+
 A Hub minden menetben újra méri a sebességet. A Travel distance mezőbe az induló blokk felszabadulása (OFF) és a célblokk foglalttá válása (ON) között megtett utat írd. Mindkét irányban az OFF jelnek kell előbb érkeznie. Ha a két foglaltság átfed, válassz hosszabb mérési szakaszt. A próba nem használ mentett sebességkalibrációt. Útvonalváltáskor add meg az új útvonalhoz tartozó mérési utat.
 
 ![A középső nyíl a 2110 mm-es mérési utat szemlélteti. Megálláskor a szélső piros nyilakat kövesd. A szaggatott belépési határtól a mozdony menetirány szerinti elejéig mérj, A-ban balra, C-ben jobbra. Mindkét érték pozitív, milliméterben.](images/dlg-geometry.png)
 
 ## Miért szürke a Start trial?
 
-A mozdony és az előtte kért szabad hely együtt férjen el mindkét végblokkban. A képen 200 mm-es mozdonyhoz 220 mm-t kértünk, ami összesen 420 mm. A blokkok csak 400 mm hosszúak. A példát 20 mm-es ráhagyással folytatjuk, így a cél a belépéstől 380 mm. A mozdony a belépés előtt érje el az utazósebességét.
+A mozdony és az előtte kért szabad hely együtt férjen el mindkét végblokkban. A képen 200 mm-es mozdonyhoz 220 mm-t kértünk, ami összesen 420 mm. A blokkok csak 400 mm hosszúak. A példát 20 mm-es ráhagyással folytatjuk, így a cél a belépéstől 380 mm. A narancssárga emlékeztető önmagában nem tiltja le a fékpróba indítását.
 
-![Ellenőrizd a figyelmeztetés minden sorát. A jelölőnégyzetet csak a kocsik lekapcsolása és a tesztpálya elkülönítése után pipáld ki.](images/dlg-trial.png)
+![A mérési távolság alatt látható figyelmeztetés arra emlékeztet, hogy az OFF jel érkezésekor a mozdony már utazósebességgel haladjon. Ellenőrizd a figyelmeztetés minden sorát. A jelölőnégyzetet csak a kocsik lekapcsolása és a tesztpálya elkülönítése után pipáld ki.](images/dlg-trial.png)
 
 ## Alapmérés, finomhangolás és jóváhagyás
 
