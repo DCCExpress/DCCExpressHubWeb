@@ -1,7 +1,7 @@
 // Compile the illustrated Markdown chapter for offline use in guide.html.
 const fs = require('node:fs');
 process.chdir(__dirname);
-const additions = ["start", "demo", "workshop", "elements", "orientation", "feedback", "blocks", "stopping", "traffic", "station-to-station", "signals", "timetable", "games", "raspberry-pi"];
+const additions = ["start", "demo", "workshop", "elements", "orientation", "feedback", "blocks", "stopping", "traffic", "station-to-station", "signals", "timetable", "games", "raspberry-pi", "troubleshooting"];
 const handbook = {};
 const content = require('node:crypto').createHash('sha256');
 content.update(fs.readFileSync('../assets/orientation.js', 'utf8').replace(/\r\n/g, '\n'));
@@ -36,7 +36,7 @@ for (const [slug, variable] of [...additions.map(id => [id, null]), ['loco-panel
   }
   // A step can interleave paragraphs, commands and multiple screenshots.
   const examples = pages.some(page => page.some(p => p.startsWith('```')));
-  const richSteps = examples || slug === 'locomotives' || slug === 'elements';
+  const richSteps = examples || slug === 'locomotives' || slug === 'elements' || slug === 'troubleshooting';
   if (richSteps) {
     const structure = page => page.map(p => p.match(/^(##? |!\[|`{3})/)?.[0] || 'text').join(',');
     if (pages.some(page => structure(page) !== structure(pages[0]))) throw Error(slug + ': translation structure mismatch');

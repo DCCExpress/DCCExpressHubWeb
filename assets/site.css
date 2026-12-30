@@ -127,7 +127,7 @@ body:has(#viewer[open]) {overflow:hidden}
 
 /* Installation steps and copyable examples */
 #raspberry-pi .subsection {overflow-wrap:anywhere}
-#raspberry-pi .subsection p + p {margin-top:1em}
+:is(#raspberry-pi, #troubleshooting) .subsection p + p {margin-top:1em}
 .guide-command {margin:16px 0;background:#101b28;color:#f0f6ff;border:1px solid #394d60;border-radius:12px}
 .guide-command > div {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 8px 16px;background:#1c3043;color:#cae8ff;font-size:.88rem;font-weight:600;border-radius:11px 11px 0 0}
 .guide-command button {background:#254965;color:#fff;border:1px solid #6287a5;border-radius:7px;min-width:6em;padding:6px 10px;font:inherit;cursor:pointer}
