@@ -2,8 +2,8 @@
 
 Ändere bei der Fehlersuche jeweils nur eine Sache und wiederhole dann den Test.
 
-## Ein leeres Nachbargleis wird als belegt gemeldet
+## Unerwarteter Nothalt (E-STOP) durch eine kurze Belegtmeldung
 
-Achte beim Anlagenbau darauf, dass die Leitungen von den Belegtmeldern zu den Gleisen nicht über längere Strecken dicht nebeneinander verlaufen. Durch Übersprechen zwischen den Leitungen kann der Hub ein leeres Gleis als belegt anzeigen.
+Im Automatikbetrieb kann schon eine kurze Fehlmeldung von einem freien Gleis einen Nothalt auslösen. Bis du auf das Gleisbild schaust, kann die Belegtmeldung bereits verschwunden sein. Öffne vor einer manuellen Probefahrt Debug → Protocol Monitor. Achte beim betroffenen Melder auf den Eintrag OCCUPIED, kurz darauf gefolgt von FREE.
 
-Schalte in diesem Fall das Gleis und das Rückmeldemodul spannungsfrei. Verlege die betroffenen Leitungen mit mehr Abstand zueinander. Schalte die Spannung wieder ein und prüfe bei einer manuellen Fahrt, ob nur das befahrene Gleis als belegt angezeigt wird.
+Eine mögliche Ursache ist Übersprechen zwischen den Leitungen. Verlege die Leitungen von den Belegtmeldern zu den Gleisen nicht über längere Strecken dicht nebeneinander. Schalte Gleis und Rückmeldemodul vor dem Umverlegen spannungsfrei.

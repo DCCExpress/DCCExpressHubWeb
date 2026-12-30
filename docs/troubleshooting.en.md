@@ -2,8 +2,8 @@
 
 When troubleshooting, change one thing at a time and repeat the test.
 
-## An empty adjacent track shows as occupied
+## Unexpected emergency stop (E-STOP) after a brief occupancy signal
 
-When wiring the layout, avoid running the wires from the occupancy detectors to the rails close together in parallel over long distances. Crosstalk between the wires can cause the Hub to show an empty track as occupied.
+During automatic operation, even a brief false occupancy signal from an empty track can trigger an emergency stop. The indication may be gone by the time you look at the track plan. Open Debug → Protocol Monitor before a manual test. Look for an OCCUPIED entry followed shortly by FREE for the same sensor.
 
-If this happens, disconnect power to the track and feedback module, then move the affected wires farther apart. Restore power and drive the train manually to check that only the track it uses shows as occupied.
+Crosstalk between wires is one possible cause. Avoid running wires from the occupancy detectors to the rails close together for long stretches. Disconnect power to the track and feedback module before rerouting the wires.
