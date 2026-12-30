@@ -98,9 +98,9 @@ const locomotivesGuide = [
       "CV3 – Reicht die Strecke zum Beschleunigen?"
     ],
     [
-      "A CV3 (Acceleration) a gyorsítást szabályozza. Nagyobb értéknél a mozdony lassabban éri el a beállított utazósebességet, kisebbnél hamarabb. Ha a célblokk érzékelőjénél még gyorsul, a mérés félrevezető lehet. Először válassz hosszabb utat a gyorsításhoz. A CV3-at akkor csökkentsd, ha azt szeretnéd, hogy a mozdony a többi menetben is gyorsabban érje el az utazósebességet.",
-      "CV3 (Acceleration) controls how quickly the locomotive gains speed. A higher value means it takes longer to reach cruising speed. A lower value means it gets there sooner. If the locomotive is still accelerating at the target block detector, the measurement can be misleading. Try a longer approach first. Reduce CV3 only if you also want the locomotive to accelerate faster on other runs.",
-      "CV3 (Acceleration) bestimmt, wie schnell die Lok beschleunigt. Bei einem größeren Wert braucht sie länger, um die Reisegeschwindigkeit zu erreichen, bei einem kleineren erreicht sie diese früher. Beschleunigt die Lok am Melder des Zielblocks noch, kann die Messung irreführend sein. Wähle zuerst eine längere Anlaufstrecke. Verringere CV3 nur, wenn die Lok auch bei anderen Fahrten schneller beschleunigen soll."
+      "A CV3 (Acceleration) a gyorsítást szabályozza. Nagyobb értéknél a mozdony hosszabb úton éri el az utazósebességét. Ellenőrizd mindkét végblokkban, hogy a megállási ponttól a blokk felszabadulásáig van-e elég hely a gyorsításhoz. Ha kevés a hely, először próbálj hosszabb induló blokkot választani. A CV3-at csak akkor csökkentsd, ha azt szeretnéd, hogy a mozdony a többi menetben is hamarabb érje el az utazósebességét.",
+      "CV3 (Acceleration) controls how quickly the locomotive gains speed. A higher value means it needs more track to reach cruising speed. In both end blocks, check that the locomotive has enough room to accelerate from its stopping point before the block clears. If space is tight, try a longer starting block first. Reduce CV3 only if you also want faster acceleration on other runs.",
+      "CV3 (Acceleration) bestimmt, wie schnell die Lok beschleunigt. Je größer der Wert ist, desto mehr Strecke braucht die Lok, um die Reisegeschwindigkeit zu erreichen. Prüfe in beiden Endblöcken, ob die Strecke vom Haltepunkt bis zur Freimeldung des Blocks zum Beschleunigen ausreicht. Wähle bei Platzmangel zuerst einen längeren Startblock. Verringere CV3 nur, wenn die Lok auch bei anderen Fahrten schneller beschleunigen soll."
     ],
     [
       "CV4 – Miért gurul még a mozdony a nullparancs után?",
@@ -128,9 +128,9 @@ const locomotivesGuide = [
       "Zwei unterschiedliche Strecken"
     ],
     [
-      "A Hub minden menetben újra méri a sebességet. A Travel distance mezőbe az induló blokk felszabadulása (OFF) és a célblokk foglalttá válása (ON) között megtett utat írd. Mindkét irányban az OFF jelnek kell előbb érkeznie. Ha a két foglaltság átfed, válassz hosszabb mérési szakaszt. A próba nem használ mentett sebességkalibrációt. Útvonalváltáskor add meg az új útvonalhoz tartozó mérési utat.",
-      "The Hub measures speed on every pass. Enter the distance travelled from the moment the starting block clears (OFF) until the destination becomes occupied (ON) in Travel distance. OFF must come first in both directions. If the two occupancy signals overlap, choose a longer approach. The trial does not use a saved speed calibration. When you change routes, enter the distance for the new route.",
-      "Der Hub misst die Geschwindigkeit bei jeder Fahrt neu. Gib unter Travel distance die Strecke zwischen der Freimeldung des Startblocks (OFF) und der Belegtmeldung des Zielblocks (ON) ein. In beiden Richtungen muss OFF zuerst eintreffen. Überlappen sich die Belegungen, wähle eine längere Messstrecke. Der Versuch verwendet keine gespeicherte Geschwindigkeitskalibrierung. Gib nach einem Fahrwegwechsel die Messstrecke für den neuen Fahrweg ein."
+      "Fontos! A mozdony mindkét irányban érje el az utazósebességét, mire az induló blokk felszabadul (OFF), és tartsa ezt a sebességet a célblokk foglalttá válásáig (ON). Ha az OFF jel után még gyorsul, a mért átlagsebesség túl alacsony lesz. A gyorsításhoz az OFF jel előtt kell több helyet hagyni.",
+      "Important! In both directions, the locomotive must reach cruising speed by the time the starting block clears (OFF) and maintain it until the destination block becomes occupied (ON). If it is still accelerating after OFF, the measured average speed will be too low. Allow more room for acceleration before OFF.",
+      "Wichtig! Die Lok muss in beiden Richtungen spätestens bei der Freimeldung des Startblocks (OFF) die Reisegeschwindigkeit erreicht haben und sie bis zur Belegtmeldung des Zielblocks (ON) halten. Beschleunigt sie nach OFF noch, fällt die gemessene Durchschnittsgeschwindigkeit zu niedrig aus. Plane vor der Freimeldung mehr Strecke zum Beschleunigen ein."
     ],
     [
       "Miért szürke a Start trial?",
@@ -138,9 +138,9 @@ const locomotivesGuide = [
       "Warum ist Start trial gesperrt?"
     ],
     [
-      "A mozdony és az előtte kért szabad hely együtt férjen el mindkét végblokkban. A képen 200 mm-es mozdonyhoz 220 mm-t kértünk, ami összesen 420 mm. A blokkok csak 400 mm hosszúak. A példát 20 mm-es ráhagyással folytatjuk, így a cél a belépéstől 380 mm. A mozdony a belépés előtt érje el az utazósebességét.",
-      "Both end blocks must accommodate the locomotive and the desired clearance ahead of it. Here a 200 mm locomotive plus 220 mm of clearance requires 420 mm, but each block is only 400 mm long. For the rest of the example we set the clearance to 20 mm, giving a target 380 mm from entry. Allow enough track to reach cruising speed before entry.",
-      "Die Lok muss mit dem gewünschten Abstand vor der Lokspitze in beide Endblöcke passen. Im Bild benötigen die 200 mm lange Lok und 220 mm Abstand zusammen 420 mm. Beide Blöcke sind nur 400 mm lang. Im weiteren Beispiel wählen wir 20 mm Abstand. Der Zielpunkt liegt damit 380 mm hinter der Einfahrgrenze. Die Lok muss vor der Einfahrt die Reisegeschwindigkeit erreichen."
+      "A mozdony és az előtte kért szabad hely együtt férjen el mindkét végblokkban. A képen 200 mm-es mozdonyhoz 220 mm-t kértünk, ami összesen 420 mm. A blokkok csak 400 mm hosszúak. A példát 20 mm-es ráhagyással folytatjuk, így a cél a belépéstől 380 mm. A narancssárga emlékeztető önmagában nem tiltja le a fékpróba indítását.",
+      "Both end blocks must accommodate the locomotive and the desired clearance ahead of it. Here a 200 mm locomotive plus 220 mm of clearance requires 420 mm, but each block is only 400 mm long. For the rest of the example we set the clearance to 20 mm, giving a target 380 mm from entry. The orange reminder by itself does not prevent you from starting the trial.",
+      "Die Lok muss mit dem gewünschten Abstand vor der Lokspitze in beide Endblöcke passen. Im Bild benötigen die 200 mm lange Lok und 220 mm Abstand zusammen 420 mm. Beide Blöcke sind nur 400 mm lang. Im weiteren Beispiel wählen wir 20 mm Abstand. Der Zielpunkt liegt damit 380 mm hinter der Einfahrgrenze. Der orangefarbene Hinweis allein verhindert den Start des Bremsversuchs nicht."
     ],
     [
       "Alapmérés, finomhangolás és jóváhagyás",
@@ -561,25 +561,38 @@ const locomotivesGuide = [
       2400,
       1520
     ],
-    [
-      "docs/images/dlg-geometry.png",
-      [
-        "A középső nyíl a 2110 mm-es mérési utat szemlélteti. Megálláskor a szélső piros nyilakat kövesd. A szaggatott belépési határtól a mozdony menetirány szerinti elejéig mérj, A-ban balra, C-ben jobbra. Mindkét érték pozitív, milliméterben.",
-        "The middle arrow represents the 2110 mm of travel between sensor events. After stopping, follow the outer red arrows. Measure from the dashed entry boundary to the leading end of the locomotive, leftwards in A and rightwards in C. Enter positive millimetres in both directions.",
-        "Der mittlere Pfeil zeigt die 2110 mm lange Messstrecke zwischen den Meldungen. Folge nach dem Halt den äußeren roten Pfeilen. Miss von der gestrichelten Einfahrgrenze bis zum vorausfahrenden Ende der Lok, in A nach links und in C nach rechts. Gib in beiden Richtungen positive Millimeterwerte ein."
-      ],
-      1434,
-      522
-    ],
+    {
+      "blocks": [
+        {
+          "text": [
+            "A Hub minden menetben újra méri a sebességet. A Travel distance mezőbe az induló blokk felszabadulása (OFF) és a célblokk foglalttá válása (ON) között megtett utat írd. Mindkét irányban az OFF jelnek kell előbb érkeznie. Ha a két foglaltság átfed, válassz hosszabb mérési szakaszt. A próba nem használ mentett sebességkalibrációt. Útvonalváltáskor add meg az új útvonalhoz tartozó mérési utat.",
+            "The Hub measures speed on every pass. Enter the distance travelled from the moment the starting block clears (OFF) until the destination becomes occupied (ON) in Travel distance. OFF must come first in both directions. If the two occupancy signals overlap, choose a longer measuring section. The trial does not use a saved speed calibration. When you change routes, enter the distance for the new route.",
+            "Der Hub misst die Geschwindigkeit bei jeder Fahrt neu. Gib unter Travel distance die Strecke zwischen der Freimeldung des Startblocks (OFF) und der Belegtmeldung des Zielblocks (ON) ein. In beiden Richtungen muss OFF zuerst eintreffen. Überlappen sich die Belegungen, wähle eine längere Messstrecke. Der Versuch verwendet keine gespeicherte Geschwindigkeitskalibrierung. Gib nach einem Fahrwegwechsel die Messstrecke für den neuen Fahrweg ein."
+          ]
+        },
+        {
+          "image": [
+            "docs/images/dlg-geometry.png",
+            [
+              "A középső nyíl a 2110 mm-es mérési utat szemlélteti. Megálláskor a szélső piros nyilakat kövesd. A szaggatott belépési határtól a mozdony menetirány szerinti elejéig mérj, A-ban balra, C-ben jobbra. Mindkét érték pozitív, milliméterben.",
+              "The middle arrow represents the 2110 mm of travel between sensor events. After stopping, follow the outer red arrows. Measure from the dashed entry boundary to the leading end of the locomotive, leftwards in A and rightwards in C. Enter positive millimetres in both directions.",
+              "Der mittlere Pfeil zeigt die 2110 mm lange Messstrecke zwischen den Meldungen. Folge nach dem Halt den äußeren roten Pfeilen. Miss von der gestrichelten Einfahrgrenze bis zum vorausfahrenden Ende der Lok, in A nach links und in C nach rechts. Gib in beiden Richtungen positive Millimeterwerte ein."
+            ],
+            1434,
+            522
+          ]
+        }
+      ]
+    },
     [
       "docs/images/dlg-trial.png",
       [
-        "Ellenőrizd a figyelmeztetés minden sorát. A jelölőnégyzetet csak a kocsik lekapcsolása és a tesztpálya elkülönítése után pipáld ki.",
-        "Check each warning. Tick the confirmation box only after uncoupling all wagons and isolating the test track.",
-        "Prüfe alle Warnungen. Setze das Häkchen erst, wenn alle Wagen abgekuppelt sind und die Teststrecke isoliert ist."
+        "A mérési távolság alatt látható figyelmeztetés arra emlékeztet, hogy az OFF jel érkezésekor a mozdony már utazósebességgel haladjon. Ellenőrizd a figyelmeztetés minden sorát. A jelölőnégyzetet csak a kocsik lekapcsolása és a tesztpálya elkülönítése után pipáld ki.",
+        "The warning below Travel distance reminds you to reach cruising speed by the OFF signal. Check each warning. Tick the confirmation box only after uncoupling all wagons and isolating the test track.",
+        "Der Hinweis unter Travel distance erinnert daran, dass die Lok bei der Freimeldung (OFF) bereits mit Reisegeschwindigkeit fahren muss. Prüfe alle Warnungen. Setze das Häkchen erst, wenn alle Wagen abgekuppelt sind und die Teststrecke isoliert ist."
       ],
       1485,
-      836
+      1003
     ],
     {
       "blocks": [

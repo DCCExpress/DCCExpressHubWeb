@@ -54,7 +54,7 @@ If the train front triggers the detector at the entrance to a 400 mm block and y
 
 ## CV3 · Does the locomotive reach cruising speed?
 
-CV3 (Acceleration) controls how quickly the locomotive gains speed. A higher value means gentler acceleration, so the locomotive needs more time and track to reach cruising speed. A lower value lets it reach that speed sooner. Choose an approach long enough for the locomotive to reach the configured speed before it triggers the target block detector.
+CV3 (Acceleration) controls how quickly the locomotive gains speed. A higher value means gentler acceleration, so the locomotive needs more time and track to reach cruising speed. A lower value lets it reach that speed sooner. For a braking trial, the locomotive must reach cruising speed in both directions by the time the starting block clears (OFF). Speed measurement begins then and ends when the destination block becomes occupied (ON).
 
 ## Tip · Change one setting at a time
 

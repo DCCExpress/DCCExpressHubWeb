@@ -282,7 +282,7 @@ function addSignalLinks(lang) {
   section.querySelector('.subsection').before(links);
 }
 
-const guideVersion = 'v0.1.0-alpha.16';
+const guideVersion = 'v0.1.0-alpha.17';
 
 // Compare once per page load so changing language keeps the notice visible.
 function checkGuideUpdate() {

@@ -100,7 +100,7 @@ You can usually keep the current decoder settings for the first trial. A CV is a
 
 ## CV3 – Is there enough track to accelerate?
 
-CV3 (Acceleration) controls how quickly the locomotive gains speed. A higher value means it takes longer to reach cruising speed. A lower value means it gets there sooner. If the locomotive is still accelerating at the target block detector, the measurement can be misleading. Try a longer approach first. Reduce CV3 only if you also want the locomotive to accelerate faster on other runs.
+CV3 (Acceleration) controls how quickly the locomotive gains speed. A higher value means it needs more track to reach cruising speed. In both end blocks, check that the locomotive has enough room to accelerate from its stopping point before the block clears. If space is tight, try a longer starting block first. Reduce CV3 only if you also want faster acceleration on other runs.
 
 ## CV4 – Why does the locomotive keep rolling after the zero-speed command?
 
@@ -114,15 +114,17 @@ This experimental trial sends real speed commands without reserving a route. Use
 
 ## Two different distances
 
-The Hub measures speed on every pass. Enter the distance travelled from the moment the starting block clears (OFF) until the destination becomes occupied (ON) in Travel distance. OFF must come first in both directions. If the two occupancy signals overlap, choose a longer approach. The trial does not use a saved speed calibration. When you change routes, enter the distance for the new route.
+Important! In both directions, the locomotive must reach cruising speed by the time the starting block clears (OFF) and maintain it until the destination block becomes occupied (ON). If it is still accelerating after OFF, the measured average speed will be too low. Allow more room for acceleration before OFF.
+
+The Hub measures speed on every pass. Enter the distance travelled from the moment the starting block clears (OFF) until the destination becomes occupied (ON) in Travel distance. OFF must come first in both directions. If the two occupancy signals overlap, choose a longer measuring section. The trial does not use a saved speed calibration. When you change routes, enter the distance for the new route.
 
 ![The middle arrow represents the 2110 mm of travel between sensor events. After stopping, follow the outer red arrows. Measure from the dashed entry boundary to the leading end of the locomotive, leftwards in A and rightwards in C. Enter positive millimetres in both directions.](images/dlg-geometry.png)
 
 ## Why is Start trial disabled?
 
-Both end blocks must accommodate the locomotive and the desired clearance ahead of it. Here a 200 mm locomotive plus 220 mm of clearance requires 420 mm, but each block is only 400 mm long. For the rest of the example we set the clearance to 20 mm, giving a target 380 mm from entry. Allow enough track to reach cruising speed before entry.
+Both end blocks must accommodate the locomotive and the desired clearance ahead of it. Here a 200 mm locomotive plus 220 mm of clearance requires 420 mm, but each block is only 400 mm long. For the rest of the example we set the clearance to 20 mm, giving a target 380 mm from entry. The orange reminder by itself does not prevent you from starting the trial.
 
-![Check each warning. Tick the confirmation box only after uncoupling all wagons and isolating the test track.](images/dlg-trial.png)
+![The warning below Travel distance reminds you to reach cruising speed by the OFF signal. Check each warning. Tick the confirmation box only after uncoupling all wagons and isolating the test track.](images/dlg-trial.png)
 
 ## Baselines, fine-tuning and approval
 

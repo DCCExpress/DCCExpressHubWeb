@@ -54,7 +54,7 @@ Ha a vonat eleje a 400 mm-es blokk elején kapcsolja be az érzékelőt, és a k
 
 ## CV3 · Eléri a mozdony az utazósebességet?
 
-A CV3 (Acceleration) a gyorsítást szabályozza. Nagyobb értéknél a mozdony lassabban gyorsul, így több idő és hosszabb pályaszakasz kell az utazósebesség eléréséhez. Kisebb értéknél hamarabb éri el. A fékpróbához olyan induló szakaszt válassz, ahol a mozdony már a célblokk érzékelője előtt eléri a beállított sebességet.
+A CV3 (Acceleration) a gyorsítást szabályozza. Nagyobb értéknél a mozdony lassabban gyorsul, így több idő és hosszabb pályaszakasz kell az utazósebesség eléréséhez. Kisebb értéknél hamarabb éri el. Fékpróbánál a mozdony mindkét irányban érje el az utazósebességét, mire az induló blokk felszabadul (OFF). Ekkor kezdődik a sebességmérés, amely a célblokk foglalttá válásáig (ON) tart.
 
 ## Tipp · Egyszerre egy beállítást változtass
 
