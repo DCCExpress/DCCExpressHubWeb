@@ -10,13 +10,13 @@ A jobb oldali Mozgások panelen válaszd a Szekvenciális fület. A kék, pluszj
 
 ## Pályarajz · Honnan induljon a vonat?
 
-Adj nevet a menetnek, majd kattints a zöld keretes C1 blokkra. Az 1-es szám az indulás helyét jelöli. A zöld keretek most az innen választható célokat mutatják. A görgővel nagyíthatsz, húzással mozgathatod a rajzot. A célkereszttel újra a teljes pályát látod.
+Adj nevet a menetnek, majd kattints a zöld keretes C1 blokkra. Az 1-es szám az indulás helyét jelöli. A zöld keretek most az innen választható célokat mutatják. A görgővel nagyíthatsz, húzással mozgathatod a rajzot. A célkereszttel újra a teljes pályát látod. A tervezőben a sínek színe nem mutatja az élő foglaltságot. Indítás előtt a fő pályarajzon ellenőrizd a szabad utat.
 
 ![A narancssárga C1 az útvonalterv jelenlegi vége. A zöld keret választható célt jelöl, a foglaltságot indulás előtt külön ellenőrizd.](images/seq-map-start.png)
 
 ## Alternatív útvonalválasztás a listából
 
-Kattints az A1 blokkra. Ha egyetlen út vezet oda, a Hub rögtön hozzáadja. Több lehetőségnél a jobb oldali lista narancssárga keretet kap. Mutass sorban a változatokra, és kövesd a zöld nyilakat a rajzon. A kiválasztott sorra kattintva veszed fel az útvonalat. A Vissza gombbal másik célt választhatsz.
+Kattints az A1 blokkra. Ha egyetlen út vezet oda, a Hub rögtön hozzáadja. Több lehetőségnél a jobb oldali lista narancssárga keretet kap. Mutass sorban a változatokra, és kövesd a zöld nyilakat a rajzon. A kiválasztott sorra kattintva veszed fel az útvonalat. A Vissza gombbal másik célt választhatsz. Mindkét szerkesztőben az Előre (FORWARD) és a Hátra (REVERSE) azt jelzi, merre hagyja el a vonat az induló blokkot a pályarajzon. A Hub a mozdony tájolása alapján választ előre- vagy hátramenetet. Egy hurokvágány után a mozdony a REVERSE jelölésű útvonalon is továbbhaladhat előremenetben.
 
 ![A FORWARD változat balról, a REVERSE jobbról éri el A1-et. A példában a FORWARD sort választjuk. A felvett útvonal kék lesz.](images/seq-map-alternatives.png)
 
@@ -52,7 +52,7 @@ A pályaszerkesztőben rendeld hozzá A1-hez a megfelelő érzékelőt, add meg 
 
 Írd be az A1 → C1 → A1 nevet. Ez csak felirat. Az útvonalakat az Add route gombbal választod ki. Az Enabled kapcsoló engedélyezi az indítást. A sebességet a Hub az induló mozdony beállításaiból veszi.
 
-![Az Add route balra lent nyitja meg az útvonalválasztót.](images/seq-new.png)
+![Az üres listában az Útvonal hozzáadása (Add route) gomb fölött olvasható az irányok magyarázata.](images/seq-new.png)
 
 ## 3. Odaút B1-en át
 
@@ -64,7 +64,7 @@ A pályaszerkesztőben rendeld hozzá A1-hez a megfelelő érzékelőt, add meg 
 
 Kattints újra az Add route gombra. A FROM már C1, mert ott ér véget az odaút. Írd be célként az A1-et és válaszd a C1 → B2 → A1 sort. Ha nincs találat, töröld a célszűrőt. Ha így sem látod a kívánt kapcsolatot, ellenőrizd a mentett útvonalakat a Routes ablakban.
 
-![A visszaút irányát a kiválasztott útvonal adja. A példában a REVERSE jelölés narancssárga.](images/seq-return.png)
+![A narancssárga REVERSE az útvonal indulási irányát jelöli. Önmagában nem utasítja hátramenetre a mozdonyt.](images/seq-return.png)
 
 ## 5. Állítsd be a várakozásokat
 

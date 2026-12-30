@@ -1,6 +1,6 @@
 # Präzisionsbremsung auf der Anlage
 
-Der Bremsversuch ermittelt das Bremsverhalten der Lok. Im Block legst du den Haltepunkt fest. Einfahrmelder und Reisegeschwindigkeit verbinden beides.
+Führe den Bremsversuch wie in Kapitel 13 beschrieben immer mit der Lok allein durch. Hier planst du den Halt des gesamten Zuges. Du legst den Zielpunkt im Block fest. Der Hub berechnet den Bremsbeginn anhand der Fahrtrichtung, der Belegtmeldung und des freigegebenen Lokprofils.
 
 ## Ausprobieren · Wann soll die Bobó bremsen?
 
@@ -16,7 +16,7 @@ Die Präzisionsbremsung verwendet den bei Reisegeschwindigkeit gemessenen Bremsw
 
 ## 1. Passt der ganze Zug?
 
-Die Nutzlänge muss Lok, alle Wagen und Reserve aufnehmen. Hier beträgt das Minimum 200 + 160 + 10 = 370 mm. Ein 360-mm-Zug lässt im 400-mm-Block insgesamt 40 mm frei. An jedem Ende muss mindestens die halbe Reserve von 10 mm bleiben, also 5 mm.
+Die Nutzlänge muss Lok, alle Wagen und Reserve aufnehmen. Hier beträgt das Minimum 200 + 160 + 10 = 370 mm. Ein 360-mm-Zug lässt im 400-mm-Block insgesamt 40 mm frei. An jedem Ende muss mindestens die halbe Reserve von 10 mm bleiben, also 5 mm. Wenn nur die Lok die Belegung auslöst und 160 mm Wagen vorausfahren, ist die Zugspitze bei der Meldung schon um diese Länge weiter im Block. Für einen Zielpunkt bei 395 mm rechnet der Hub daher mit 235 mm für die Lok. Bei der Rückfahrt fährt die Lok voraus und es gelten die vollen 395 mm. Lösen beide Zugenden die Belegung aus, zieht der Hub in keiner Richtung eine Wagenlänge ab. Kontrolliere nach einem Wagenwechsel die ersten Halte in beiden Richtungen, denn die Last kann den tatsächlichen Bremsweg verändern.
 
 ## 2a. Präzisionsbremsung einschalten
 
@@ -66,8 +66,16 @@ Lies im Decoderhandbuch nach und notiere den ursprünglichen CV-Wert. Ändere ih
 
 ![Die Schaltfläche für das Bremsprotokoll befindet sich oben im Fenster Runtime Debug. Du kannst das Protokoll öffnen, ohne den Schnappschuss zu aktualisieren.](images/brake-log-open.png)
 
-## Wie viel zusätzlichen Weg verursacht eine Verzögerung?
+## Wie schnell war der Zug im Vergleich zum Bremsversuch?
 
-In dieser Simulation soll Szergej 400 mm nach der Einfahrt in B1 halten. Der Grundbremsweg beträgt 200 mm. Vor dem Bremsen fährt die Lok also noch 200 mm. Bei 100 mm/s dauert das 2 Sekunden. Diese Zeit beginnt mit dem Eingang der Belegtmeldung beim Hub. Der Timer löste 4 ms zu spät aus, der Versand des Befehls dauerte 6 ms. In diesen 10 ms legt die Lok bei dieser Geschwindigkeit schätzungsweise 1 mm zusätzlich zurück.
+Prüfe Lokname und Adresse, Zielblock, Fahrtrichtung und DCC-Fahrstufe. Brake trial zeigt die Geschwindigkeit aus dem letzten freigegebenen Bremsversuch für diese Richtung und Fahrstufe. Measured average ist der Durchschnitt dieser Fahrt von der Freimeldung am Start (OFF) bis zur Belegtmeldung am Ziel (ON). Difference from trial zeigt, wie viel schneller (positiv) oder langsamer (negativ) der Zug war. Von −5 % bis einschließlich +5 % ist die Anzeige grün, außerhalb dieses Bereichs orange.
 
-![DCC 0 sent bestätigt, dass der Hub den Haltebefehl gesendet hat. Est. extra travel gibt den geschätzten zusätzlichen Weg an. Prüfe den tatsächlichen Haltepunkt auf der Anlage.](images/brake-log.png)
+![Der Referenzwert der BR110 beträgt 80 mm/s. Die ältere Fahrt erreichte 82 mm/s (+2,5 %, grün), die jüngste 74 mm/s (−7,5 %, orange). Für die Zeitberechnung verwendete der Hub 78 mm/s.](images/brake-log.png)
+
+## Warum fehlt der farbige Vergleich?
+
+Der Vergleich gilt nur für die gespeicherte Messstrecke des Bremsversuchs. Befahre denselben Weg in einer der beiden Richtungen. Bei anderer Strecke, fehlender Messdistanz oder ungültiger Zeit zwischen OFF und ON zeigt das Protokoll den Grund an. Bei angekuppelten Wagen und aktivierter Erkennung des gesamten Zuges verändern die Wagen die Meldezeitpunkte. Dann entfällt der Vergleich. Behalte die zutreffende Erkennungseinstellung bei. Prüfe bei wiederholt orangefarbenen Werten die Last und den Anfahrweg. Die Anzeige selbst verändert die Bremsung nicht.
+
+## Wie viel Weg kommt durch Verzögerungen hinzu?
+
+Planned hold beginnt mit dem Eingang der Belegtmeldung und endet zum vorgesehenen Bremszeitpunkt, hier nach 1.600 ms. Hinzu kommen 2 ms Timer lag und 5 ms Command duration. Mit der für die Zeitberechnung verwendeten Geschwindigkeit (Speed used for timing) ergibt sich ein geschätzter Mehrweg (Est. extra travel) von 78 × 0,007 ≈ 0,55 mm. DCC 0 sent bestätigt den Versand des Befehls. Prüfe den tatsächlichen Haltepunkt auf der Anlage.

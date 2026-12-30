@@ -1,6 +1,6 @@
 # Precision braking on the layout
 
-The trial measures how the locomotive stops. The block defines where you want it to stop. The entry sensor and configured cruising speed connect the two.
+Always run the braking trial with the locomotive alone as described in chapter 13. Here you plan where the whole train should stop. Set the target in the block. The Hub calculates when to brake using the direction of travel, detection settings and approved locomotive profile.
 
 ## Try it · When should Bobó start braking?
 
@@ -16,7 +16,7 @@ Precision braking uses the stopping distance measured at cruising speed. After a
 
 ## 1. Does the whole train fit?
 
-Usable block length must cover the locomotive, all wagons and the clearance margin. Here the minimum is 200 + 160 + 10 = 370 mm. A 360 mm train in a 400 mm block leaves 40 mm in total. Half the 10 mm margin, at least 5 mm, is required at each end.
+Usable block length must cover the locomotive, all wagons and the clearance margin. Here the minimum is 200 + 160 + 10 = 370 mm. A 360 mm train in a 400 mm block leaves 40 mm in total. Half the 10 mm margin, at least 5 mm, is required at each end. If only the locomotive triggers occupancy and 160 mm of wagons are leading, the front of the train is already that much farther into the block at detection. For a target of 395 mm the Hub uses 235 mm for the locomotive. In reverse the locomotive leads, so the Hub uses the full 395 mm. If both ends trigger occupancy, no wagon length is subtracted in either direction. Check the first stops in both directions after changing wagons because the load can affect the actual braking distance.
 
 ## 2a. Enable precision braking
 
@@ -66,8 +66,16 @@ Open Debug and select Brake log beside Refresh snapshot. The Hub keeps the last 
 
 ![The Brake log button is at the top of Runtime Debug. You can open the log without refreshing the snapshot.](images/brake-log-open.png)
 
-## How much extra travel can a delay cause?
+## How fast was this run compared with the brake trial?
 
-In this simulated run, Szergej should stop 400 mm into B1. Its base stopping distance is 200 mm. At 100 mm/s, it needs 2 seconds to cover the first 200 mm. This planned hold starts when the Hub receives the occupancy report. The timer ran 4 ms late and sending the command took 6 ms. At that speed, the extra 10 ms account for an estimated 1 mm of travel.
+Find the locomotive name and address, destination block, direction and DCC step. Brake trial is the speed from the latest approved trial for that direction and step. Measured average covers this run from the departure detector clearing (OFF) to the destination detector activating (ON). Difference from trial shows how much faster (positive) or slower (negative) the run was. Values from −5% to +5% inclusive are green. Values outside that range are orange.
 
-![DCC 0 sent confirms that the Hub sent the stop command. Est. extra travel is a timing estimate. Check where the train actually stopped on the layout.](images/brake-log.png)
+![BR110’s reference was 80 mm/s. The earlier run averaged 82 mm/s (+2.5%, green). The latest averaged 74 mm/s (−7.5%, orange). The Hub used 78 mm/s for timing.](images/brake-log.png)
+
+## Why is there no coloured comparison?
+
+The comparison requires the saved trial section. Follow the same path in either direction. A different route, missing distance or invalid OFF–ON interval gives an explanation instead of a percentage. With electrically detectable wagons and Entire train electrically detectable enabled, the wagons change the timing of the detector signals, so the Hub skips the comparison. Keep the detection setting accurate. If orange readings recur, check the load and the distance available for acceleration. The comparison itself does not adjust braking.
+
+## How far does the train travel during a delay?
+
+Planned hold runs from receipt of the occupancy report to the scheduled brake command, 1,600 ms in the example above. Add 2 ms of Timer lag and 5 ms of Command duration. At the Speed used for timing, Est. extra travel is 78 × 0.007 ≈ 0.55 mm. DCC 0 sent confirms that the command was sent. Check the actual stopping position on the layout.

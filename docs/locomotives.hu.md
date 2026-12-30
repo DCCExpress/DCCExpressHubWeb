@@ -1,6 +1,6 @@
 # Locomotives – Mozdonyok beállítása
 
-Nyisd meg a Layout Panel felső eszköztárán a LOCOS ablakot. A Csörgő 2182 példáján beállítjuk a vezérlőgombokat, majd a Szergejen megnézzük, hogyan hat a szerelvény hossza a fékpróbára. A képekre kattintva a mezőket eredeti felbontásban láthatod.
+A pályarajz eszköztárán a Mozdonyok és a Vagonok gombbal nyithatod meg a két járműlistát. A Csörgőn a funkciókat, a Bobón a szerelvény összeállítását mutatjuk be. A fékpróbát mindig a mozdonnyal egyedül végezd. A képekre kattintva kinagyíthatod a részleteket.
 
 ## Mozdonylista és mentés
 
@@ -52,11 +52,37 @@ Másik mozdonyon a rövid kürt lehet például F5. Ott az F5 sorában válaszd 
 
 Régi listában az első azonos nevű kötés megtartja a nevét. A további azonos nevekhez a Hub hozzáfűzi az azonosítót, például Short horn #4. A hozzárendelések megmaradnak. Ellenőrizd a neveket, majd mentsd a listát.
 
-## Advanced settings · A szerelvény méretei
+## Wagons · Vagonok felvétele
 
-Válaszd ki a Train type értékét. A Locomotive length (mm) mezőbe a mozdony hosszát írd, a Total wagon length (mm) mezőbe pedig az összes kocsi együttes hosszát, a mozdony nélkül. Ha a Szergej 200 mm hosszú, és két 80 mm-es kocsit kapcsolsz hozzá, a két mezőbe 200 és 160 kerül. A teljes szerelvény így 360 mm. A Forward nyíl irányában a mozdony Pull esetén húzza, Push esetén tolja a kocsikat. A hosszakat mindkét esetben ugyanúgy add meg.
+A pályarajz eszköztárán a Mozdonyok mellett nyisd meg a Vagonok ablakot. Minden fizikai kocsit egyszer vegyél fel. Az Új (Add) menüben válassz új vagont vagy sablont. A Tillig 01500 egyszerre két fehér Hbis-tt és egy konténeres Sgmmns kocsit ad a listához.
 
-![A Train clearance margin külön tartalék. Az Entire train electrically detectable csak akkor indokolt, ha az utolsó jármű is megbízhatóan foglaltságot jelez. Egyébként az OFF után még maradhat kocsi a blokkban.](images/dlg-train.png)
+![Üres listánál a sablonok középen is elérhetők. A három teherkocsihoz a Tillig 01500 sort válaszd.](images/wagon-add.png)
+
+A név és a cikkszám ismétlődhet. Az egyedi vagonkód különbözteti meg a két fehér kocsit, például TH01 és TH02. A TH01 és a th01 azonos kódnak számít. A Másolás (Duplicate) új kódot ad a másolatnak. A személy- és teherkocsik csoportját a fejlécére kattintva nyithatod meg vagy csukhatod össze.
+
+Válaszd ki a típust, és mérd meg a kocsit ütközőtől ütközőig milliméterben. A 01500 sablonban a 118 mm kiinduló érték, ellenőrizd a saját kocsidon. Hossz nélkül is menthetsz, de csatolni csak a hossz megadása után tudsz. A kép ikonjával feltölthetsz egy fotót, a jegyzetet a nagyítás ikonnal külön ablakban is szerkesztheted. Végül kattints a Mentés gombra.
+
+![A későbbi csatolás után a Bobó #18 · Car 1 gomb közvetlenül a Szerelvény fülre visz. A TH01 áll legközelebb a mozdonyhoz. Előbb mentsd a módosításaidat.](images/wagon-catalog.png)
+
+A Statisztika fülön minden csatolt kocsi külön gyűjti a mozgó mozdony üzemidejét és becsült útját. A szóló fékpróba kimarad. Ha három kocsi együtt fut 1 km-t, az összesítés 3 km-rel nő. A teljes kocsihossz a listában lévő összes kocsit tartalmazza, a szabadokat is.
+
+![Az öt kocsi együtt 778 mm hosszú. A Bobó szerelvényének hosszát a Szerelvény fülön ellenőrizd.](images/wagon-statistics.png)
+
+## Consist · A szerelvény összeállítása
+
+A fékpróbát a mozdonnyal egyedül végezd. Ezután kapcsold rá a kocsikat, és a Mozdonyok ablakban válaszd ki a Bobót. A Szerelvény (Consist) fülön állítsd be a vonat típusát, a mozdony saját hosszát és a biztonsági ráhagyást. A Vagon csatolása mezőben keress név vagy kód szerint. A mozdonyhoz legközelebbi kocsival kezdd, majd haladj kifelé.
+
+![A szürke SZ01 már a Szergejhez tartozik. Átcsatoláshoz először ott csatold le és ments, majd válaszd ki az új mozdonyt.](images/wagon-couple.png)
+
+Vedd fel sorban a TH01, TH02 és TH03 kocsit. A fogantyúval húzd a sort a kívánt helyre, vagy használd a nyilakat. Az első sor mindig a mozdony melletti kocsi. A rajzon a kódok alapján ellenőrizd a sorrendet. A 115 mm-es Bobó és a három 118 mm-es kocsi együtt 469 mm. A 30 mm ráhagyással legalább 499 mm hasznos blokkhossz kell.
+
+![Húzott (Pull) állásban előremenetben a Bobó vezet. A TH01 a lista első sora, a rajzon közvetlenül a mozdony bal oldalán látható.](images/dlg-train.png)
+
+A Húzott és a Tolt beállítás mindig a mozdony előremenetére vonatkozik. Ha ilyenkor a kocsik haladnak elöl, válaszd a Tolt lehetőséget. Irányváltáskor hagyd a kapcsolót és a sorrendet változatlanul. A Hub automatikusan felcseréli a húzást és a tolást. Csak akkor kapcsold be a teljes szerelvény érzékelését, ha mindkét vége megbízhatóan foglaltságot jelez. Ha csak a mozdony érzékelhető, toláskor a Hub a kocsik hosszával rövidebb utat hagy a mozdonynak. A megállás számítását a 14. fejezet mutatja be.
+
+![Tolt (Push) állásban előremenetben a TH03 ér be elsőként. A teljes hossz ugyanannyi marad. Mentsd a tényleges összeállítást. Kocsicsere után a jóváhagyott mozdonyprofil megmarad.](images/wagon-push.png)
+
+Az × egy kocsit választ le, az Összes lecsatolása az összeset. Hosszmódosítás vagy törlés előtt csatold le a kocsit, és mentsd a mozdonyt. Ha nem vezetsz kocsilistát, add meg kézzel a kocsik együttes hosszát. Az első csatolás felülírja a kézi értéket. Az utolsó kocsi levételekor a kocsihossz 0 mm-re áll vissza.
 
 ## Mechanical counters · Kilométer és üzemóra
 
@@ -64,9 +90,15 @@ A Kilometre counter és az Operating hours az adott gép számlálóértékei. A
 
 ![A 120 km/h a kijelzés kalibrációja. A DCC-fokozatokat a General fülön állítod.](images/loco-values.png)
 
-## Precision Braking · Kell állítanom a dekóderen a fékpróba előtt?
+## Precision Braking · Fékpróba csak a mozdonnyal
 
-Az első fékpróbához általában megtarthatod a jelenlegi beállításokat. A CV (Configuration Variable) a dekóderben tárolt, számozott beállítás. A szám azt jelöli, mit állítasz, a hozzá tartozó érték pedig azt, hogyan viselkedjen a mozdony. A fékpróbán te méred meg, hol állt meg a vonat eleje. A megadott távolságból a Hub kiszámítja, mennyit várjon a belépési jel után, mielőtt nulla sebességet kér. A CV3 és a CV4 segít megérteni, miért viselkedik így a mozdony.
+Kapcsold le az összes kocsit. A mentett kocsihosszt és a Pull vagy Push beállítást hagyd változatlanul. A Hub mindkét irányban a mozdonyt tanítja be az elmentett utazósebességen. A kocsikat csak a próba lezárása után kapcsold vissza.
+
+Ha kocsi hozzáadása után a No approved profile üzenetet látod, új próba indítása előtt nézd meg a fül tetejét. Ha megjelenik a Mentett fékmérések panel, ellenőrizd a nevet, a címet és a DCC-fokozatot. Csak akkor pipáld ki a megerősítést, ha a mérések ugyanezzel a mozdonnyal, kocsik nélkül, változatlan dekóderiránnyal és beállításokkal készültek. Kattints a Mentett mérések jóváhagyása gombra. A mozdony állva marad.
+
+![A korábbi méréseket az Approve stored measurements gombbal fogadhatod el. Ha a feltételek nem teljesülnek vagy bizonytalan vagy, végezz új próbát. A Start trial új tanítást kezd, és törli az adott DCC-fokozat korábbi méréseit.](images/dlg-solo-restore.png)
+
+Az első próbához általában megtarthatod a dekóder beállításait. A CV a dekóder számozott beállítása. A CV3 a gyorsítást, a CV4 a lassítást szabályozza.
 
 ## CV3 – Elég hosszú a gyorsításhoz a pálya?
 
@@ -86,19 +118,29 @@ A kísérleti próba valódi sebességparancsokat küld, és nem foglal útvonal
 
 A Hub minden menetben újra méri a sebességet. A Travel distance mezőbe az induló blokk felszabadulása (OFF) és a célblokk foglalttá válása (ON) között megtett utat írd. Mindkét irányban az OFF jelnek kell előbb érkeznie. Ha a két foglaltság átfed, válassz hosszabb mérési szakaszt. A próba nem használ mentett sebességkalibrációt. Útvonalváltáskor add meg az új útvonalhoz tartozó mérési utat.
 
-![A példában 2110 mm a mérési út. Megállás után a szélső piros nyilak szerint mérj a célblokk belépési határától a vonat elejéig. C-ben balról, A-ban jobbról mérj, és mindkét irányban pozitív értéket adj meg milliméterben.](images/dlg-geometry.png)
+![A középső nyíl a 2110 mm-es mérési utat szemlélteti. Megálláskor a szélső piros nyilakat kövesd. A szaggatott belépési határtól a mozdony menetirány szerinti elejéig mérj, A-ban balra, C-ben jobbra. Mindkét érték pozitív, milliméterben.](images/dlg-geometry.png)
 
 ## Miért szürke a Start trial?
 
-A Desired front clearance a vonat eleje és a blokk vége között kívánt hely. A képen 360 mm a szerelvény, 400 mm a blokk. Összesen 40 mm marad a két végén, így az elöl kért 200 mm nem fér el. Ellenőrizd mindkét blokkot. A vonatnak belépés előtt el kell érnie az utazósebességét. Az elkülönítést csak akkor igazold vissza, ha a feltételek tényleg teljesülnek.
+A mozdony és az előtte kért szabad hely együtt férjen el mindkét végblokkban. A képen 200 mm-es mozdonyhoz 220 mm-t kértünk, ami összesen 420 mm. A blokkok csak 400 mm hosszúak. A példát 20 mm-es ráhagyással folytatjuk, így a cél a belépéstől 380 mm. A mozdony a belépés előtt érje el az utazósebességét.
 
-![A figyelmeztetés az új próba feltételeit vizsgálja. Egy korábban elfogadott profil ettől még látható marad.](images/dlg-trial.png)
+![Ellenőrizd a figyelmeztetés minden sorát. A jelölőnégyzetet csak a kocsik lekapcsolása és a tesztpálya elkülönítése után pipáld ki.](images/dlg-trial.png)
 
-## Mérés és jóváhagyás
+## Alapmérés, finomhangolás és jóváhagyás
 
-Az ARRIVED azt jelzi, hogy a célérzékelő foglaltságot jelzett. Várd meg a teljes megállást, majd írd be a mért befutást. A pozitív Last error túlfutást, a negatív korai megállást jelent. Ha a Hub eltérést jelez, mérj újra. Ha nem engedi rögzíteni a mérést, ellenőrizd a beírt értéket, a mérési utat és az érzékelők jelzési sorrendjét. Az OK után a vonat visszaindulhat. Az OK – Approved elfogadja az eredményt és lezárja a próbát. Az Abort megszakítja a próbát.
+1. Alapmérés. Az első belépéskor a Hub azonnal nulla sebességet kér. Az ARRIVED csak az érzékelő jelét jelenti. Várd meg a teljes megállást, mérd meg a befutást, írd be, majd nyomj OK-t. A mozdony állva marad. A Próba folytatása indítja a visszautat. A másik irány saját alapmérést kap.
 
-![A Szergej mentett profilja három-három próbából áll. A Next hold a nullás sebességparancs előtti késleltetés. DCC 20-nál előre 2,881 s, hátra 6,960 s.](images/dlg-profile.png)
+2. Finomhangolás. A következő menetekben a Hub késlelteti a nullparancsot. A mért befutást írd be, ne a hiányzó távolságot. Ha a cél 380 mm és 360 mm-t mértél, a beírandó érték 360. A kijelzett −20 mm korai megállást jelent, a pozitív hiba túlfutást. A két irány alapmérése változatlan marad.
+
+![A hátrameneti alapmérés 125 mm. A finomhangoló próbán 380 mm a mért befutás, így a hiba 0 mm.](images/dlg-solo-fine.png)
+
+3. Védelmi megállás. Ha a belépési sebesség több mint 5%-kal eltér az irányhoz rögzített alapértéktől, a Hub azonnal fékez. Válaszd a Mérés kihagyása gombot. Mindkét irány korábbi eredménye megmarad. A mozdony csak a Próba folytatása gombbal indul el.
+
+![Itt 48 helyett 51,6 mm/s a sebesség. Tartós eltérésnél a kihagyás után az Új alapmérés kérése gombbal csak ezt az irányt mérheted újra. A régi értékeket a Hub az új alapmérés rögzítésekor cseréli le.](images/dlg-solo-guard.png)
+
+4. Jóváhagyás. Irányonként egy alapmérés és legalább egy finomhangoló próba szükséges. Ha a Hub ellenőrző próbát kér, azt is végezd el. Az OK-APPROVED az utolsó méréssel együtt menti a profilt. Ha már OK-t nyomtál, a Finish gombbal fejezheted be. Az Abort elveti a folyamatban lévő tanítást.
+
+![A jóváhagyott példában két mérés tartozik mindkét irányhoz. A Next hold a nullparancsig tartó késleltetés a próba célpontjához. Automatikus menetnél a Hub a tényleges szerelvényhez és blokkhoz újraszámolja.](images/dlg-profile.png)
 
 ## Decoder CV · Kiolvasási előzmények
 

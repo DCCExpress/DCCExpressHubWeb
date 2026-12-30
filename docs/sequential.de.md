@@ -10,13 +10,13 @@ Die Szergej fährt von A1 über B1 nach C1. Nach 10 Sekunden Aufenthalt geht es 
 
 ## Gleisbild · Startblock wählen
 
-Gib der Fahrt einen Namen und klicke auf den grün umrandeten Block C1. Die 1 kennzeichnet den Start. Die grünen Rahmen zeigen jetzt die von C1 aus wählbaren Ziele. Mit dem Mausrad zoomst du, durch Ziehen verschiebst du die Ansicht. Das Fadenkreuz passt den gesamten Plan ins Fenster ein.
+Gib der Fahrt einen Namen und klicke auf den grün umrandeten Block C1. Die 1 kennzeichnet den Start. Die grünen Rahmen zeigen jetzt die von C1 aus wählbaren Ziele. Mit dem Mausrad zoomst du, durch Ziehen verschiebst du die Ansicht. Das Fadenkreuz passt den gesamten Plan ins Fenster ein. Die Gleisfarben im Editor zeigen keine aktuelle Belegung. Prüfe vor dem Start den Hauptgleisplan.
 
 ![C1 ist orange und zeigt das aktuelle Ende der Planung. Grün bedeutet, dass der Block wählbar ist. Prüfe die Belegung vor dem Start gesondert.](images/seq-map-start.png)
 
 ## Alternative Fahrstraße aus der Liste wählen
 
-Klicke auf A1. Gibt es nur eine Fahrstraße dorthin, fügt der Hub sie direkt hinzu. Bei mehreren Möglichkeiten wird die Liste rechts orange umrandet. Bewege den Mauszeiger über die Zeilen und folge den grünen Pfeilen im Gleisbild. Klicke auf die gewünschte Zeile, um die Fahrstraße zu übernehmen. Mit Zurück kannst du ein anderes Ziel wählen.
+Klicke auf A1. Gibt es nur eine Fahrstraße dorthin, fügt der Hub sie direkt hinzu. Bei mehreren Möglichkeiten wird die Liste rechts orange umrandet. Bewege den Mauszeiger über die Zeilen und folge den grünen Pfeilen im Gleisbild. Klicke auf die gewünschte Zeile, um die Fahrstraße zu übernehmen. Mit Zurück kannst du ein anderes Ziel wählen. In beiden Editoren zeigen Vorwärts (FORWARD) und Rückwärts (REVERSE), in welcher Richtung der Zug den Startblock im Gleisplan verlässt. Der Hub bestimmt die Fahrtrichtung der Lok anhand ihrer Ausrichtung. Nach einer Kehrschleife kann die Lok auf einer mit REVERSE gekennzeichneten Fahrstraße weiter vorwärts fahren.
 
 ![Bei FORWARD erreicht der Zug A1 von links, bei REVERSE von rechts. Wähle hier FORWARD. Die übernommene Fahrstraße wird blau.](images/seq-map-alternatives.png)
 
@@ -52,7 +52,7 @@ Ordne A1 im Gleisplaneditor den richtigen Melder zu, trage die tatsächliche Aus
 
 Gib A1 → C1 → A1 als Namen ein. Das ist nur die Beschriftung. Die Fahrstraßen wählst du mit Add route. Lass Enabled zum Starten eingeschaltet. Der Hub verwendet die Reisegeschwindigkeit der eingesetzten Lok.
 
-![Add route unten links öffnet die Fahrstraßenauswahl.](images/seq-new.png)
+![Die leere Liste erklärt die Richtungsangaben oberhalb von Fahrstraße hinzufügen (Add route).](images/seq-new.png)
 
 ## 3. Hinfahrt über B1
 
@@ -64,7 +64,7 @@ Trage A1 unter FROM und C1 unter TO ein. Unter Path stehen in beiden Zeilen dies
 
 Klicke erneut auf Add route. FROM ist auf C1 festgelegt, denn dort endet die Hinfahrt. Gib A1 als Ziel ein und wähle C1 → B2 → A1. Bleibt die Liste leer, lösche den Zielfilter. Fehlt die Verbindung weiterhin, prüfe die gespeicherten Fahrstraßen unter Routes.
 
-![Die gewählte Fahrstraße bestimmt die Richtung. Hier trägt die Rückfahrt das orangefarbene Kennzeichen REVERSE.](images/seq-return.png)
+![Das orangefarbene REVERSE zeigt die Abfahrtsrichtung der Fahrstraße an. Es gibt der Lok keinen Rückwärtsbefehl.](images/seq-return.png)
 
 ## 5. Wartezeiten festlegen
 

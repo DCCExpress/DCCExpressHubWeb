@@ -28,9 +28,9 @@ const sequential = [
       "Gleisbild · Startblock wählen"
     ],
     [
-      "Adj nevet a menetnek, majd kattints a zöld keretes C1 blokkra. Az 1-es szám az indulás helyét jelöli. A zöld keretek most az innen választható célokat mutatják. A görgővel nagyíthatsz, húzással mozgathatod a rajzot. A célkereszttel újra a teljes pályát látod.",
-      "Name the sequence and click the green outline around C1. The number 1 marks your starting point. Green outlines now show the destinations you can choose from C1. Scroll to zoom, drag to pan and click the crosshair to fit the whole layout.",
-      "Gib der Fahrt einen Namen und klicke auf den grün umrandeten Block C1. Die 1 kennzeichnet den Start. Die grünen Rahmen zeigen jetzt die von C1 aus wählbaren Ziele. Mit dem Mausrad zoomst du, durch Ziehen verschiebst du die Ansicht. Das Fadenkreuz passt den gesamten Plan ins Fenster ein."
+      "Adj nevet a menetnek, majd kattints a zöld keretes C1 blokkra. Az 1-es szám az indulás helyét jelöli. A zöld keretek most az innen választható célokat mutatják. A görgővel nagyíthatsz, húzással mozgathatod a rajzot. A célkereszttel újra a teljes pályát látod. A tervezőben a sínek színe nem mutatja az élő foglaltságot. Indítás előtt a fő pályarajzon ellenőrizd a szabad utat.",
+      "Name the sequence and click the green outline around C1. The number 1 marks your starting point. Green outlines now show the destinations you can choose from C1. Scroll to zoom, drag to pan and click the crosshair to fit the whole layout. Track colours in the editor omit live occupancy. Check the main layout before starting.",
+      "Gib der Fahrt einen Namen und klicke auf den grün umrandeten Block C1. Die 1 kennzeichnet den Start. Die grünen Rahmen zeigen jetzt die von C1 aus wählbaren Ziele. Mit dem Mausrad zoomst du, durch Ziehen verschiebst du die Ansicht. Das Fadenkreuz passt den gesamten Plan ins Fenster ein. Die Gleisfarben im Editor zeigen keine aktuelle Belegung. Prüfe vor dem Start den Hauptgleisplan."
     ],
     [
       "Alternatív útvonalválasztás a listából",
@@ -38,9 +38,9 @@ const sequential = [
       "Alternative Fahrstraße aus der Liste wählen"
     ],
     [
-      "Kattints az A1 blokkra. Ha egyetlen út vezet oda, a Hub rögtön hozzáadja. Több lehetőségnél a jobb oldali lista narancssárga keretet kap. Mutass sorban a változatokra, és kövesd a zöld nyilakat a rajzon. A kiválasztott sorra kattintva veszed fel az útvonalat. A Vissza gombbal másik célt választhatsz.",
-      "Click A1. If only one route leads there, the Hub adds it immediately. With several routes, an orange border highlights the list on the right. Hover over each row and follow the green arrows on the plan. Click the row you want to add. Back lets you choose another destination.",
-      "Klicke auf A1. Gibt es nur eine Fahrstraße dorthin, fügt der Hub sie direkt hinzu. Bei mehreren Möglichkeiten wird die Liste rechts orange umrandet. Bewege den Mauszeiger über die Zeilen und folge den grünen Pfeilen im Gleisbild. Klicke auf die gewünschte Zeile, um die Fahrstraße zu übernehmen. Mit Zurück kannst du ein anderes Ziel wählen."
+      "Kattints az A1 blokkra. Ha egyetlen út vezet oda, a Hub rögtön hozzáadja. Több lehetőségnél a jobb oldali lista narancssárga keretet kap. Mutass sorban a változatokra, és kövesd a zöld nyilakat a rajzon. A kiválasztott sorra kattintva veszed fel az útvonalat. A Vissza gombbal másik célt választhatsz. Mindkét szerkesztőben az Előre (FORWARD) és a Hátra (REVERSE) azt jelzi, merre hagyja el a vonat az induló blokkot a pályarajzon. A Hub a mozdony tájolása alapján választ előre- vagy hátramenetet. Egy hurokvágány után a mozdony a REVERSE jelölésű útvonalon is továbbhaladhat előremenetben.",
+      "Click A1. If only one route leads there, the Hub adds it immediately. With several routes, an orange border highlights the list on the right. Hover over each row and follow the green arrows on the plan. Click the row you want to add. Back lets you choose another destination. In both editors, FORWARD and REVERSE indicate which way the train leaves the starting block on the track plan. The Hub uses the locomotive’s orientation to determine its driving direction. After a reversing loop, the locomotive can keep moving forward on a route marked REVERSE.",
+      "Klicke auf A1. Gibt es nur eine Fahrstraße dorthin, fügt der Hub sie direkt hinzu. Bei mehreren Möglichkeiten wird die Liste rechts orange umrandet. Bewege den Mauszeiger über die Zeilen und folge den grünen Pfeilen im Gleisbild. Klicke auf die gewünschte Zeile, um die Fahrstraße zu übernehmen. Mit Zurück kannst du ein anderes Ziel wählen. In beiden Editoren zeigen Vorwärts (FORWARD) und Rückwärts (REVERSE), in welcher Richtung der Zug den Startblock im Gleisplan verlässt. Der Hub bestimmt die Fahrtrichtung der Lok anhand ihrer Ausrichtung. Nach einer Kehrschleife kann die Lok auf einer mit REVERSE gekennzeichneten Fahrstraße weiter vorwärts fahren."
     ],
     [
       "Ugyanaz a blokk, két külön várakozás",
@@ -498,12 +498,12 @@ const sequential = [
     [
       "docs/images/seq-new.png",
       [
-        "Az Add route balra lent nyitja meg az útvonalválasztót.",
-        "Add route at the bottom left opens the route picker.",
-        "Add route unten links öffnet die Fahrstraßenauswahl."
+        "Az üres listában az Útvonal hozzáadása (Add route) gomb fölött olvasható az irányok magyarázata.",
+        "The empty list explains the direction labels above Add route.",
+        "Die leere Liste erklärt die Richtungsangaben oberhalb von Fahrstraße hinzufügen (Add route)."
       ],
-      1680,
-      1168
+      1240,
+      730
     ],
     [
       "docs/images/seq-pick.png",
@@ -518,9 +518,9 @@ const sequential = [
     [
       "docs/images/seq-return.png",
       [
-        "A visszaút irányát a kiválasztott útvonal adja. A példában a REVERSE jelölés narancssárga.",
-        "The selected route determines direction. The return route has an orange REVERSE badge.",
-        "Die gewählte Fahrstraße bestimmt die Richtung. Hier trägt die Rückfahrt das orangefarbene Kennzeichen REVERSE."
+        "A narancssárga REVERSE az útvonal indulási irányát jelöli. Önmagában nem utasítja hátramenetre a mozdonyt.",
+        "The orange REVERSE badge shows the route’s departure direction. It does not command the locomotive to run backwards.",
+        "Das orangefarbene REVERSE zeigt die Abfahrtsrichtung der Fahrstraße an. Es gibt der Lok keinen Rückwärtsbefehl."
       ],
       1920,
       598

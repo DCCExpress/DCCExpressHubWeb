@@ -1,6 +1,6 @@
 # Locomotives – Setting up your fleet
 
-Open LOCOS on the Layout Panel toolbar. Follow Csörgő 2182 to set up the controls, then see how the length of Szergej’s train affects a braking trial. Click any screenshot to inspect the fields at full resolution.
+Open Locos and Wagons on the layout toolbar. Follow Csörgő to set up functions and Bobó to assemble a train. Always run the brake trial with the locomotive alone. Click a screenshot to enlarge it.
 
 ## Locomotive list and saving
 
@@ -52,11 +52,37 @@ On another locomotive, the short horn may be F5. Select the same Short horn bind
 
 In older lists, the first occurrence keeps its name. The Hub appends the binding ID to later duplicates, for example Short horn #4. Existing assignments stay intact. Review the names and save the list.
 
-## Advanced settings · Train dimensions
+## Wagons · Add wagons to the roster
 
-Choose Train type. Enter the length of the locomotive in Locomotive length (mm) and the combined length of all wagons, excluding the locomotive, in Total wagon length (mm). For a 200 mm Szergej and two 80 mm wagons, enter 200 and 160 respectively. The train is 360 mm long. In the direction of the Forward arrow, the locomotive either pulls (Pull) or pushes (Push) the wagons. The lengths stay the same in both cases.
+Open Wagons next to Locos on the layout toolbar. Create one entry per physical wagon. Under Add, choose New wagon or a template. The Tillig 01500 template adds two white Hbis-tt vans and one Sgmmns container wagon in one step.
 
-![Train clearance margin is a separate allowance. Enable Entire train electrically detectable only if the last vehicle reliably maintains occupancy. Otherwise wagons may still be in the block after OFF.](images/dlg-train.png)
+![With an empty roster, the templates also appear in the centre. Choose Tillig 01500 for the three freight wagons.](images/wagon-add.png)
+
+The name and item number can repeat. Give the two white vans distinct wagon codes such as TH01 and TH02. TH01 and th01 count as the same code. Duplicate assigns a fresh code to the copy. Click a passenger or freight group heading to expand or collapse it.
+
+Choose the type and measure the length over buffers in millimetres. Check the 118 mm default in the 01500 template against your own wagons. You can save a wagon without a length and couple it once you enter the measurement. Use the picture icon to upload a photo and the expand icon beside Notes for a larger editor. Click Save in Wagons.
+
+![After coupling, Bobó #18 · Car 1 opens the locomotive’s Consist tab. TH01 is closest to the locomotive. Save any edits before using this shortcut.](images/wagon-catalog.png)
+
+On the Statistics tab, each coupled wagon accumulates the locomotive’s running time and estimated distance while it moves. Solo brake trials are excluded. Three wagons travelling 1 km together add 3 km to the fleet total. Total wagon length includes uncoupled wagons too.
+
+![The five wagons total 778 mm. Use Consist to check the length of Bobó’s train.](images/wagon-statistics.png)
+
+## Consist · Assemble a train
+
+Run the brake trial with the locomotive alone. Then couple the wagons and select Bobó in Locos. On the Consist tab, set the train type, the length of the locomotive alone and the train clearance margin. In Couple wagon, search by name or code. Start with the wagon nearest the locomotive and work outwards.
+
+![SZ01 is greyed out because it belongs to Szergej. To transfer it, uncouple it there and save before selecting the new locomotive.](images/wagon-couple.png)
+
+Add TH01, TH02 and TH03 in order. Drag a row by its handle or use the arrows. The first row always represents the wagon next to the locomotive. Check the codes on the diagram. Bobó measures 115 mm and the three 118 mm wagons add 354 mm. The train measures 469 mm and needs at least 499 mm of usable block length with a 30 mm margin.
+
+![With Pull selected, Bobó leads in forward travel. TH01 is first in the list and immediately to the left of the locomotive in the diagram.](images/dlg-train.png)
+
+Pull and Push describe forward travel. Choose Push if the wagons lead when the locomotive runs forward. Leave the switch and wagon order unchanged when reversing. The Hub swaps pulling and pushing automatically. Enable Entire train electrically detectable only if both ends reliably trigger occupancy. If only the locomotive is detected, the Hub reduces its available travel by the length of the leading wagons. Chapter 14 explains the stop calculation.
+
+![With Push selected, TH03 enters first in forward travel. The total length stays the same. Save the actual configuration. Changing wagons preserves the approved locomotive profile.](images/wagon-push.png)
+
+Use × to uncouple one wagon or Uncouple all to remove the whole set. Uncouple a wagon and save the locomotive before changing its length or deleting it. If you have no roster, enter Total wagon length manually. Coupling the first wagon replaces the manual value. Uncoupling the last resets it to 0 mm.
 
 ## Mechanical counters · Distance and operating hours
 
@@ -64,9 +90,15 @@ Kilometre counter and Operating hours belong to this locomotive. Calibrated maxi
 
 ![120 km/h calibrates the display. Set DCC steps under General.](images/loco-values.png)
 
-## Precision Braking · Do I need to adjust the decoder before the trial?
+## Precision Braking · Test the locomotive alone
 
-You can usually keep the current settings for the first trial. A CV (Configuration Variable) is a numbered setting stored in the decoder. The number identifies the setting and its value determines how the locomotive behaves. During the trial, you measure where the front of the train stops. The Hub uses the distance you enter to calculate how long to wait after detection before commanding zero speed. CV3 and CV4 help explain the behaviour you see.
+Uncouple all wagons. Leave the saved wagon length and Pull or Push setting in place. The Hub learns how the locomotive stops in both directions at its saved cruising speed. Couple the wagons again once training is complete.
+
+If you see No approved profile after adding a wagon, check the top of the tab before starting a new trial. If Stored braking measurements appears, verify the locomotive name, address and DCC step. Tick the box only if you took those measurements with this same locomotive alone, with the same decoder direction and settings. Click Approve stored measurements. The locomotive stays stopped.
+
+![If you cannot confirm how the measurements were taken, run a new trial. Start trial begins a new session and clears the previous measurements for that DCC step.](images/dlg-solo-restore.png)
+
+You can usually keep the current decoder settings for the first trial. A CV is a numbered decoder setting. CV3 controls acceleration and CV4 controls deceleration.
 
 ## CV3 – Is there enough track to accelerate?
 
@@ -86,19 +118,29 @@ This experimental trial sends real speed commands without reserving a route. Use
 
 The Hub measures speed on every pass. Enter the distance travelled from the moment the starting block clears (OFF) until the destination becomes occupied (ON) in Travel distance. OFF must come first in both directions. If the two occupancy signals overlap, choose a longer approach. The trial does not use a saved speed calibration. When you change routes, enter the distance for the new route.
 
-![The example uses 2110 mm between sensor events. After stopping, follow the outer red arrows and measure from the entry boundary to the front of the train. Measure from the left in C and from the right in A. Enter positive millimetres in both directions.](images/dlg-geometry.png)
+![The middle arrow represents the 2110 mm of travel between sensor events. After stopping, follow the outer red arrows. Measure from the dashed entry boundary to the leading end of the locomotive, leftwards in A and rightwards in C. Enter positive millimetres in both directions.](images/dlg-geometry.png)
 
 ## Why is Start trial disabled?
 
-Desired front clearance is the gap between the train front and the block end. A 360 mm train in a 400 mm block leaves only 40 mm for both ends together. The requested 200 mm front gap cannot fit. Check both blocks. The train must reach cruising speed before entering. Confirm isolation only when the conditions are actually met.
+Both end blocks must accommodate the locomotive and the desired clearance ahead of it. Here a 200 mm locomotive plus 220 mm of clearance requires 420 mm, but each block is only 400 mm long. For the rest of the example we set the clearance to 20 mm, giving a target 380 mm from entry. Allow enough track to reach cruising speed before entry.
 
-![The warning applies to a new trial. A previously approved profile may still be visible.](images/dlg-trial.png)
+![Check each warning. Tick the confirmation box only after uncoupling all wagons and isolating the test track.](images/dlg-trial.png)
 
-## Measure and approve
+## Baselines, fine-tuning and approval
 
-ARRIVED means the destination detector has triggered. Wait for a complete stop, then enter how far the train entered the block. Positive Last error means overshoot, negative means stopping short. If prompted, measure again. If the Hub blocks the entry, check the value, travel distance and order of sensor events. OK records the measurement and may start the return run. OK – Approved accepts the result and ends training. Abort cancels the trial.
+1. Baseline. The Hub commands speed zero at the first entry. ARRIVED means the detector has triggered. Wait for a complete stop, measure the distance from entry, enter it and press OK. The locomotive stays stopped. Continue trial starts the return trip. The opposite direction gets its own baseline.
 
-![Szergej’s saved profile has three trials per direction. Next hold is the delay before the speed-zero command. At step 20 it is 2.881 s forward and 6.960 s in reverse.](images/dlg-profile.png)
+2. Fine-tuning. On later passes the Hub delays the zero-speed command. Enter the distance you measured. For a target of 380 mm and a stop at 360 mm, enter 360. The displayed error of −20 mm means the locomotive stopped short. A positive error means an overshoot. Both baselines stay fixed.
+
+![The reverse baseline is 125 mm. The locomotive reached 380 mm on this fine-tuning pass, giving zero error.](images/dlg-solo-fine.png)
+
+3. Protective stop. If the approach speed differs from that direction’s baseline speed by more than 5%, the Hub brakes immediately. Choose Skip measurement to preserve both directions’ results. The locomotive stays stopped until you press Continue trial.
+
+![Here the approach speed was 51.6 mm/s instead of 48. If the difference persists, select Request new baseline after skipping. The Hub replaces that direction’s measurements only when you record the new baseline.](images/dlg-solo-guard.png)
+
+4. Approval. Record a baseline and at least one fine-tuning stop in each direction. Complete any additional verification the Hub requests. OK-APPROVED saves the profile including the last measurement. If you already pressed OK, select Finish. Abort discards the current training session.
+
+![The approved example has two measurements per direction. Next hold is the delay before speed zero for the trial target. In automatic operation the Hub recalculates the delay for the actual train and block.](images/dlg-profile.png)
 
 ## Decoder CV · Read history
 

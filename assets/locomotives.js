@@ -7,9 +7,9 @@ const locomotivesGuide = [
     "Locomotives – Loks einrichten"
   ],
   [
-    "Nyisd meg a Layout Panel felső eszköztárán a LOCOS ablakot. A Csörgő 2182 példáján beállítjuk a vezérlőgombokat, majd a Szergejen megnézzük, hogyan hat a szerelvény hossza a fékpróbára. A képekre kattintva a mezőket eredeti felbontásban láthatod.",
-    "Open LOCOS on the Layout Panel toolbar. Follow Csörgő 2182 to set up the controls, then see how the length of Szergej’s train affects a braking trial. Click any screenshot to inspect the fields at full resolution.",
-    "Öffne LOCOS in der Symbolleiste des Layout Panels. Richte die Tasten am Beispiel der Csörgő 2182 ein. Am Beispiel der Szergej siehst du, wie die Zuglänge den Bremsversuch beeinflusst. Ein Klick öffnet das Bild in voller Auflösung."
+    "A pályarajz eszköztárán a Mozdonyok és a Vagonok gombbal nyithatod meg a két járműlistát. A Csörgőn a funkciókat, a Bobón a szerelvény összeállítását mutatjuk be. A fékpróbát mindig a mozdonnyal egyedül végezd. A képekre kattintva kinagyíthatod a részleteket.",
+    "Open Locos and Wagons on the layout toolbar. Follow Csörgő to set up functions and Bobó to assemble a train. Always run the brake trial with the locomotive alone. Click a screenshot to enlarge it.",
+    "Öffne in der Symbolleiste des Gleisplans die Lok- und Wagenliste. Am Beispiel der Csörgő richtest du Funktionen ein, mit Bobó stellst du einen Zug zusammen. Führe Bremsversuche immer mit der Lok allein durch. Klicke auf ein Bild, um es zu vergrößern."
   ],
   [
     [
@@ -53,14 +53,24 @@ const locomotivesGuide = [
       "Eine Zuordnung beschreibt die Aufgabe einer Funktion. Öffne bei der Csörgő den Reiter Functions. Klicke in der Zeile F2 auf die drei Punkte neben Binding. Ist die Rolle bereits vorhanden, wähle Short horn. Für eine neue Rolle klicke auf Add und gib unter Name einen eindeutigen Namen ein. Klicke auf OK und anschließend im Lokfenster auf Save."
     ],
     [
-      "Advanced settings · A szerelvény méretei",
-      "Advanced settings · Train dimensions",
-      "Advanced settings · Zugabmessungen"
+      "Wagons · Vagonok felvétele",
+      "Wagons · Add wagons to the roster",
+      "Wagons · Wagen anlegen"
     ],
     [
-      "Válaszd ki a Train type értékét. A Locomotive length (mm) mezőbe a mozdony hosszát írd, a Total wagon length (mm) mezőbe pedig az összes kocsi együttes hosszát, a mozdony nélkül. Ha a Szergej 200 mm hosszú, és két 80 mm-es kocsit kapcsolsz hozzá, a két mezőbe 200 és 160 kerül. A teljes szerelvény így 360 mm. A Forward nyíl irányában a mozdony Pull esetén húzza, Push esetén tolja a kocsikat. A hosszakat mindkét esetben ugyanúgy add meg.",
-      "Choose Train type. Enter the length of the locomotive in Locomotive length (mm) and the combined length of all wagons, excluding the locomotive, in Total wagon length (mm). For a 200 mm Szergej and two 80 mm wagons, enter 200 and 160 respectively. The train is 360 mm long. In the direction of the Forward arrow, the locomotive either pulls (Pull) or pushes (Push) the wagons. The lengths stay the same in both cases.",
-      "Wähle Train type. Gib unter Locomotive length (mm) die Länge der Lok ein und unter Total wagon length (mm) die Gesamtlänge aller Wagen ohne Lok. Für eine 200 mm lange Szergej mit zwei je 80 mm langen Wagen gibst du 200 und 160 ein. Der gesamte Zug ist 360 mm lang. In Richtung des Forward-Pfeils zieht (Pull) oder schiebt (Push) die Lok die Wagen. Die Längenangaben bleiben in beiden Fällen gleich."
+      "A pályarajz eszköztárán a Mozdonyok mellett nyisd meg a Vagonok ablakot. Minden fizikai kocsit egyszer vegyél fel. Az Új (Add) menüben válassz új vagont vagy sablont. A Tillig 01500 egyszerre két fehér Hbis-tt és egy konténeres Sgmmns kocsit ad a listához.",
+      "Open Wagons next to Locos on the layout toolbar. Create one entry per physical wagon. Under Add, choose New wagon or a template. The Tillig 01500 template adds two white Hbis-tt vans and one Sgmmns container wagon in one step.",
+      "Öffne in der Symbolleiste des Gleisplans neben den Loks das Fenster Wagen. Lege jeden vorhandenen Wagen einmal an. Wähle unter Neu (Add) einen neuen Wagen oder eine Vorlage. Mit Tillig 01500 erhältst du zwei weiße Schiebewandwagen Hbis-tt und einen Containertragwagen Sgmmns."
+    ],
+    [
+      "Consist · A szerelvény összeállítása",
+      "Consist · Assemble a train",
+      "Consist · Zugverband zusammenstellen"
+    ],
+    [
+      "A fékpróbát a mozdonnyal egyedül végezd. Ezután kapcsold rá a kocsikat, és a Mozdonyok ablakban válaszd ki a Bobót. A Szerelvény (Consist) fülön állítsd be a vonat típusát, a mozdony saját hosszát és a biztonsági ráhagyást. A Vagon csatolása mezőben keress név vagy kód szerint. A mozdonyhoz legközelebbi kocsival kezdd, majd haladj kifelé.",
+      "Run the brake trial with the locomotive alone. Then couple the wagons and select Bobó in Locos. On the Consist tab, set the train type, the length of the locomotive alone and the train clearance margin. In Couple wagon, search by name or code. Start with the wagon nearest the locomotive and work outwards.",
+      "Führe den Bremsversuch mit der Lok allein durch. Kupple danach die Wagen an und wähle Bobó im Lokfenster. Stelle im Reiter Zugverband (Consist) den Zugtyp, die Länge der Lok allein und den Sicherheitszuschlag ein. Suche unter Wagen ankuppeln (Couple wagon) nach Name oder Code. Beginne mit dem Wagen direkt an der Lok und füge die weiteren der Reihe nach hinzu."
     ],
     [
       "Mechanical counters · Kilométer és üzemóra",
@@ -73,14 +83,14 @@ const locomotivesGuide = [
       "Kilometre counter und Operating hours gehören zur einzelnen Lok. Calibrated maximum speed bestimmt die Umrechnung für die km/h-Anzeige. Die Geschwindigkeitseinheit sowie Sichtbarkeit, Größe und Nachkommastellen der Zähler stellst du über das Zahnrad im LocoPanel ein. Last run / stopped at zeigt den zuletzt erfassten Zeitpunkt."
     ],
     [
-      "Precision Braking · Kell állítanom a dekóderen a fékpróba előtt?",
-      "Precision Braking · Do I need to adjust the decoder before the trial?",
-      "Precision Braking · Muss ich den Decoder vor dem Bremsversuch einstellen?"
+      "Precision Braking · Fékpróba csak a mozdonnyal",
+      "Precision Braking · Test the locomotive alone",
+      "Precision Braking · Bremsversuch mit der Lok allein"
     ],
     [
-      "Az első fékpróbához általában megtarthatod a jelenlegi beállításokat. A CV (Configuration Variable) a dekóderben tárolt, számozott beállítás. A szám azt jelöli, mit állítasz, a hozzá tartozó érték pedig azt, hogyan viselkedjen a mozdony. A fékpróbán te méred meg, hol állt meg a vonat eleje. A megadott távolságból a Hub kiszámítja, mennyit várjon a belépési jel után, mielőtt nulla sebességet kér. A CV3 és a CV4 segít megérteni, miért viselkedik így a mozdony.",
-      "You can usually keep the current settings for the first trial. A CV (Configuration Variable) is a numbered setting stored in the decoder. The number identifies the setting and its value determines how the locomotive behaves. During the trial, you measure where the front of the train stops. The Hub uses the distance you enter to calculate how long to wait after detection before commanding zero speed. CV3 and CV4 help explain the behaviour you see.",
-      "Für den ersten Bremsversuch kannst du die bisherigen Einstellungen meist beibehalten. Eine CV (Configuration Variable) ist eine nummerierte Einstellung im Decoder. Die Nummer bezeichnet die Einstellung, der zugehörige Wert bestimmt das Verhalten der Lok. Beim Bremsversuch misst du, wo die Zugspitze zum Stehen kommt. Aus der eingegebenen Entfernung berechnet der Hub, wie lange er nach der Einfahrmeldung warten soll, bevor er Fahrstufe null sendet. CV3 und CV4 helfen dir, das Verhalten der Lok zu verstehen."
+      "Kapcsold le az összes kocsit. A mentett kocsihosszt és a Pull vagy Push beállítást hagyd változatlanul. A Hub mindkét irányban a mozdonyt tanítja be az elmentett utazósebességen. A kocsikat csak a próba lezárása után kapcsold vissza.",
+      "Uncouple all wagons. Leave the saved wagon length and Pull or Push setting in place. The Hub learns how the locomotive stops in both directions at its saved cruising speed. Couple the wagons again once training is complete.",
+      "Kupple alle Wagen ab. Lass die gespeicherte Wagenlänge und die Einstellung Pull oder Push unverändert. Der Hub ermittelt das Bremsverhalten der Lok in beiden Richtungen bei der gespeicherten Reisegeschwindigkeit. Kupple die Wagen erst nach Abschluss des Versuchs wieder an."
     ],
     [
       "CV3 – Elég hosszú a gyorsításhoz a pálya?",
@@ -128,19 +138,19 @@ const locomotivesGuide = [
       "Warum ist Start trial gesperrt?"
     ],
     [
-      "A Desired front clearance a vonat eleje és a blokk vége között kívánt hely. A képen 360 mm a szerelvény, 400 mm a blokk. Összesen 40 mm marad a két végén, így az elöl kért 200 mm nem fér el. Ellenőrizd mindkét blokkot. A vonatnak belépés előtt el kell érnie az utazósebességét. Az elkülönítést csak akkor igazold vissza, ha a feltételek tényleg teljesülnek.",
-      "Desired front clearance is the gap between the train front and the block end. A 360 mm train in a 400 mm block leaves only 40 mm for both ends together. The requested 200 mm front gap cannot fit. Check both blocks. The train must reach cruising speed before entering. Confirm isolation only when the conditions are actually met.",
-      "Desired front clearance ist der gewünschte Abstand zwischen Zugspitze und Blockende. Ein 360 mm langer Zug lässt im 400-mm-Block insgesamt 40 mm für beide Enden. Die gewünschten 200 mm vorn passen nicht. Prüfe beide Blöcke. Der Zug muss vor der Einfahrt die Reisegeschwindigkeit erreichen. Bestätige die Trennung nur, wenn die Bedingungen erfüllt sind."
+      "A mozdony és az előtte kért szabad hely együtt férjen el mindkét végblokkban. A képen 200 mm-es mozdonyhoz 220 mm-t kértünk, ami összesen 420 mm. A blokkok csak 400 mm hosszúak. A példát 20 mm-es ráhagyással folytatjuk, így a cél a belépéstől 380 mm. A mozdony a belépés előtt érje el az utazósebességét.",
+      "Both end blocks must accommodate the locomotive and the desired clearance ahead of it. Here a 200 mm locomotive plus 220 mm of clearance requires 420 mm, but each block is only 400 mm long. For the rest of the example we set the clearance to 20 mm, giving a target 380 mm from entry. Allow enough track to reach cruising speed before entry.",
+      "Die Lok muss mit dem gewünschten Abstand vor der Lokspitze in beide Endblöcke passen. Im Bild benötigen die 200 mm lange Lok und 220 mm Abstand zusammen 420 mm. Beide Blöcke sind nur 400 mm lang. Im weiteren Beispiel wählen wir 20 mm Abstand. Der Zielpunkt liegt damit 380 mm hinter der Einfahrgrenze. Die Lok muss vor der Einfahrt die Reisegeschwindigkeit erreichen."
     ],
     [
-      "Mérés és jóváhagyás",
-      "Measure and approve",
-      "Messen und bestätigen"
+      "Alapmérés, finomhangolás és jóváhagyás",
+      "Baselines, fine-tuning and approval",
+      "Basismessung, Feinabstimmung und Freigabe"
     ],
     [
-      "Az ARRIVED azt jelzi, hogy a célérzékelő foglaltságot jelzett. Várd meg a teljes megállást, majd írd be a mért befutást. A pozitív Last error túlfutást, a negatív korai megállást jelent. Ha a Hub eltérést jelez, mérj újra. Ha nem engedi rögzíteni a mérést, ellenőrizd a beírt értéket, a mérési utat és az érzékelők jelzési sorrendjét. Az OK után a vonat visszaindulhat. Az OK – Approved elfogadja az eredményt és lezárja a próbát. Az Abort megszakítja a próbát.",
-      "ARRIVED means the destination detector has triggered. Wait for a complete stop, then enter how far the train entered the block. Positive Last error means overshoot, negative means stopping short. If prompted, measure again. If the Hub blocks the entry, check the value, travel distance and order of sensor events. OK records the measurement and may start the return run. OK – Approved accepts the result and ends training. Abort cancels the trial.",
-      "ARRIVED bedeutet, dass der Zielmelder ausgelöst hat. Warte bis zum Stillstand und gib die gemessene Einfahrtiefe ein. Ein positiver Last error bedeutet, dass der Zug zu weit gefahren ist, ein negativer, dass er zu früh gehalten hat. Miss bei einer Rückfrage erneut. Sperrt der Hub die Eingabe, prüfe den Wert, die Messstrecke und die Reihenfolge der Meldungen. Nach OK kann die Rückfahrt beginnen. OK – Approved übernimmt das Ergebnis und beendet den Versuch. Abort bricht ihn ab."
+      "1. Alapmérés. Az első belépéskor a Hub azonnal nulla sebességet kér. Az ARRIVED csak az érzékelő jelét jelenti. Várd meg a teljes megállást, mérd meg a befutást, írd be, majd nyomj OK-t. A mozdony állva marad. A Próba folytatása indítja a visszautat. A másik irány saját alapmérést kap.",
+      "1. Baseline. The Hub commands speed zero at the first entry. ARRIVED means the detector has triggered. Wait for a complete stop, measure the distance from entry, enter it and press OK. The locomotive stays stopped. Continue trial starts the return trip. The opposite direction gets its own baseline.",
+      "1. Basismessung. Bei der ersten Einfahrt sendet der Hub sofort Fahrstufe null. ARRIVED bedeutet, dass der Melder ausgelöst hat. Warte bis zum Stillstand, miss die Strecke ab der Einfahrgrenze, trage sie ein und drücke OK. Die Lok bleibt stehen. Continue trial startet die Rückfahrt. Für die Gegenrichtung wird eine eigene Basis ermittelt."
     ],
     [
       "Decoder CV · Kiolvasási előzmények",
@@ -224,8 +234,8 @@ const locomotivesGuide = [
               "Roster on the left, seven tabs on the right, Save and Close below.",
               "Links die Lokliste, rechts die sieben Reiter, unten Save und Close."
             ],
-            2880,
-            1576
+            1350,
+            788
           ]
         },
         {
@@ -389,16 +399,128 @@ const locomotivesGuide = [
         }
       ]
     },
-    [
-      "docs/images/dlg-train.png",
-      [
-        "A Train clearance margin külön tartalék. Az Entire train electrically detectable csak akkor indokolt, ha az utolsó jármű is megbízhatóan foglaltságot jelez. Egyébként az OFF után még maradhat kocsi a blokkban.",
-        "Train clearance margin is a separate allowance. Enable Entire train electrically detectable only if the last vehicle reliably maintains occupancy. Otherwise wagons may still be in the block after OFF.",
-        "Train clearance margin ist eine separate Reserve. Aktiviere Entire train electrically detectable nur, wenn auch das letzte Fahrzeug zuverlässig eine Belegung auslöst. Sonst können nach OFF noch Wagen im Block stehen."
-      ],
-      2076,
-      1146
-    ],
+    {
+      "blocks": [
+        {
+          "image": [
+            "docs/images/wagon-add.png",
+            [
+              "Üres listánál a sablonok középen is elérhetők. A három teherkocsihoz a Tillig 01500 sort válaszd.",
+              "With an empty roster, the templates also appear in the centre. Choose Tillig 01500 for the three freight wagons.",
+              "Bei leerer Liste erscheinen die Vorlagen auch in der Mitte. Wähle Tillig 01500 für die drei Güterwagen."
+            ],
+            1180,
+            738
+          ]
+        },
+        {
+          "text": [
+            "A név és a cikkszám ismétlődhet. Az egyedi vagonkód különbözteti meg a két fehér kocsit, például TH01 és TH02. A TH01 és a th01 azonos kódnak számít. A Másolás (Duplicate) új kódot ad a másolatnak. A személy- és teherkocsik csoportját a fejlécére kattintva nyithatod meg vagy csukhatod össze.",
+            "The name and item number can repeat. Give the two white vans distinct wagon codes such as TH01 and TH02. TH01 and th01 count as the same code. Duplicate assigns a fresh code to the copy. Click a passenger or freight group heading to expand or collapse it.",
+            "Name und Artikelnummer dürfen gleich sein. Vergib für die beiden weißen Wagen unterschiedliche Wagencodes, etwa TH01 und TH02. TH01 und th01 gelten als derselbe Code. Beim Duplizieren erhält die Kopie einen neuen Code. Ein Klick auf die Überschrift klappt die Gruppe der Reise- oder Güterwagen auf und zu."
+          ]
+        },
+        {
+          "text": [
+            "Válaszd ki a típust, és mérd meg a kocsit ütközőtől ütközőig milliméterben. A 01500 sablonban a 118 mm kiinduló érték, ellenőrizd a saját kocsidon. Hossz nélkül is menthetsz, de csatolni csak a hossz megadása után tudsz. A kép ikonjával feltölthetsz egy fotót, a jegyzetet a nagyítás ikonnal külön ablakban is szerkesztheted. Végül kattints a Mentés gombra.",
+            "Choose the type and measure the length over buffers in millimetres. Check the 118 mm default in the 01500 template against your own wagons. You can save a wagon without a length and couple it once you enter the measurement. Use the picture icon to upload a photo and the expand icon beside Notes for a larger editor. Click Save in Wagons.",
+            "Wähle den Wagentyp und miss die Länge über Puffer in Millimetern. Prüfe den Vorgabewert von 118 mm aus der Vorlage 01500 an deinen Wagen. Du kannst einen Wagen ohne Länge speichern und nach dem Eintragen der Länge ankuppeln. Über das Bildsymbol lädst du ein Foto hoch. Das Symbol neben den Notizen öffnet ein größeres Eingabefenster. Klicke im Wagenfenster auf Speichern."
+          ]
+        },
+        {
+          "image": [
+            "docs/images/wagon-catalog.png",
+            [
+              "A későbbi csatolás után a Bobó #18 · Car 1 gomb közvetlenül a Szerelvény fülre visz. A TH01 áll legközelebb a mozdonyhoz. Előbb mentsd a módosításaidat.",
+              "After coupling, Bobó #18 · Car 1 opens the locomotive’s Consist tab. TH01 is closest to the locomotive. Save any edits before using this shortcut.",
+              "Nach dem Ankuppeln führt Bobó #18 · Car 1 direkt zum Reiter Zugverband. TH01 steht der Lok am nächsten. Speichere vorher deine Änderungen."
+            ],
+            1180,
+            738
+          ]
+        },
+        {
+          "text": [
+            "A Statisztika fülön minden csatolt kocsi külön gyűjti a mozgó mozdony üzemidejét és becsült útját. A szóló fékpróba kimarad. Ha három kocsi együtt fut 1 km-t, az összesítés 3 km-rel nő. A teljes kocsihossz a listában lévő összes kocsit tartalmazza, a szabadokat is.",
+            "On the Statistics tab, each coupled wagon accumulates the locomotive’s running time and estimated distance while it moves. Solo brake trials are excluded. Three wagons travelling 1 km together add 3 km to the fleet total. Total wagon length includes uncoupled wagons too.",
+            "Im Reiter Statistik erhält jeder angekuppelte Wagen die Fahrzeit und die geschätzte Strecke der fahrenden Lok. Bremsversuche mit der Lok allein zählen nicht mit. Fahren drei Wagen gemeinsam 1 km, steigt die Summe um 3 km. Die Gesamtlänge umfasst auch die abgekuppelten Wagen."
+          ]
+        },
+        {
+          "image": [
+            "docs/images/wagon-statistics.png",
+            [
+              "Az öt kocsi együtt 778 mm hosszú. A Bobó szerelvényének hosszát a Szerelvény fülön ellenőrizd.",
+              "The five wagons total 778 mm. Use Consist to check the length of Bobó’s train.",
+              "Die fünf Wagen sind zusammen 778 mm lang. Die Länge von Bobós Zug findest du unter Zugverband."
+            ],
+            1180,
+            738
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "image": [
+            "docs/images/wagon-couple.png",
+            [
+              "A szürke SZ01 már a Szergejhez tartozik. Átcsatoláshoz először ott csatold le és ments, majd válaszd ki az új mozdonyt.",
+              "SZ01 is greyed out because it belongs to Szergej. To transfer it, uncouple it there and save before selecting the new locomotive.",
+              "SZ01 ist ausgegraut, weil der Wagen zu Szergej gehört. Kupple ihn dort ab und speichere, bevor du die neue Lok auswählst."
+            ],
+            1350,
+            788
+          ]
+        },
+        {
+          "text": [
+            "Vedd fel sorban a TH01, TH02 és TH03 kocsit. A fogantyúval húzd a sort a kívánt helyre, vagy használd a nyilakat. Az első sor mindig a mozdony melletti kocsi. A rajzon a kódok alapján ellenőrizd a sorrendet. A 115 mm-es Bobó és a három 118 mm-es kocsi együtt 469 mm. A 30 mm ráhagyással legalább 499 mm hasznos blokkhossz kell.",
+            "Add TH01, TH02 and TH03 in order. Drag a row by its handle or use the arrows. The first row always represents the wagon next to the locomotive. Check the codes on the diagram. Bobó measures 115 mm and the three 118 mm wagons add 354 mm. The train measures 469 mm and needs at least 499 mm of usable block length with a 30 mm margin.",
+            "Füge TH01, TH02 und TH03 der Reihe nach hinzu. Ziehe eine Zeile am Griff oder benutze die Pfeile. In der ersten Zeile steht immer der Wagen direkt an der Lok. Prüfe die Codes in der Zeichnung. Bobó ist 115 mm lang, die drei Wagen je 118 mm. Bei 469 mm Zuglänge und 30 mm Zuschlag brauchst du mindestens 499 mm nutzbare Blocklänge."
+          ]
+        },
+        {
+          "image": [
+            "docs/images/dlg-train.png",
+            [
+              "Húzott (Pull) állásban előremenetben a Bobó vezet. A TH01 a lista első sora, a rajzon közvetlenül a mozdony bal oldalán látható.",
+              "With Pull selected, Bobó leads in forward travel. TH01 is first in the list and immediately to the left of the locomotive in the diagram.",
+              "Bei Pull führt Bobó in Vorwärtsfahrt. TH01 steht in der Liste ganz oben und in der Zeichnung unmittelbar links neben der Lok."
+            ],
+            1350,
+            788
+          ]
+        },
+        {
+          "text": [
+            "A Húzott és a Tolt beállítás mindig a mozdony előremenetére vonatkozik. Ha ilyenkor a kocsik haladnak elöl, válaszd a Tolt lehetőséget. Irányváltáskor hagyd a kapcsolót és a sorrendet változatlanul. A Hub automatikusan felcseréli a húzást és a tolást. Csak akkor kapcsold be a teljes szerelvény érzékelését, ha mindkét vége megbízhatóan foglaltságot jelez. Ha csak a mozdony érzékelhető, toláskor a Hub a kocsik hosszával rövidebb utat hagy a mozdonynak. A megállás számítását a 14. fejezet mutatja be.",
+            "Pull and Push describe forward travel. Choose Push if the wagons lead when the locomotive runs forward. Leave the switch and wagon order unchanged when reversing. The Hub swaps pulling and pushing automatically. Enable Entire train electrically detectable only if both ends reliably trigger occupancy. If only the locomotive is detected, the Hub reduces its available travel by the length of the leading wagons. Chapter 14 explains the stop calculation.",
+            "Pull und Push beziehen sich auf die Vorwärtsfahrt der Lok. Wähle Push, wenn dabei die Wagen vorausfahren. Beim Richtungswechsel bleiben Einstellung und Reihenfolge gleich. Der Hub wechselt automatisch zwischen Ziehen und Schieben. Aktiviere die elektrische Erkennung des gesamten Zuges nur, wenn beide Zugenden zuverlässig eine Belegtmeldung auslösen. Wird nur die Lok erkannt, verkürzt der Hub ihren verfügbaren Fahrweg um die Länge der vorausfahrenden Wagen. Kapitel 14 erklärt die Berechnung."
+          ]
+        },
+        {
+          "image": [
+            "docs/images/wagon-push.png",
+            [
+              "Tolt (Push) állásban előremenetben a TH03 ér be elsőként. A teljes hossz ugyanannyi marad. Mentsd a tényleges összeállítást. Kocsicsere után a jóváhagyott mozdonyprofil megmarad.",
+              "With Push selected, TH03 enters first in forward travel. The total length stays the same. Save the actual configuration. Changing wagons preserves the approved locomotive profile.",
+              "Bei Push fährt TH03 bei Vorwärtsfahrt zuerst ein. Die Gesamtlänge bleibt gleich. Speichere die tatsächliche Zusammenstellung. Beim Wagenwechsel bleibt das freigegebene Lokprofil erhalten."
+            ],
+            1350,
+            788
+          ]
+        },
+        {
+          "text": [
+            "Az × egy kocsit választ le, az Összes lecsatolása az összeset. Hosszmódosítás vagy törlés előtt csatold le a kocsit, és mentsd a mozdonyt. Ha nem vezetsz kocsilistát, add meg kézzel a kocsik együttes hosszát. Az első csatolás felülírja a kézi értéket. Az utolsó kocsi levételekor a kocsihossz 0 mm-re áll vissza.",
+            "Use × to uncouple one wagon or Uncouple all to remove the whole set. Uncouple a wagon and save the locomotive before changing its length or deleting it. If you have no roster, enter Total wagon length manually. Coupling the first wagon replaces the manual value. Uncoupling the last resets it to 0 mm.",
+            "Mit × kuppelst du einen Wagen ab, mit Alle abkuppeln (Uncouple all) alle Wagen. Kupple den Wagen ab und speichere die Lok, bevor du seine Länge änderst oder ihn löschst. Ohne Wagenliste kannst du die Gesamtlänge der Wagen von Hand eingeben. Der erste angekuppelte Wagen ersetzt diesen Wert. Nach dem Abkuppeln des letzten Wagens steht die Wagenlänge auf 0 mm."
+          ]
+        }
+      ]
+    },
     [
       "docs/images/loco-values.png",
       [
@@ -409,7 +531,36 @@ const locomotivesGuide = [
       1344,
       620
     ],
-    null,
+    {
+      "blocks": [
+        {
+          "text": [
+            "Ha kocsi hozzáadása után a No approved profile üzenetet látod, új próba indítása előtt nézd meg a fül tetejét. Ha megjelenik a Mentett fékmérések panel, ellenőrizd a nevet, a címet és a DCC-fokozatot. Csak akkor pipáld ki a megerősítést, ha a mérések ugyanezzel a mozdonnyal, kocsik nélkül, változatlan dekóderiránnyal és beállításokkal készültek. Kattints a Mentett mérések jóváhagyása gombra. A mozdony állva marad.",
+            "If you see No approved profile after adding a wagon, check the top of the tab before starting a new trial. If Stored braking measurements appears, verify the locomotive name, address and DCC step. Tick the box only if you took those measurements with this same locomotive alone, with the same decoder direction and settings. Click Approve stored measurements. The locomotive stays stopped.",
+            "Erscheint nach dem Ankuppeln No approved profile, prüfe vor einem neuen Versuch den oberen Bereich der Registerkarte. Wenn dort Stored braking measurements erscheint, kontrolliere Lokname, Adresse und DCC-Fahrstufe. Setze das Häkchen nur, wenn du diese Werte mit derselben Lok ohne Wagen, bei gleicher Decoder-Fahrtrichtung und unveränderten Einstellungen gemessen hast. Klicke auf Approve stored measurements. Die Lok bleibt stehen."
+          ]
+        },
+        {
+          "image": [
+            "docs/images/dlg-solo-restore.png",
+            [
+              "A korábbi méréseket az Approve stored measurements gombbal fogadhatod el. Ha a feltételek nem teljesülnek vagy bizonytalan vagy, végezz új próbát. A Start trial új tanítást kezd, és törli az adott DCC-fokozat korábbi méréseit.",
+              "If you cannot confirm how the measurements were taken, run a new trial. Start trial begins a new session and clears the previous measurements for that DCC step.",
+              "Wenn du die Messbedingungen nicht bestätigen kannst, führe einen neuen Versuch durch. Start trial beginnt eine neue Messreihe und löscht die bisherigen Messwerte dieser Fahrstufe."
+            ],
+            1485,
+            281
+          ]
+        },
+        {
+          "text": [
+            "Az első próbához általában megtarthatod a dekóder beállításait. A CV a dekóder számozott beállítása. A CV3 a gyorsítást, a CV4 a lassítást szabályozza.",
+            "You can usually keep the current decoder settings for the first trial. A CV is a numbered decoder setting. CV3 controls acceleration and CV4 controls deceleration.",
+            "Für den ersten Versuch kannst du die Decodereinstellungen meist beibehalten. Eine CV ist eine nummerierte Einstellung im Decoder. CV3 steuert die Beschleunigung, CV4 die Verzögerung."
+          ]
+        }
+      ]
+    },
     null,
     null,
     [
@@ -425,33 +576,84 @@ const locomotivesGuide = [
     [
       "docs/images/dlg-geometry.png",
       [
-        "A példában 2110 mm a mérési út. Megállás után a szélső piros nyilak szerint mérj a célblokk belépési határától a vonat elejéig. C-ben balról, A-ban jobbról mérj, és mindkét irányban pozitív értéket adj meg milliméterben.",
-        "The example uses 2110 mm between sensor events. After stopping, follow the outer red arrows and measure from the entry boundary to the front of the train. Measure from the left in C and from the right in A. Enter positive millimetres in both directions.",
-        "Im Beispiel liegen 2110 mm zwischen den Meldungen. Miss nach dem Halt entlang der äußeren roten Pfeile von der Einfahrgrenze bis zur Zugspitze. Miss in C von links und in A von rechts. Gib in beiden Richtungen positive Millimeterwerte ein."
+        "A középső nyíl a 2110 mm-es mérési utat szemlélteti. Megálláskor a szélső piros nyilakat kövesd. A szaggatott belépési határtól a mozdony menetirány szerinti elejéig mérj, A-ban balra, C-ben jobbra. Mindkét érték pozitív, milliméterben.",
+        "The middle arrow represents the 2110 mm of travel between sensor events. After stopping, follow the outer red arrows. Measure from the dashed entry boundary to the leading end of the locomotive, leftwards in A and rightwards in C. Enter positive millimetres in both directions.",
+        "Der mittlere Pfeil zeigt die 2110 mm lange Messstrecke zwischen den Meldungen. Folge nach dem Halt den äußeren roten Pfeilen. Miss von der gestrichelten Einfahrgrenze bis zum vorausfahrenden Ende der Lok, in A nach links und in C nach rechts. Gib in beiden Richtungen positive Millimeterwerte ein."
       ],
-      1680,
-      874
+      1434,
+      522
     ],
     [
       "docs/images/dlg-trial.png",
       [
-        "A figyelmeztetés az új próba feltételeit vizsgálja. Egy korábban elfogadott profil ettől még látható marad.",
-        "The warning applies to a new trial. A previously approved profile may still be visible.",
-        "Die Warnung betrifft den neuen Versuch. Ein früher bestätigtes Profil kann weiterhin sichtbar sein."
+        "Ellenőrizd a figyelmeztetés minden sorát. A jelölőnégyzetet csak a kocsik lekapcsolása és a tesztpálya elkülönítése után pipáld ki.",
+        "Check each warning. Tick the confirmation box only after uncoupling all wagons and isolating the test track.",
+        "Prüfe alle Warnungen. Setze das Häkchen erst, wenn alle Wagen abgekuppelt sind und die Teststrecke isoliert ist."
       ],
-      1680,
-      1110
+      1485,
+      836
     ],
-    [
-      "docs/images/dlg-profile.png",
-      [
-        "A Szergej mentett profilja három-három próbából áll. A Next hold a nullás sebességparancs előtti késleltetés. DCC 20-nál előre 2,881 s, hátra 6,960 s.",
-        "Szergej’s saved profile has three trials per direction. Next hold is the delay before the speed-zero command. At step 20 it is 2.881 s forward and 6.960 s in reverse.",
-        "Das gespeicherte Profil der Szergej enthält je drei Versuche. Next hold ist die Verzögerung vor Fahrstufe null. Bei Fahrstufe 20 sind es vorwärts 2,881 s und rückwärts 6,960 s."
-      ],
-      2056,
-      524
-    ],
+    {
+      "blocks": [
+        {
+          "text": [
+            "2. Finomhangolás. A következő menetekben a Hub késlelteti a nullparancsot. A mért befutást írd be, ne a hiányzó távolságot. Ha a cél 380 mm és 360 mm-t mértél, a beírandó érték 360. A kijelzett −20 mm korai megállást jelent, a pozitív hiba túlfutást. A két irány alapmérése változatlan marad.",
+            "2. Fine-tuning. On later passes the Hub delays the zero-speed command. Enter the distance you measured. For a target of 380 mm and a stop at 360 mm, enter 360. The displayed error of −20 mm means the locomotive stopped short. A positive error means an overshoot. Both baselines stay fixed.",
+            "2. Feinabstimmung. Bei den nächsten Fahrten sendet der Hub Fahrstufe null mit Verzögerung. Gib die gemessene Strecke ein. Liegt das Ziel bei 380 mm und hält die Lok bei 360 mm, gib 360 ein. Die Anzeige −20 mm bedeutet, dass die Lok zu früh gehalten hat. Ein positiver Wert bedeutet, dass sie über das Ziel hinausgefahren ist. Beide Basiswerte bleiben erhalten."
+          ]
+        },
+        {
+          "image": [
+            "docs/images/dlg-solo-fine.png",
+            [
+              "A hátrameneti alapmérés 125 mm. A finomhangoló próbán 380 mm a mért befutás, így a hiba 0 mm.",
+              "The reverse baseline is 125 mm. The locomotive reached 380 mm on this fine-tuning pass, giving zero error.",
+              "Die Basismessung für die Rückwärtsfahrt ergab 125 mm. Bei der Feinabstimmung erreicht die Lok 380 mm und damit genau das Ziel."
+            ],
+            1536,
+            1128
+          ]
+        },
+        {
+          "text": [
+            "3. Védelmi megállás. Ha a belépési sebesség több mint 5%-kal eltér az irányhoz rögzített alapértéktől, a Hub azonnal fékez. Válaszd a Mérés kihagyása gombot. Mindkét irány korábbi eredménye megmarad. A mozdony csak a Próba folytatása gombbal indul el.",
+            "3. Protective stop. If the approach speed differs from that direction’s baseline speed by more than 5%, the Hub brakes immediately. Choose Skip measurement to preserve both directions’ results. The locomotive stays stopped until you press Continue trial.",
+            "3. Schutzhalt. Weicht die Einfahrgeschwindigkeit um mehr als 5 % vom Basiswert der jeweiligen Richtung ab, bremst der Hub sofort. Wähle Skip measurement. Die bisherigen Ergebnisse beider Richtungen bleiben erhalten. Erst Continue trial setzt die Lok wieder in Bewegung."
+          ]
+        },
+        {
+          "image": [
+            "docs/images/dlg-solo-guard.png",
+            [
+              "Itt 48 helyett 51,6 mm/s a sebesség. Tartós eltérésnél a kihagyás után az Új alapmérés kérése gombbal csak ezt az irányt mérheted újra. A régi értékeket a Hub az új alapmérés rögzítésekor cseréli le.",
+              "Here the approach speed was 51.6 mm/s instead of 48. If the difference persists, select Request new baseline after skipping. The Hub replaces that direction’s measurements only when you record the new baseline.",
+              "Hier beträgt die Geschwindigkeit 51,6 statt 48 mm/s. Bei anhaltender Abweichung kannst du nach dem Überspringen mit Request new baseline eine neue Basismessung anfordern. Der Hub ersetzt die Messwerte dieser Richtung erst beim Speichern der neuen Basis."
+            ],
+            1536,
+            672
+          ]
+        },
+        {
+          "text": [
+            "4. Jóváhagyás. Irányonként egy alapmérés és legalább egy finomhangoló próba szükséges. Ha a Hub ellenőrző próbát kér, azt is végezd el. Az OK-APPROVED az utolsó méréssel együtt menti a profilt. Ha már OK-t nyomtál, a Finish gombbal fejezheted be. Az Abort elveti a folyamatban lévő tanítást.",
+            "4. Approval. Record a baseline and at least one fine-tuning stop in each direction. Complete any additional verification the Hub requests. OK-APPROVED saves the profile including the last measurement. If you already pressed OK, select Finish. Abort discards the current training session.",
+            "4. Freigabe. Für jede Richtung brauchst du eine Basismessung und mindestens einen Halt zur Feinabstimmung. Führe auch die vom Hub angeforderten Kontrollfahrten durch. OK-APPROVED speichert das Profil einschließlich der letzten Messung. Hast du schon OK gedrückt, wähle Finish. Abort verwirft die laufende Messreihe."
+          ]
+        },
+        {
+          "image": [
+            "docs/images/dlg-profile.png",
+            [
+              "A jóváhagyott példában két mérés tartozik mindkét irányhoz. A Next hold a nullparancsig tartó késleltetés a próba célpontjához. Automatikus menetnél a Hub a tényleges szerelvényhez és blokkhoz újraszámolja.",
+              "The approved example has two measurements per direction. Next hold is the delay before speed zero for the trial target. In automatic operation the Hub recalculates the delay for the actual train and block.",
+              "Das freigegebene Beispiel enthält zwei Messungen je Richtung. Next hold zeigt die Wartezeit bis zur Fahrstufe null für das Versuchsziel. Im Automatikbetrieb berechnet der Hub die Wartezeit für den tatsächlichen Zug und Block neu."
+            ],
+            1485,
+            383
+          ]
+        }
+      ]
+    },
     [
       "docs/images/dlg-history.png",
       [

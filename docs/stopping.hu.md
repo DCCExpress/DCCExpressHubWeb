@@ -1,6 +1,6 @@
 # Precíziós fékezés a pályán
 
-A fékpróba a mozdony viselkedését tanítja meg. A blokkban azt adod meg, hol szeretnél megállni. A kettőt a beállított utazósebesség és a belépési érzékelő kapcsolja össze.
+A fékpróbát mindig a kocsik nélküli mozdonnyal végezd a 13. fejezet szerint. Itt már a teljes szerelvény megállását tervezzük. A blokkban adod meg a célt, a Hub pedig a menetirány, az érzékelés és a jóváhagyott fékprofil alapján számolja ki a fékezés kezdetét.
 
 ## Próbáld ki · Mikor kezdjen fékezni a Bobó?
 
@@ -16,7 +16,7 @@ A precíziós fékezés az adott utazósebességnél mért fékúttal számol. H
 
 ## 1. Elfér a teljes szerelvény?
 
-A blokk hasznos hossza legalább a mozdony, az összes kocsi és a tartalék összege legyen. Példánkban 200 + 160 + 10 = 370 mm a minimum. A 400 mm-es blokkban a 360 mm-es szerelvény két végére összesen 40 mm jut. A 10 mm tartalék fele, azaz legalább 5 mm kell mindkét végén.
+A blokk hasznos hossza legalább a mozdony, az összes kocsi és a tartalék összege legyen. Példánkban 200 + 160 + 10 = 370 mm a minimum. A 400 mm-es blokkban a 360 mm-es szerelvény két végére összesen 40 mm jut. A 10 mm tartalék fele, azaz legalább 5 mm kell mindkét végén. Ha csak a mozdony érzékelhető, és a 160 mm-nyi kocsi halad elöl, a foglaltság jelzésekor a szerelvény eleje már ennyivel beljebb van. A 395 mm-es célhoz a Hub a mozdonyra 235 mm-rel számol. Visszafelé a mozdony ér be elsőként, így a teljes 395 mm-rel számol. Ha a szerelvény mindkét vége érzékelhető, egyik irányban sem vonja le a kocsihosszt. Kocsicsere után ellenőrizd az első megállásokat mindkét irányban, mert a terhelés a tényleges fékutat is módosíthatja.
 
 ## 2a. Kapcsold be a precíziós fékezést
 
@@ -66,8 +66,16 @@ Nyisd meg a Debug ablakot, majd kattints a Refresh snapshot melletti Féknapló 
 
 ![A Féknaplót a Runtime Debug ablak tetején találod. A megnyitásához nem kell frissítened a pillanatképet.](images/brake-log-open.png)
 
+## Mennyivel tért el a sebesség a fékpróbától?
+
+Keresd meg a mozdony nevét, címét, a célblokkot, a menetirányt és a DCC-fokozatot. A Brake trial az azonos irányhoz és fokozathoz tartozó legutóbbi jóváhagyott próba sebessége. A Measured average az adott menet átlagsebessége az induló szakasz felszabadulása (OFF) és a cél foglalttá válása (ON) között. A Difference from trial a kettő eltérését mutatja. A pozitív érték gyorsabb, a negatív lassabb menetet jelent. Az eltérés −5% és +5% között a határértékekkel együtt zöld, ezen kívül narancssárga.
+
+![A BR110 referenciaértéke 80 mm/s. A régebbi menetben 82 mm/s volt az átlag (+2,5%, zöld), a legutóbbiban 74 mm/s (−7,5%, narancssárga). A 78 mm/s az időzítéshez használt sebesség.](images/brake-log.png)
+
+## Miért hiányzik a színes összehasonlítás?
+
+Csak a fékpróbához mentett mérési szakaszon számítható eltérés. Ugyanazon az úton haladj végig, akár visszafelé. Más útvonal, hiányzó mérési távolság vagy érvénytelen OFF–ON idő esetén a napló az okot jelzi. Ha a teljes szerelvény érzékelhető és kocsik is vannak rajta, a kocsik megváltoztatják a jelzések időpontját, így az összehasonlítás kimarad. Ne kapcsold ki emiatt az érzékelést. Ismétlődő narancssárga értéknél ellenőrizd a terhelést és a gyorsításhoz rendelkezésre álló utat. A kijelzés önmagában nem módosítja a fékezést.
+
 ## Mennyi többletutat okozhat a késés?
 
-A szimulált példában a Szergejnek a B1 blokk elejétől 400 mm-re kell megállnia. Az alapfékút 200 mm, így fékezés előtt még 200 mm-t kell haladnia. Ez 100 mm/s sebességnél 2 másodperc. A Hub ezt az időt a foglaltságjelzés beérkezésétől számolja. Az időzítő 4 ms-ot késett, a parancs elküldése 6 ms-ig tartott. A 10 ms alatt a mozdony becslés szerint még 1 mm-t tett meg.
-
-![A DCC 0 sent azt jelzi, hogy a Hub elküldte a megállási parancsot. Az Est. extra travel az időzítésből becsült többletút. A tényleges megállási helyet a pályán ellenőrizd.](images/brake-log.png)
+A Planned hold a foglaltságjelzés beérkezésétől a tervezett fékparancsig tart. A fenti példában ez 1600 ms. Az időzítő késése (Timer lag) 2 ms, a parancs küldése (Command duration) 5 ms. A Hub a Speed used for timing értékével számol, így a becsült többletút (Est. extra travel) 78 × 0,007 ≈ 0,55 mm. A DCC 0 sent a parancs elküldését igazolja. A tényleges megállási helyet a pályán ellenőrizd.

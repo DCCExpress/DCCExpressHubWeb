@@ -10,13 +10,13 @@ In the panel on the right, open Movements → Sequential. The blue New button wi
 
 ## Track plan · Choose the starting block
 
-Name the sequence and click the green outline around C1. The number 1 marks your starting point. Green outlines now show the destinations you can choose from C1. Scroll to zoom, drag to pan and click the crosshair to fit the whole layout.
+Name the sequence and click the green outline around C1. The number 1 marks your starting point. Green outlines now show the destinations you can choose from C1. Scroll to zoom, drag to pan and click the crosshair to fit the whole layout. Track colours in the editor omit live occupancy. Check the main layout before starting.
 
 ![Orange C1 marks the current end of the plan. A green outline means you can select the block. Check occupancy separately before starting.](images/seq-map-start.png)
 
 ## Choose an alternative route from the list
 
-Click A1. If only one route leads there, the Hub adds it immediately. With several routes, an orange border highlights the list on the right. Hover over each row and follow the green arrows on the plan. Click the row you want to add. Back lets you choose another destination.
+Click A1. If only one route leads there, the Hub adds it immediately. With several routes, an orange border highlights the list on the right. Hover over each row and follow the green arrows on the plan. Click the row you want to add. Back lets you choose another destination. In both editors, FORWARD and REVERSE indicate which way the train leaves the starting block on the track plan. The Hub uses the locomotive’s orientation to determine its driving direction. After a reversing loop, the locomotive can keep moving forward on a route marked REVERSE.
 
 ![FORWARD approaches A1 from the left and REVERSE from the right. Choose FORWARD for this example. The selected route turns blue.](images/seq-map-alternatives.png)
 
@@ -52,7 +52,7 @@ In the layout editor, assign the correct detector to A1 and enter the actual tur
 
 Enter A1 → C1 → A1 as the name. This is just a label. Choose the actual routes with Add route. Leave Enabled on to allow starting. The Hub uses the cruising speed of the locomotive that starts the run.
 
-![Add route at the bottom left opens the route picker.](images/seq-new.png)
+![The empty list explains the direction labels above Add route.](images/seq-new.png)
 
 ## 3. Outbound via B1
 
@@ -64,7 +64,7 @@ Enter A1 in FROM and C1 in TO. Both rows have the same endpoints under Path. Com
 
 Click Add route again. FROM is locked to C1, where the previous route ends. Enter A1 as the destination and select C1 → B2 → A1. If nothing matches, clear the destination filter. If the route is still missing, check the saved routes under Routes.
 
-![The selected route determines direction. The return route has an orange REVERSE badge.](images/seq-return.png)
+![The orange REVERSE badge shows the route’s departure direction. It does not command the locomotive to run backwards.](images/seq-return.png)
 
 ## 5. Set the waits
 

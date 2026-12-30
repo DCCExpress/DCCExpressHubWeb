@@ -1,6 +1,6 @@
 # Locomotives – Loks einrichten
 
-Öffne LOCOS in der Symbolleiste des Layout Panels. Richte die Tasten am Beispiel der Csörgő 2182 ein. Am Beispiel der Szergej siehst du, wie die Zuglänge den Bremsversuch beeinflusst. Ein Klick öffnet das Bild in voller Auflösung.
+Öffne in der Symbolleiste des Gleisplans die Lok- und Wagenliste. Am Beispiel der Csörgő richtest du Funktionen ein, mit Bobó stellst du einen Zug zusammen. Führe Bremsversuche immer mit der Lok allein durch. Klicke auf ein Bild, um es zu vergrößern.
 
 ## Lokliste und Speichern
 
@@ -52,11 +52,37 @@ Bei einer anderen Lok liegt das kurze Hornsignal vielleicht auf F5. Wähle dort 
 
 In älteren Listen behält der erste Eintrag seinen Namen. Bei weiteren gleichnamigen Einträgen ergänzt der Hub die ID, zum Beispiel Short horn #4. Bestehende Zuordnungen bleiben erhalten. Prüfe die Namen und speichere die Liste.
 
-## Advanced settings · Zugabmessungen
+## Wagons · Wagen anlegen
 
-Wähle Train type. Gib unter Locomotive length (mm) die Länge der Lok ein und unter Total wagon length (mm) die Gesamtlänge aller Wagen ohne Lok. Für eine 200 mm lange Szergej mit zwei je 80 mm langen Wagen gibst du 200 und 160 ein. Der gesamte Zug ist 360 mm lang. In Richtung des Forward-Pfeils zieht (Pull) oder schiebt (Push) die Lok die Wagen. Die Längenangaben bleiben in beiden Fällen gleich.
+Öffne in der Symbolleiste des Gleisplans neben den Loks das Fenster Wagen. Lege jeden vorhandenen Wagen einmal an. Wähle unter Neu (Add) einen neuen Wagen oder eine Vorlage. Mit Tillig 01500 erhältst du zwei weiße Schiebewandwagen Hbis-tt und einen Containertragwagen Sgmmns.
 
-![Train clearance margin ist eine separate Reserve. Aktiviere Entire train electrically detectable nur, wenn auch das letzte Fahrzeug zuverlässig eine Belegung auslöst. Sonst können nach OFF noch Wagen im Block stehen.](images/dlg-train.png)
+![Bei leerer Liste erscheinen die Vorlagen auch in der Mitte. Wähle Tillig 01500 für die drei Güterwagen.](images/wagon-add.png)
+
+Name und Artikelnummer dürfen gleich sein. Vergib für die beiden weißen Wagen unterschiedliche Wagencodes, etwa TH01 und TH02. TH01 und th01 gelten als derselbe Code. Beim Duplizieren erhält die Kopie einen neuen Code. Ein Klick auf die Überschrift klappt die Gruppe der Reise- oder Güterwagen auf und zu.
+
+Wähle den Wagentyp und miss die Länge über Puffer in Millimetern. Prüfe den Vorgabewert von 118 mm aus der Vorlage 01500 an deinen Wagen. Du kannst einen Wagen ohne Länge speichern und nach dem Eintragen der Länge ankuppeln. Über das Bildsymbol lädst du ein Foto hoch. Das Symbol neben den Notizen öffnet ein größeres Eingabefenster. Klicke im Wagenfenster auf Speichern.
+
+![Nach dem Ankuppeln führt Bobó #18 · Car 1 direkt zum Reiter Zugverband. TH01 steht der Lok am nächsten. Speichere vorher deine Änderungen.](images/wagon-catalog.png)
+
+Im Reiter Statistik erhält jeder angekuppelte Wagen die Fahrzeit und die geschätzte Strecke der fahrenden Lok. Bremsversuche mit der Lok allein zählen nicht mit. Fahren drei Wagen gemeinsam 1 km, steigt die Summe um 3 km. Die Gesamtlänge umfasst auch die abgekuppelten Wagen.
+
+![Die fünf Wagen sind zusammen 778 mm lang. Die Länge von Bobós Zug findest du unter Zugverband.](images/wagon-statistics.png)
+
+## Consist · Zugverband zusammenstellen
+
+Führe den Bremsversuch mit der Lok allein durch. Kupple danach die Wagen an und wähle Bobó im Lokfenster. Stelle im Reiter Zugverband (Consist) den Zugtyp, die Länge der Lok allein und den Sicherheitszuschlag ein. Suche unter Wagen ankuppeln (Couple wagon) nach Name oder Code. Beginne mit dem Wagen direkt an der Lok und füge die weiteren der Reihe nach hinzu.
+
+![SZ01 ist ausgegraut, weil der Wagen zu Szergej gehört. Kupple ihn dort ab und speichere, bevor du die neue Lok auswählst.](images/wagon-couple.png)
+
+Füge TH01, TH02 und TH03 der Reihe nach hinzu. Ziehe eine Zeile am Griff oder benutze die Pfeile. In der ersten Zeile steht immer der Wagen direkt an der Lok. Prüfe die Codes in der Zeichnung. Bobó ist 115 mm lang, die drei Wagen je 118 mm. Bei 469 mm Zuglänge und 30 mm Zuschlag brauchst du mindestens 499 mm nutzbare Blocklänge.
+
+![Bei Pull führt Bobó in Vorwärtsfahrt. TH01 steht in der Liste ganz oben und in der Zeichnung unmittelbar links neben der Lok.](images/dlg-train.png)
+
+Pull und Push beziehen sich auf die Vorwärtsfahrt der Lok. Wähle Push, wenn dabei die Wagen vorausfahren. Beim Richtungswechsel bleiben Einstellung und Reihenfolge gleich. Der Hub wechselt automatisch zwischen Ziehen und Schieben. Aktiviere die elektrische Erkennung des gesamten Zuges nur, wenn beide Zugenden zuverlässig eine Belegtmeldung auslösen. Wird nur die Lok erkannt, verkürzt der Hub ihren verfügbaren Fahrweg um die Länge der vorausfahrenden Wagen. Kapitel 14 erklärt die Berechnung.
+
+![Bei Push fährt TH03 bei Vorwärtsfahrt zuerst ein. Die Gesamtlänge bleibt gleich. Speichere die tatsächliche Zusammenstellung. Beim Wagenwechsel bleibt das freigegebene Lokprofil erhalten.](images/wagon-push.png)
+
+Mit × kuppelst du einen Wagen ab, mit Alle abkuppeln (Uncouple all) alle Wagen. Kupple den Wagen ab und speichere die Lok, bevor du seine Länge änderst oder ihn löschst. Ohne Wagenliste kannst du die Gesamtlänge der Wagen von Hand eingeben. Der erste angekuppelte Wagen ersetzt diesen Wert. Nach dem Abkuppeln des letzten Wagens steht die Wagenlänge auf 0 mm.
 
 ## Mechanical counters · Strecke und Betriebsstunden
 
@@ -64,9 +90,15 @@ Kilometre counter und Operating hours gehören zur einzelnen Lok. Calibrated max
 
 ![120 km/h kalibriert die Anzeige. Die DCC-Fahrstufen stellst du unter General ein.](images/loco-values.png)
 
-## Precision Braking · Muss ich den Decoder vor dem Bremsversuch einstellen?
+## Precision Braking · Bremsversuch mit der Lok allein
 
-Für den ersten Bremsversuch kannst du die bisherigen Einstellungen meist beibehalten. Eine CV (Configuration Variable) ist eine nummerierte Einstellung im Decoder. Die Nummer bezeichnet die Einstellung, der zugehörige Wert bestimmt das Verhalten der Lok. Beim Bremsversuch misst du, wo die Zugspitze zum Stehen kommt. Aus der eingegebenen Entfernung berechnet der Hub, wie lange er nach der Einfahrmeldung warten soll, bevor er Fahrstufe null sendet. CV3 und CV4 helfen dir, das Verhalten der Lok zu verstehen.
+Kupple alle Wagen ab. Lass die gespeicherte Wagenlänge und die Einstellung Pull oder Push unverändert. Der Hub ermittelt das Bremsverhalten der Lok in beiden Richtungen bei der gespeicherten Reisegeschwindigkeit. Kupple die Wagen erst nach Abschluss des Versuchs wieder an.
+
+Erscheint nach dem Ankuppeln No approved profile, prüfe vor einem neuen Versuch den oberen Bereich der Registerkarte. Wenn dort Stored braking measurements erscheint, kontrolliere Lokname, Adresse und DCC-Fahrstufe. Setze das Häkchen nur, wenn du diese Werte mit derselben Lok ohne Wagen, bei gleicher Decoder-Fahrtrichtung und unveränderten Einstellungen gemessen hast. Klicke auf Approve stored measurements. Die Lok bleibt stehen.
+
+![Wenn du die Messbedingungen nicht bestätigen kannst, führe einen neuen Versuch durch. Start trial beginnt eine neue Messreihe und löscht die bisherigen Messwerte dieser Fahrstufe.](images/dlg-solo-restore.png)
+
+Für den ersten Versuch kannst du die Decodereinstellungen meist beibehalten. Eine CV ist eine nummerierte Einstellung im Decoder. CV3 steuert die Beschleunigung, CV4 die Verzögerung.
 
 ## CV3 – Reicht die Strecke zum Beschleunigen?
 
@@ -86,19 +118,29 @@ Der experimentelle Versuch sendet echte Fahrbefehle ohne Fahrstraßenreservierun
 
 Der Hub misst die Geschwindigkeit bei jeder Fahrt neu. Gib unter Travel distance die Strecke zwischen der Freimeldung des Startblocks (OFF) und der Belegtmeldung des Zielblocks (ON) ein. In beiden Richtungen muss OFF zuerst eintreffen. Überlappen sich die Belegungen, wähle eine längere Messstrecke. Der Versuch verwendet keine gespeicherte Geschwindigkeitskalibrierung. Gib nach einem Fahrwegwechsel die Messstrecke für den neuen Fahrweg ein.
 
-![Im Beispiel liegen 2110 mm zwischen den Meldungen. Miss nach dem Halt entlang der äußeren roten Pfeile von der Einfahrgrenze bis zur Zugspitze. Miss in C von links und in A von rechts. Gib in beiden Richtungen positive Millimeterwerte ein.](images/dlg-geometry.png)
+![Der mittlere Pfeil zeigt die 2110 mm lange Messstrecke zwischen den Meldungen. Folge nach dem Halt den äußeren roten Pfeilen. Miss von der gestrichelten Einfahrgrenze bis zum vorausfahrenden Ende der Lok, in A nach links und in C nach rechts. Gib in beiden Richtungen positive Millimeterwerte ein.](images/dlg-geometry.png)
 
 ## Warum ist Start trial gesperrt?
 
-Desired front clearance ist der gewünschte Abstand zwischen Zugspitze und Blockende. Ein 360 mm langer Zug lässt im 400-mm-Block insgesamt 40 mm für beide Enden. Die gewünschten 200 mm vorn passen nicht. Prüfe beide Blöcke. Der Zug muss vor der Einfahrt die Reisegeschwindigkeit erreichen. Bestätige die Trennung nur, wenn die Bedingungen erfüllt sind.
+Die Lok muss mit dem gewünschten Abstand vor der Lokspitze in beide Endblöcke passen. Im Bild benötigen die 200 mm lange Lok und 220 mm Abstand zusammen 420 mm. Beide Blöcke sind nur 400 mm lang. Im weiteren Beispiel wählen wir 20 mm Abstand. Der Zielpunkt liegt damit 380 mm hinter der Einfahrgrenze. Die Lok muss vor der Einfahrt die Reisegeschwindigkeit erreichen.
 
-![Die Warnung betrifft den neuen Versuch. Ein früher bestätigtes Profil kann weiterhin sichtbar sein.](images/dlg-trial.png)
+![Prüfe alle Warnungen. Setze das Häkchen erst, wenn alle Wagen abgekuppelt sind und die Teststrecke isoliert ist.](images/dlg-trial.png)
 
-## Messen und bestätigen
+## Basismessung, Feinabstimmung und Freigabe
 
-ARRIVED bedeutet, dass der Zielmelder ausgelöst hat. Warte bis zum Stillstand und gib die gemessene Einfahrtiefe ein. Ein positiver Last error bedeutet, dass der Zug zu weit gefahren ist, ein negativer, dass er zu früh gehalten hat. Miss bei einer Rückfrage erneut. Sperrt der Hub die Eingabe, prüfe den Wert, die Messstrecke und die Reihenfolge der Meldungen. Nach OK kann die Rückfahrt beginnen. OK – Approved übernimmt das Ergebnis und beendet den Versuch. Abort bricht ihn ab.
+1. Basismessung. Bei der ersten Einfahrt sendet der Hub sofort Fahrstufe null. ARRIVED bedeutet, dass der Melder ausgelöst hat. Warte bis zum Stillstand, miss die Strecke ab der Einfahrgrenze, trage sie ein und drücke OK. Die Lok bleibt stehen. Continue trial startet die Rückfahrt. Für die Gegenrichtung wird eine eigene Basis ermittelt.
 
-![Das gespeicherte Profil der Szergej enthält je drei Versuche. Next hold ist die Verzögerung vor Fahrstufe null. Bei Fahrstufe 20 sind es vorwärts 2,881 s und rückwärts 6,960 s.](images/dlg-profile.png)
+2. Feinabstimmung. Bei den nächsten Fahrten sendet der Hub Fahrstufe null mit Verzögerung. Gib die gemessene Strecke ein. Liegt das Ziel bei 380 mm und hält die Lok bei 360 mm, gib 360 ein. Die Anzeige −20 mm bedeutet, dass die Lok zu früh gehalten hat. Ein positiver Wert bedeutet, dass sie über das Ziel hinausgefahren ist. Beide Basiswerte bleiben erhalten.
+
+![Die Basismessung für die Rückwärtsfahrt ergab 125 mm. Bei der Feinabstimmung erreicht die Lok 380 mm und damit genau das Ziel.](images/dlg-solo-fine.png)
+
+3. Schutzhalt. Weicht die Einfahrgeschwindigkeit um mehr als 5 % vom Basiswert der jeweiligen Richtung ab, bremst der Hub sofort. Wähle Skip measurement. Die bisherigen Ergebnisse beider Richtungen bleiben erhalten. Erst Continue trial setzt die Lok wieder in Bewegung.
+
+![Hier beträgt die Geschwindigkeit 51,6 statt 48 mm/s. Bei anhaltender Abweichung kannst du nach dem Überspringen mit Request new baseline eine neue Basismessung anfordern. Der Hub ersetzt die Messwerte dieser Richtung erst beim Speichern der neuen Basis.](images/dlg-solo-guard.png)
+
+4. Freigabe. Für jede Richtung brauchst du eine Basismessung und mindestens einen Halt zur Feinabstimmung. Führe auch die vom Hub angeforderten Kontrollfahrten durch. OK-APPROVED speichert das Profil einschließlich der letzten Messung. Hast du schon OK gedrückt, wähle Finish. Abort verwirft die laufende Messreihe.
+
+![Das freigegebene Beispiel enthält zwei Messungen je Richtung. Next hold zeigt die Wartezeit bis zur Fahrstufe null für das Versuchsziel. Im Automatikbetrieb berechnet der Hub die Wartezeit für den tatsächlichen Zug und Block neu.](images/dlg-profile.png)
 
 ## Decoder CV · Leseverlauf
 
