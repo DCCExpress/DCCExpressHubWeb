@@ -106,6 +106,10 @@ CV3 (Acceleration) controls how quickly the locomotive gains speed. A higher val
 
 CV4 (Deceleration) controls how gradually the locomotive slows down. From the same speed, a higher value usually gives a gentler stop over a longer distance. A lower value gives a firmer stop over a shorter distance. If the train overshoots even when the Hub commands zero speed as soon as it enters the block, try a lower cruising speed or reduce CV4. Record the original value first. Change one setting at a time, then repeat the trial in each direction you use.
 
+## Where do I set the model scale?
+
+Set the layout scale in the Hub launcher. The braking trial uses it to convert measured speed. At TT scale, 100 mm/s on the layout corresponds to 43.2 km/h. Enter distances in millimetres measured on the layout. Changing scale preserves braking profiles and leaves the locomotive’s calibrated maximum speed unchanged.
+
 ## Choose a route for the braking trial
 
 This experimental trial sends real speed commands without reserving a route. Use only a physically isolated, clear, supervised test track with emergency stop within reach. Save the locomotive settings. In Select Route check the start, Via path, direction and return route. The destination occupancy sensor provides the reference. Trials are unavailable in reed mode.

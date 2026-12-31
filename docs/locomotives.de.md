@@ -106,6 +106,10 @@ CV3 (Acceleration) bestimmt, wie schnell die Lok beschleunigt. Je größer der W
 
 CV4 (Deceleration) bestimmt, wie sanft die Lok abbremst. Bei gleicher Ausgangsgeschwindigkeit bremst sie mit einem größeren Wert meist sanfter und braucht mehr Strecke. Bei einem kleineren Wert bremst sie stärker und der Bremsweg wird kürzer. Fährt der Zug über den Haltepunkt hinaus, obwohl der Hub schon bei der Einfahrt in den Block Fahrstufe null sendet, senke die Reisegeschwindigkeit oder verringere CV4. Notiere zuerst den ursprünglichen Wert. Ändere jeweils nur eine Einstellung und wiederhole anschließend den Bremsversuch für jede genutzte Fahrtrichtung.
 
+## Wo stelle ich den Maßstab ein?
+
+Stelle den Maßstab der Anlage im Startfenster des Hubs ein. Der Bremsversuch rechnet damit die gemessene Geschwindigkeit um. Bei TT entsprechen 100 mm/s auf der Anlage 43,2 km/h. Gib Entfernungen weiterhin in Millimetern auf der Anlage an. Beim Wechsel des Maßstabs bleiben Bremsprofile und kalibrierte Höchstgeschwindigkeit der Lok erhalten.
+
 ## Fahrstraße für den Bremsversuch wählen
 
 Der experimentelle Versuch sendet echte Fahrbefehle ohne Fahrstraßenreservierung. Verwende nur ein physisch getrenntes, freies und beaufsichtigtes Testgleis mit erreichbarem Nothalt. Speichere die Lokdaten. Prüfe unter Select Route Start, Zwischenblöcke, Richtung und Rückweg. Der Belegtmelder des Zielblocks dient als Bezugspunkt. Im Reed-Modus ist der Versuch gesperrt.

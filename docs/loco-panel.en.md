@@ -82,7 +82,7 @@ The browser remembers this display mode. The name and icon still come from each 
 
 ## 9. LocoPanel settings
 
-Click the gear icon. Under Speed display, choose the estimated speed in km/h (default) or the current DCC speed step. The main panel and all locomotive cards update immediately. The browser remembers your choice. Changing the speed unit only changes the display.
+Click the gear icon. Under Speed display, choose the estimated speed in km/h (default) or the current DCC speed step. The main panel and all locomotive cards update immediately. The browser remembers your choice. Changing the speed unit only changes the display. RailCom data is off by default. Turn it on to see reports for the selected locomotive below the counters in the main LocoPanel. Each browser remembers this switch separately.
 
 ![Show distance and operating hours independently. Show daily values counts from the last Hub startup. Turn it off for lifetime totals. Set the number and height of whole digits, choose decimal places for each counter and optionally highlight the fractional digits in red.](images/loco-settings.png)
 
@@ -91,3 +91,17 @@ Click the gear icon. Under Speed display, choose the estimated speed in km/h (de
 Under Locomotives → Mechanical counters you can find the selected locomotive’s distance and operating hours. Calibrated maximum speed sets the scale for the km/h estimate. With a maximum DCC step of 100 and a calibrated maximum of 120 km/h, step 20 reads 24 km/h or 20 DCC.
 
 ![If a counter is missing, first check its visibility under the panel’s gear icon.](images/loco-values.png)
+
+## 11. Why are there two speeds?
+
+In this example Szergej has a maximum DCC step of 100 and a calibrated maximum speed of 100 km/h. At step 55 the Hub estimates 55 km/h. Decoder speed below it shows the decoder’s latest report, here 50 km/h. The values can differ during acceleration or braking, or because of calibration. The launcher’s scale setting affects only the km/h display in the braking trial. Both LocoPanel readings stay unchanged. Displaying RailCom data leaves speed commands and braking profiles unchanged.
+
+![The locomotive’s DCC address is #4. Sensor #2 reports orientation R while Forward is selected.](images/railcom-panel.png)
+
+## 12. Reading the error rate and orientation
+
+Decoder DCC error rate is the percentage of DCC packets that this locomotive’s decoder received in error. Zero percent is valid. F and R beside a sensor identify the two orientations relative to that detector. Reversing travel can leave the letter unchanged. A ? means that detector supplied no orientation. Several detectors can appear on separate lines.
+
+## 13. If only the address appears
+
+Check the address in Debug → RailCom live sensors. For speed and error rate, the decoder and detector must also deliver dynamic RailCom reports over LocoNet (D0/E0). A dash means no reading. Values dim after ten seconds. Depending on the reports, you may also see load, speed step or decoder temperature.

@@ -4,7 +4,25 @@ Első célod, hogy egyetlen mozdony kis sebességgel elinduljon és megálljon. 
 
 ## 1. Csatlakozz a parancsközponthoz
 
-Indítsd el a Desktop alkalmazást. DCC-EX hálózati kapcsolathoz válaszd a TCP profilt, és add meg a központ IP-címét és portját. USB-n válaszd a Serial profilt és a megfelelő COM-portot. Z21 esetén a Z21 + R-BUS, LocoNet esetén a TCP vagy Serial kapcsolatot válaszd a használt csatlakozó szerint. Indítsd el a Hub szerverét.
+Az indítóban a Command station mezőben válaszd ki a központ típusát és a csatlakozást. Hálózaton a központ saját IP-címét add meg. A DCC-EX jellemzően TCP 2560-at, a Roco Z21 és a fehér z21 UDP 21105-öt használ. USB-n a megfelelő soros portot válaszd. Az androidos indító hálózati kapcsolatokat kínál.
+
+![A példában a YaMoRC YD7010 LAN-kapcsolatot és TT méretarányt választottuk. A 192.0.2.81 helyére a saját központod címét írd.](images/station-scale.png)
+
+## Méretarány az egész terepasztalhoz
+
+Az indító Méretarány (Model scale) mezőjében válaszd ki a terepasztal méretarányát, majd indítsd el a Hubot. Az alapérték H0 (1:87). TT esetén válaszd az 1:120, N esetén az 1:160 arányt. A beállítás a pálya összes mozdonyára és minden csatlakozó böngészőre érvényes.
+
+## YaMoRC YD7010 · LAN
+
+Ha eddig LocoNet TCP-t használtál, a központi mérésekhez válts a YaMoRC YD7010 · LocoNet TCP + Z21 profilra. Tartsd meg a működő IP-címet és a LocoNet-portot (általában 1234). A Hub ugyanerről a címről automatikusan lekéri a méréseket a Z21 UDP 21105 porton. A vezérlés és a visszajelzés LocoNeten marad.
+
+![Terepasztal → jobb oldali fogaskerék. A kártya tetején a központ típusa látható. A sínfeszültség 16,9 V, a központ tápfeszültsége 18,1 V.](images/station-info.png)
+
+## Mit mutat a villám a státuszsorban?
+
+A sínfeszültség, az összes fővágányi áramfelvétel és a központ hőmérséklete az egész központra vonatkozik. A villám fölé húzva az egeret a tápfeszültséget is látod. A Hub a YD7010 által jelentett fővágányi áramot mutatja. Próbánk során a központ menet közben is küldött 0 mA-t. Az értékből nem állapítható meg egyetlen mozdony fogyasztása vagy az, hogy a pálya feszültségmentes-e. Ha néhány másodpercen át nincs friss mérés, a kijelzés eltűnik. Ettől a LocoNet-vezérlés tovább működhet.
+
+![A 9 mA a központ mérése. Ebből nem állapítható meg egyetlen mozdony fogyasztása.](images/station-bar.png)
 
 ## Figyelem · Mindkét kapcsolatot ellenőrizd
 

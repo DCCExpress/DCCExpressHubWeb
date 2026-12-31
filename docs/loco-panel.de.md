@@ -82,7 +82,7 @@ Der Browser merkt sich diese Ansicht. Name und Symbol stammen weiterhin aus den 
 
 ## 9. LocoPanel-Einstellungen
 
-Klicke auf das Zahnrad. Wähle unter Geschwindigkeitsanzeige die geschätzte Geschwindigkeit in km/h (Standard) oder die aktuelle DCC-Fahrstufe. Die Auswahl gilt sofort für den Hauptregler und alle Lokkarten. Der Browser speichert deine Auswahl. Der Wechsel der Geschwindigkeitseinheit ändert nur die Anzeige.
+Klicke auf das Zahnrad. Wähle unter Geschwindigkeitsanzeige die geschätzte Geschwindigkeit in km/h (Standard) oder die aktuelle DCC-Fahrstufe. Die Auswahl gilt sofort für den Hauptregler und alle Lokkarten. Der Browser speichert deine Auswahl. Der Wechsel der Geschwindigkeitseinheit ändert nur die Anzeige. RailCom-Daten sind anfangs ausgeschaltet. Aktiviere sie, um die Meldungen der gewählten Lok unter den Zählern im großen LocoPanel zu sehen. Jeder Browser speichert diese Einstellung separat.
 
 ![Strecke und Betriebsstunden lassen sich einzeln einblenden. Die Tageswerte zählen ab dem letzten Hub-Start. Schalte diese Option für die Gesamtwerte aus. Lege die Anzahl der Vorkommastellen und die Ziffernhöhe fest. Wähle die Nachkommastellen für jeden Zähler einzeln und hebe sie bei Bedarf rot hervor.](images/loco-settings.png)
 
@@ -91,3 +91,17 @@ Klicke auf das Zahnrad. Wähle unter Geschwindigkeitsanzeige die geschätzte Ges
 Unter Locomotives → Mechanical counters findest du Kilometerstand und Betriebsstunden der gewählten Lok. Calibrated maximum speed bestimmt die Umrechnung in geschätzte km/h. Bei maximaler DCC-Fahrstufe 100 und einer kalibrierten Höchstgeschwindigkeit von 120 km/h zeigt Fahrstufe 20 entweder 24 km/h oder 20 DCC an.
 
 ![Fehlt ein Zähler, prüfe zuerst die Anzeigeoptionen über das Zahnrad.](images/loco-values.png)
+
+## 11. Warum zeigt das LocoPanel zwei Geschwindigkeiten?
+
+Im Beispiel hat Szergej die höchste DCC-Fahrstufe 100 und eine kalibrierte Höchstgeschwindigkeit von 100 km/h. Bei Stufe 55 schätzt der Hub 55 km/h. Darunter zeigt die Decodergeschwindigkeit den zuletzt gemeldeten Wert von 50 km/h. Beim Beschleunigen und Bremsen oder durch unterschiedliche Kalibrierung können die Werte abweichen. Der Maßstab im Startfenster wirkt sich nur auf die km/h-Anzeige beim Bremsversuch aus. Beide Werte im LocoPanel bleiben unverändert. Die Anzeige verändert weder Fahrbefehle noch Bremsprofile.
+
+![Die Lok hat die DCC-Adresse #4. Melder #2 meldet die Ausrichtung R, obwohl Forward gewählt ist.](images/railcom-panel.png)
+
+## 12. Fehlerrate und Ausrichtung verstehen
+
+Die DCC-Fehlerrate des Decoders gibt an, wie viel Prozent der DCC-Pakete diese Lok fehlerhaft empfangen hat. 0 % ist gültig. F und R neben dem Melder bezeichnen die beiden Ausrichtungen der Lok relativ zum Melder. Beim Fahrtrichtungswechsel kann der Buchstabe gleich bleiben. Ein ? bedeutet, dass die Ausrichtung fehlt. Mehrere Melder erscheinen in eigenen Zeilen.
+
+## 13. Wenn nur die Adresse erscheint
+
+Prüfe die Adresse unter Debug → RailCom live sensors. Für Geschwindigkeit und Fehlerrate müssen Decoder und Melder auch dynamische RailCom-Daten über LocoNet (D0/E0) liefern. Ein Strich steht für einen fehlenden Wert. Nach zehn Sekunden erscheint der Wert blasser. Je nach Meldung siehst du auch Last, Fahrstufe oder Decodertemperatur.

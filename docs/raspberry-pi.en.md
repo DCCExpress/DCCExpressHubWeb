@@ -1,6 +1,6 @@
 # Linux & Raspberry Pi – Hub Manager
 
-The Manager installs and supervises the Hub. Open the Manager on port 8080 to administer the software and the Hub on port 5174 by default to operate the layout. The example uses Manager 1.0.5 and Hub Alpha 15. The screenshots show sample data.
+The Manager installs and supervises the Hub. Open the Manager on port 8080 to administer the software and the Hub on port 5174 by default to operate the layout. The example uses Manager 1.0.5 and Hub Alpha 15. The screenshots show sample data.The connection and scale screenshots show the development version of Manager for Alpha 17.
 
 ## 1. Prepare Linux or Raspberry Pi
 
@@ -50,6 +50,8 @@ Open Updates. In the lower Hub updates card, select Check for Hub updates. Hub v
 In Hub settings, choose the command station. For DCC-EX TCP, enter the command station’s own address in Host or IP address. The example uses 192.0.2.20 and port 2560. The address 127.0.0.1 only reaches a service on the same host.
 
 ![Separate DCC-EX TCP and Hub ports](images/manager-config.png)
+
+For Alpha 17, choose the command station and layout scale (H0, TT or N). If the scale field is missing, check your Manager version. For the YaMoRC YD7010 LAN profile, enter the station IP and LocoNet port. The Hub automatically requests telemetry from the same address.
 
 Leave Hub HTTP port at 5174. For phone or tablet access, leave Local access only off. Select Save. The settings take effect the next time the Hub starts.
 
@@ -137,6 +139,6 @@ With Hub Alpha 16 and Manager 1.0.6, supported Raspberry Pi installations can sh
 
 ![Shut down Pi only can leave the track powered.](images/guide-pi.png)
 
-## 14. Manual startup without Manager · Alpha 16
+## 14. Manual startup without Manager
 
-If you extracted the Alpha 16 Linux package yourself, run bash start-hub.sh --config as your regular user in the extracted directory. Choose the station, connection and workspace, then decide whether to install the service. For manual startup use bash start-hub.sh. If the workspace is missing, check the drive first. For a service, use hub status, hub stop, hub start, hub restart or hub config as the same user without sudo. Avoid running a second instance alongside a Manager installation.
+If you extracted the Alpha 17 Linux package yourself, run bash start-hub.sh --config as your regular user in the extracted directory. Choose the station, connection, model scale and workspace, then decide whether to install the service. For manual startup use bash start-hub.sh. If the workspace is missing, check the drive first. For a service, use hub status, hub stop, hub start, hub restart or hub config as the same user without sudo. Avoid running a second instance alongside a Manager installation.

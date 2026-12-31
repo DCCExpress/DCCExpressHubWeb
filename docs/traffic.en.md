@@ -18,7 +18,7 @@ Follow blocks, sections and turnouts from left to right. Click an element to ins
 
 In operating mode click the start block and assign the locomotive actually standing there. Check ACTIVE and GRAPH READY under Automation → Tracking. Inspect the block, last sensor and log. When several locomotives could match, the Hub leaves the event unassigned. Check physical turnout positions and the A-end orientation.
 
-![Two trains are shown. Check occupancy and locomotive identity separately.](images/help-tracking.png)
+![Tracking is CERTAIN for both locomotives even though neither has a RailCom address report for its block (UNVERIFIED).](images/help-tracking.png)
 
 ## How does tracking work without RailCom?
 
@@ -28,7 +28,11 @@ An occupancy detector reports that something occupies the section. A point conta
 
 Block is the current block according to tracking. RailCom position lists the detectors currently reporting this DCC address. In the example, the last known block for locomotive 8 is B1, but detector 12 on S6.2 already sees its address. This helps identify a locomotive between blocks and spot an unexpected train sooner. If several detectors report the address, all appear. An unnamed detector appears by number alone. A dash means no current address report. The section may still be occupied.
 
-![The C1 detector confirms locomotive 3. Detector 12 sees locomotive 8 between B1 and A1.](images/help-tracking-position.png)
+## What does the speed below RailCom position mean?
+
+In Tracked locomotives, the second line under RailCom position shows the last speed the decoder reported in km/h. The Hub matches the reading to the locomotive by DCC address. The table still shows these readings when RailCom data is switched off in the LocoPanel.
+
+![Loco #3 reported a stop (0 km/h) and #8 reported 50 km/h. Fresh readings appear in teal. The last reading for #5 (22 km/h) turned grey after ten seconds. The detector confirmed the address of #12, but no speed report arrived, so the second line is blank.](images/help-tracking-position.png)
 
 ## When does VERIFIED turn green?
 
@@ -37,6 +41,12 @@ Verification checks the RailCom detector of the block in the Block column. PENDI
 ## What do F, R and the question mark mean?
 
 F and R in the Loco column indicate the two orientations relative to the detector. A locomotive can reverse without turning around, so the letter may stay the same. A ? means the address is present but orientation is missing or the detectors disagree. No badge appears without an address report. Check the address and orientation under Debug → RailCom live sensors. For D0 messages, match the Hub sense direction setting to the detector.
+
+## Unidentified RailCom data in Debug
+
+Open Debug → RailCom to inspect incoming DYN reports that the Hub cannot interpret yet. The tab shows the last value and reception time for up to 20 address and DYN number pairs. These reports stay off the LocoPanel. For DYN 7 the valid error rate is 0–100%. The Hub discards 255 and keeps the last valid reading.
+
+![In this sample, #4 is the address, 5 is the DYN number and 22 is the raw value. The time at the end is when it arrived.](images/railcom-debug.png)
 
 ## How can I investigate a discrepancy?
 

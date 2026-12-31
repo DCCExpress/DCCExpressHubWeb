@@ -18,7 +18,7 @@ Kövesd balról jobbra a blokkok, szakaszok és váltók sorrendjét. Kattints e
 
 Kezelő módban kattints az induló blokkra és rendeld hozzá a ténylegesen ott álló mozdonyt. Automation → Tracking alatt ellenőrizd az ACTIVE és GRAPH READY jelzést. Nézd meg a blokkot, az utolsó érzékelőt és a naplót. Ha több mozdony is szóba jöhet, a Hub nem találgat. Ellenőrizd a váltók tényleges állását és az A vég tájolását.
 
-![A rajzon két vonat áll. A foglaltság és a mozdony azonosítása két külön ellenőrzés.](images/help-tracking.png)
+![Mindkét mozdony helye biztos (CERTAIN), bár egyikhez sem érkezett RailCom-címjelentés (UNVERIFIED).](images/help-tracking.png)
 
 ## Mit tud a követés RailCom nélkül?
 
@@ -28,7 +28,11 @@ A foglaltságérzékelő jelzi, hogy valami van a szakaszon. A pontérzékelő c
 
 A Blokk a követés szerinti aktuális blokk. A RailCom pozíció megmutatja, melyik vevő jelenti éppen a mozdony DCC-címét. A példában a 8-as mozdony utolsó ismert blokkja B1, de a címét már az S6.2 szakasz 12-es érzékelője látja. Így két blokk között is azonosíthatod a mozdonyt, és hamarabb észreveheted, ha másik vonat érkezett. Több jelentésnél minden érintett érzékelőt látsz. Ha nincs ismert név, csak a szenzorszám jelenik meg. A gondolatjel azt jelenti, hogy nincs aktuális címjelentés. Ettől a szakasz még lehet foglalt.
 
-![A 3-as mozdonyt a C1 blokk vevője igazolja. A 8-ast a 12-es érzékelő látja B1 és A1 között.](images/help-tracking-position.png)
+## Mit mutat a sebesség a RailCom-pozíció alatt?
+
+A Követett mozdonyok táblázatban a RailCom pozíció oszlop második sorában a dekóder által legutóbb jelentett sebesség látható km/h-ban. A Hub a DCC-cím alapján párosítja az adatot a mozdonnyal. A kijelzés akkor is működik, ha a LocoPanelen kikapcsoltad a RailCom-adatokat.
+
+![A #3 megállást jelentett (0 km/h), a #8 pedig 50 km/h-t. A friss érték türkiz. A #5 utolsó jelentése (22 km/h) tíz másodperc után szürkére váltott. A #12 címét a vevő megerősítette, de sebességadat nem érkezett, ezért üres a második sor.](images/help-tracking-position.png)
 
 ## Mikor zöld a VERIFIED?
 
@@ -37,6 +41,12 @@ A Verification mindig a Blokk oszlopban látható blokk saját RailCom-érzékel
 ## Mit jelent az F, az R és a kérdőjel?
 
 A Loco oszlopban az F és az R a mozdony két tájolását jelöli a vevőhöz képest. A mozdony tolatáskor is ugyanúgy állhat a sínen, ezért irányváltáskor a betű változatlan maradhat. A ? azt jelzi, hogy a cím megvan, de a tájolás hiányzik vagy a vevők ellentmondanak egymásnak. Címjelentés nélkül nincs jelvény. A Debug → RailCom live sensors nézetben ellenőrizd a címet és a tájolást. D0 üzeneteknél a Hub irányérzékelési beállítása egyezzen a vevőével.
+
+## Ismeretlen RailCom-adatok a Debugban
+
+Nyisd meg a Debug → RailCom fület. Az itt beérkező, még nem értelmezett DYN-jelentéseknél a Hub legfeljebb 20 cím és DYN-sorszám párosához mutatja a legutóbbi értéket és a vétel idejét. A LocoPanel ezeket elrejti. A DYN 7 hibaarány csak 0 és 100 között érvényes. A 255-öt a Hub figyelmen kívül hagyja, így az utolsó érvényes érték megmarad.
+
+![Példa a nyers adatra. A #4 a cím, az 5 a DYN-sorszám, a 22 az érték. A sor végén a vétel ideje látható.](images/railcom-debug.png)
 
 ## Hogyan keresd meg az eltérés okát?
 

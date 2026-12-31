@@ -4,7 +4,25 @@ Fahre zuerst mit einer Lok langsam an und halte sie wieder an. Dafür reichen Ze
 
 ## 1. Zentrale verbinden
 
-Starte die Desktop-App. Wähle für DCC-EX im Netzwerk TCP und trage IP-Adresse und Port der Zentrale ein. Bei USB wähle Serial und den COM-Port. Wähle für Z21 das Profil Z21 + R-BUS, für LocoNet je nach Schnittstelle TCP oder Serial. Starte den Hub-Server.
+Wähle im Startfenster unter Digitalzentrale das Modell und den Anschluss. Gib im Netzwerk die IP-Adresse der Zentrale ein. DCC-EX nutzt meist TCP 2560, die Roco Z21 und die weiße z21 nutzen UDP 21105. Wähle bei USB den passenden seriellen Port. Unter Android stehen nur Netzwerkverbindungen zur Auswahl.
+
+![Das Beispiel zeigt eine YaMoRC YD7010 im LAN und die Baugröße TT. Ersetze 192.0.2.81 durch die Adresse deiner Zentrale.](images/station-scale.png)
+
+## Ein Maßstab für die ganze Anlage
+
+Wähle im Startfenster unter Maßstab die Baugröße deiner Anlage und starte den Hub. Voreingestellt ist H0 (1:87). Für TT wählst du 1:120, für N 1:160. Die Einstellung gilt für alle Loks auf der Anlage und alle verbundenen Browser.
+
+## YaMoRC YD7010 · LAN
+
+Wechsle für Messwerte von LocoNet TCP zum Profil YaMoRC YD7010 · LocoNet TCP + Z21. Behalte IP-Adresse und LocoNet-Port (meist 1234) bei. Der Hub fragt die Messwerte automatisch über Z21 UDP 21105 an derselben IP-Adresse ab. Steuerung und Rückmeldung laufen weiter über LocoNet.
+
+![Öffne rechts im Gleisbild den Reiter mit dem Zahnrad. Oben auf der Karte steht die Zentrale. Die Gleisspannung beträgt 16,9 V, die Versorgungsspannung 18,1 V.](images/station-info.png)
+
+## Was zeigt der Blitz in der Statusleiste?
+
+Gleisspannung, Gesamtstrom am Hauptgleis und Temperatur beziehen sich auf die Zentrale. Bewege den Mauszeiger über den Blitz, um auch die Versorgungsspannung zu sehen. Der Hub zeigt den von der YD7010 gemeldeten Hauptgleisstrom an. In unserem Test meldete die Zentrale auch während der Fahrt zeitweise 0 mA. Aus diesem Wert lässt sich weder der Stromverbrauch einer einzelnen Lok ablesen noch feststellen, ob das Gleis spannungsfrei ist. Bleiben aktuelle Messwerte einige Sekunden aus, verschwindet die Anzeige. Die LocoNet-Steuerung kann weiterlaufen.
+
+![Die 9 mA gelten für den Hauptgleisausgang. Der Verbrauch einer einzelnen Lok lässt sich daraus nicht ablesen.](images/station-bar.png)
 
 ## Achtung · Beide Verbindungen prüfen
 

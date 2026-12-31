@@ -1,6 +1,6 @@
 # Linux & Raspberry Pi – Hub Manager
 
-Der Manager installiert und verwaltet den Hub. Die Verwaltung läuft auf Port 8080, die Anlagensteuerung im Hub standardmäßig auf Port 5174. Das Beispiel zeigt Manager 1.0.5 und Hub Alpha 15. Die englischen Bildschirmbilder enthalten Beispieldaten.
+Der Manager installiert und verwaltet den Hub. Die Verwaltung läuft auf Port 8080, die Anlagensteuerung im Hub standardmäßig auf Port 5174. Das Beispiel zeigt Manager 1.0.5 und Hub Alpha 15. Die englischen Bildschirmbilder enthalten Beispieldaten.Die Bilder zu Verbindung und Maßstab zeigen den Entwicklungsstand des Managers für Alpha 17.
 
 ## 1. Linux oder Raspberry Pi vorbereiten
 
@@ -50,6 +50,8 @@ Füge den Schlüssel unter Access key from installer ein und klicke auf Sign in.
 Wähle unter Hub settings die Zentrale aus. Trage bei DCC-EX TCP unter Host or IP address die Adresse der Zentrale ein. Im Beispiel sind das 192.0.2.20 und Port 2560. Die Adresse 127.0.0.1 erreicht nur Dienste auf demselben Rechner.
 
 ![Getrennte Ports für DCC-EX TCP und Hub](images/manager-config.png)
+
+Wähle für Alpha 17 die Digitalzentrale und den Maßstab (H0, TT oder N). Fehlt das Feld für den Maßstab, prüfe die Manager-Version. Beim LAN-Profil der YaMoRC YD7010 genügen IP-Adresse und LocoNet-Port. Der Hub fragt die Messwerte automatisch an derselben Adresse ab.
 
 Lass Hub HTTP port auf 5174. Für den Zugriff per Smartphone oder Tablet muss Local access only ausgeschaltet bleiben. Klicke auf Save. Die Einstellungen gelten ab dem nächsten Hub-Start.
 
@@ -137,6 +139,6 @@ Mit Hub Alpha 16 und Manager 1.0.6 kann auf unterstützten Raspberry Pi die Tast
 
 ![Bei Nur Pi herunterfahren kann der Gleisstrom eingeschaltet bleiben.](images/guide-pi.png)
 
-## 14. Manueller Start ohne Manager · Alpha 16
+## 14. Manueller Start ohne Manager
 
-Wenn du das Linux-Paket für Alpha 16 selbst entpackt hast, führe im entpackten Verzeichnis als normaler Benutzer bash start-hub.sh --config aus. Wähle Zentrale, Verbindung und Arbeitsverzeichnis und entscheide dann, ob du den Dienst installieren möchtest. Für den manuellen Start verwende bash start-hub.sh. Fehlt das Arbeitsverzeichnis, prüfe zuerst das Laufwerk. Den Dienst steuerst du als derselbe Benutzer ohne sudo mit hub status, hub stop, hub start, hub restart oder hub config. Starte neben einer Manager-Installation keine zweite Instanz.
+Wenn du das Linux-Paket für Alpha 17 selbst entpackt hast, führe im entpackten Verzeichnis als normaler Benutzer bash start-hub.sh --config aus. Wähle Zentrale, Verbindung, Maßstab und Arbeitsverzeichnis und entscheide dann, ob du den Dienst installieren möchtest. Für den manuellen Start verwende bash start-hub.sh. Fehlt das Arbeitsverzeichnis, prüfe zuerst das Laufwerk. Den Dienst steuerst du als derselbe Benutzer ohne sudo mit hub status, hub stop, hub start, hub restart oder hub config. Starte neben einer Manager-Installation keine zweite Instanz.

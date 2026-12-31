@@ -158,9 +158,9 @@ const locoPanel = [
       "9. LocoPanel-Einstellungen"
     ],
     [
-      "Kattints a fogaskerékre. A Sebességkijelzés alatt válaszd a becsült sebességet (km/h, alapértelmezett) vagy az aktuális DCC-fokozatot. A beállítás azonnal érvényes a fő panelen és az összes mozdonykártyán. A böngésző megjegyzi a választást. A sebességegység váltása csak a kijelzést módosítja.",
-      "Click the gear icon. Under Speed display, choose the estimated speed in km/h (default) or the current DCC speed step. The main panel and all locomotive cards update immediately. The browser remembers your choice. Changing the speed unit only changes the display.",
-      "Klicke auf das Zahnrad. Wähle unter Geschwindigkeitsanzeige die geschätzte Geschwindigkeit in km/h (Standard) oder die aktuelle DCC-Fahrstufe. Die Auswahl gilt sofort für den Hauptregler und alle Lokkarten. Der Browser speichert deine Auswahl. Der Wechsel der Geschwindigkeitseinheit ändert nur die Anzeige."
+      "Kattints a fogaskerékre. A Sebességkijelzés alatt válaszd a becsült sebességet (km/h, alapértelmezett) vagy az aktuális DCC-fokozatot. A beállítás azonnal érvényes a fő panelen és az összes mozdonykártyán. A böngésző megjegyzi a választást. A sebességegység váltása csak a kijelzést módosítja. A RailCom adatok kapcsoló alaphelyzetben ki van kapcsolva. Ha bekapcsolod, a fő LocoPanel számlálói alatt megjelennek a kiválasztott mozdony jelentései. A kapcsolót minden böngészőben külön állíthatod be.",
+      "Click the gear icon. Under Speed display, choose the estimated speed in km/h (default) or the current DCC speed step. The main panel and all locomotive cards update immediately. The browser remembers your choice. Changing the speed unit only changes the display. RailCom data is off by default. Turn it on to see reports for the selected locomotive below the counters in the main LocoPanel. Each browser remembers this switch separately.",
+      "Klicke auf das Zahnrad. Wähle unter Geschwindigkeitsanzeige die geschätzte Geschwindigkeit in km/h (Standard) oder die aktuelle DCC-Fahrstufe. Die Auswahl gilt sofort für den Hauptregler und alle Lokkarten. Der Browser speichert deine Auswahl. Der Wechsel der Geschwindigkeitseinheit ändert nur die Anzeige. RailCom-Daten sind anfangs ausgeschaltet. Aktiviere sie, um die Meldungen der gewählten Lok unter den Zählern im großen LocoPanel zu sehen. Jeder Browser speichert diese Einstellung separat."
     ],
     [
       "10. A mozdony saját számlálói",
@@ -171,6 +171,36 @@ const locoPanel = [
       "A Locomotives → Mechanical counters fülön találod a kiválasztott mozdony számlálóit. A Calibrated maximum speed a km/h-ban megadott becsléshez kell. Ha 100 a legnagyobb DCC-fokozat és 120 km/h a kalibrált végsebesség, a 20-as fokozat kijelzése 24 km/h vagy 20 DCC.",
       "Under Locomotives → Mechanical counters you can find the selected locomotive’s distance and operating hours. Calibrated maximum speed sets the scale for the km/h estimate. With a maximum DCC step of 100 and a calibrated maximum of 120 km/h, step 20 reads 24 km/h or 20 DCC.",
       "Unter Locomotives → Mechanical counters findest du Kilometerstand und Betriebsstunden der gewählten Lok. Calibrated maximum speed bestimmt die Umrechnung in geschätzte km/h. Bei maximaler DCC-Fahrstufe 100 und einer kalibrierten Höchstgeschwindigkeit von 120 km/h zeigt Fahrstufe 20 entweder 24 km/h oder 20 DCC an."
+    ],
+    [
+      "11. Miért mutat kétféle sebességet a LocoPanel?",
+      "11. Why are there two speeds?",
+      "11. Warum zeigt das LocoPanel zwei Geschwindigkeiten?"
+    ],
+    [
+      "A példában a Szergej legnagyobb DCC-fokozata 100, a kalibrált végsebessége 100 km/h. Az 55-ös fokozatból a Hub így 55 km/h-t becsül. Alatta a Dekódersebesség a dekóder legutóbbi saját jelentése, itt 50 km/h. A két érték gyorsítás, fékezés vagy eltérő kalibráció miatt is különbözhet. Az indítóban beállított méretarány csak a fékpróba km/h-kijelzésére hat. A LocoPanel mindkét értéke változatlan marad. A RailCom kijelzése nem módosítja a sebességparancsot vagy a fékprofilt.",
+      "In this example Szergej has a maximum DCC step of 100 and a calibrated maximum speed of 100 km/h. At step 55 the Hub estimates 55 km/h. Decoder speed below it shows the decoder’s latest report, here 50 km/h. The values can differ during acceleration or braking, or because of calibration. The launcher’s scale setting affects only the km/h display in the braking trial. Both LocoPanel readings stay unchanged. Displaying RailCom data leaves speed commands and braking profiles unchanged.",
+      "Im Beispiel hat Szergej die höchste DCC-Fahrstufe 100 und eine kalibrierte Höchstgeschwindigkeit von 100 km/h. Bei Stufe 55 schätzt der Hub 55 km/h. Darunter zeigt die Decodergeschwindigkeit den zuletzt gemeldeten Wert von 50 km/h. Beim Beschleunigen und Bremsen oder durch unterschiedliche Kalibrierung können die Werte abweichen. Der Maßstab im Startfenster wirkt sich nur auf die km/h-Anzeige beim Bremsversuch aus. Beide Werte im LocoPanel bleiben unverändert. Die Anzeige verändert weder Fahrbefehle noch Bremsprofile."
+    ],
+    [
+      "12. Mit jelent a hibaarány és a tájolás?",
+      "12. Reading the error rate and orientation",
+      "12. Fehlerrate und Ausrichtung verstehen"
+    ],
+    [
+      "A dekóder DCC-hibaaránya hibásan vett DCC-csomagok százaléka az adott mozdonyon. A 0% érvényes érték. Az érzékelő száma mellett az F és az R a mozdony két lehetséges tájolása a vevőhöz képest. Irányváltáskor a betű maradhat. A ? hiányzó tájolást jelez. Több érzékelő külön sorban jelenhet meg.",
+      "Decoder DCC error rate is the percentage of DCC packets that this locomotive’s decoder received in error. Zero percent is valid. F and R beside a sensor identify the two orientations relative to that detector. Reversing travel can leave the letter unchanged. A ? means that detector supplied no orientation. Several detectors can appear on separate lines.",
+      "Die DCC-Fehlerrate des Decoders gibt an, wie viel Prozent der DCC-Pakete diese Lok fehlerhaft empfangen hat. 0 % ist gültig. F und R neben dem Melder bezeichnen die beiden Ausrichtungen der Lok relativ zum Melder. Beim Fahrtrichtungswechsel kann der Buchstabe gleich bleiben. Ein ? bedeutet, dass die Ausrichtung fehlt. Mehrere Melder erscheinen in eigenen Zeilen."
+    ],
+    [
+      "13. Ha csak a cím látszik",
+      "13. If only the address appears",
+      "13. Wenn nur die Adresse erscheint"
+    ],
+    [
+      "Ellenőrizd a címet a Debug → RailCom live sensors fülön. A sebességhez és a hibaarányhoz a dekódernek és a vevőnek dinamikus RailCom-adatokat is kell továbbítania LocoNeten (D0/E0). A gondolatjel hiányzó adatot jelöl. Tíz másodperc után a régi érték halványabb. A dekódertől függően terhelés, sebességfokozat vagy hőmérséklet is megjelenhet.",
+      "Check the address in Debug → RailCom live sensors. For speed and error rate, the decoder and detector must also deliver dynamic RailCom reports over LocoNet (D0/E0). A dash means no reading. Values dim after ten seconds. Depending on the reports, you may also see load, speed step or decoder temperature.",
+      "Prüfe die Adresse unter Debug → RailCom live sensors. Für Geschwindigkeit und Fehlerrate müssen Decoder und Melder auch dynamische RailCom-Daten über LocoNet (D0/E0) liefern. Ein Strich steht für einen fehlenden Wert. Nach zehn Sekunden erscheint der Wert blasser. Je nach Meldung siehst du auch Last, Fahrstufe oder Decodertemperatur."
     ]
   ],
   [
@@ -295,7 +325,7 @@ const locoPanel = [
         "Strecke und Betriebsstunden lassen sich einzeln einblenden. Die Tageswerte zählen ab dem letzten Hub-Start. Schalte diese Option für die Gesamtwerte aus. Lege die Anzahl der Vorkommastellen und die Ziffernhöhe fest. Wähle die Nachkommastellen für jeden Zähler einzeln und hebe sie bei Bedarf rot hervor."
       ],
       880,
-      1044
+      1116
     ],
     [
       "docs/images/loco-values.png",
@@ -306,6 +336,18 @@ const locoPanel = [
       ],
       1344,
       620
-    ]
+    ],
+    [
+      "docs/images/railcom-panel.png",
+      [
+        "A #4 a mozdony DCC-címe. A 2-es érzékelő R tájolást jelez, miközben az Előre gomb aktív.",
+        "The locomotive’s DCC address is #4. Sensor #2 reports orientation R while Forward is selected.",
+        "Die Lok hat die DCC-Adresse #4. Melder #2 meldet die Ausrichtung R, obwohl Forward gewählt ist."
+      ],
+      653,
+      714
+    ],
+    null,
+    null
   ]
 ];

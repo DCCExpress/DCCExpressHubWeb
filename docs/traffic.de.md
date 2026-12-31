@@ -18,7 +18,7 @@ Folge Blöcken, Abschnitten und Weichen von links nach rechts. Klicke auf ein El
 
 Klicke im Betriebsmodus auf den Startblock und ordne die dort stehende Lok zu. Prüfe ACTIVE und GRAPH READY unter Automation → Tracking. Kontrolliere Block, letzten Melder und Protokoll. Bei mehreren möglichen Loks bleibt das Ereignis ohne Zuordnung. Prüfe Weichenlage und Ausrichtung des A-Endes.
 
-![Zwei Züge sind eingezeichnet. Prüfe Belegung und Lokzuordnung getrennt.](images/help-tracking.png)
+![Für beide Loks ist die Position sicher (CERTAIN), obwohl für ihren jeweiligen Block keine RailCom-Adressmeldung vorliegt (UNVERIFIED).](images/help-tracking.png)
 
 ## Wie funktioniert die Verfolgung ohne RailCom?
 
@@ -28,7 +28,11 @@ Ein Belegtmelder zeigt an, dass sich etwas im Abschnitt befindet. Ein Punktkonta
 
 Block zeigt den aktuellen Block laut Verfolgung. Die RailCom-Position zeigt, welche Melder gerade diese DCC-Adresse melden. Im Beispiel ist B1 der letzte bekannte Block von Lok 8. Melder 12 im Abschnitt S6.2 erkennt ihre Adresse bereits. So kannst du die Lok auch zwischen Blöcken erkennen und einen unerwarteten Zug früher bemerken. Melden mehrere Empfänger die Adresse, erscheinen alle. Für Melder ohne bekannten Namen erscheint nur die Nummer. Ein Strich bedeutet, dass gerade keine Adresse gemeldet wird. Der Abschnitt kann trotzdem belegt sein.
 
-![Der Melder in C1 bestätigt Lok 3. Melder 12 erkennt Lok 8 zwischen B1 und A1.](images/help-tracking-position.png)
+## Was bedeutet die Geschwindigkeit unter der RailCom-Position?
+
+In der Tabelle der verfolgten Loks steht unter der RailCom-Position die zuletzt vom Decoder gemeldete Geschwindigkeit in km/h. Der Hub ordnet den Wert über die DCC-Adresse der Lok zu. Die Tabelle zeigt die Werte auch dann an, wenn du die RailCom-Anzeige im LocoPanel ausgeschaltet hast.
+
+![Lok #3 meldete Stillstand (0 km/h), Lok #8 meldete 50 km/h. Aktuelle Werte erscheinen türkis. Der letzte Wert von Lok #5 (22 km/h) wurde nach zehn Sekunden grau. Der Melder hat die Adresse von Lok #12 bestätigt. Da keine Geschwindigkeitsmeldung vorliegt, bleibt die zweite Zeile leer.](images/help-tracking-position.png)
 
 ## Wann wird VERIFIED grün?
 
@@ -37,6 +41,12 @@ Verification prüft den RailCom-Melder des Blocks in der Spalte Block. Bei der e
 ## Was bedeuten F, R und das Fragezeichen?
 
 F und R in der Spalte Loco zeigen die beiden Ausrichtungen der Lok relativ zum Melder. Beim Wechsel zur Rückwärtsfahrt bleibt die Lok auf dem Gleis gleich ausgerichtet. Daher kann der Buchstabe gleich bleiben. Ein ? bedeutet, dass die Adresse bekannt ist, aber die Ausrichtung fehlt oder die Melder sich widersprechen. Ohne Adressmeldung erscheint kein Symbol. Prüfe Adresse und Ausrichtung unter Debug → RailCom live sensors. Bei D0-Meldungen muss die Richtungserkennung im Hub zum Melder passen.
+
+## Unbekannte RailCom-Daten im Debug-Fenster
+
+Öffne Debug → RailCom für eingehende DYN-Meldungen, die der Hub noch nicht auswertet. Der Reiter zeigt den letzten Wert und die Empfangszeit für bis zu 20 Kombinationen aus Adresse und DYN-Nummer. Diese Meldungen bleiben im LocoPanel ausgeblendet. Für DYN 7 sind 0–100 % gültig. Der Hub verwirft 255 und behält den letzten gültigen Wert.
+
+![Im Beispiel ist #4 die Adresse, 5 die DYN-Nummer und 22 der Rohwert. Am Ende steht die Empfangszeit.](images/railcom-debug.png)
 
 ## Wie finde ich die Ursache einer Abweichung?
 

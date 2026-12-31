@@ -106,6 +106,10 @@ A CV3 (Acceleration) a gyorsítást szabályozza. Nagyobb értéknél a mozdony 
 
 A CV4 (Deceleration) a lassítást szabályozza. Azonos sebességről nagyobb értéknél általában finomabban, hosszabb úton áll meg a mozdony, kisebbnél határozottabban, rövidebb úton. Ha már a blokkba lépéskor nulla sebességet kér a Hub, de a vonat így is túlfut a célon, próbálj kisebb utazósebességet vagy csökkentsd a CV4 értékét. Módosítás előtt jegyezd fel az eredeti értéket. Egyszerre csak egy dolgon változtass, majd ismételd meg a fékpróbát mindkét használt irányban.
 
+## Hol állítható be a méretarány?
+
+A Hub indítójában állítsd be a pálya méretarányát. A fékpróba ezt használja a mért sebesség átszámításához. TT-ben például 100 mm/s a modellen 43,2 km/h-nak felel meg. A távolságokat továbbra is a terepasztalon mért milliméterben add meg. A méretarány átállítása megőrzi a fékprofilokat, és nem módosítja a mozdony kalibrált végsebességét.
+
 ## Útvonalválasztás a fékpróbához
 
 A kísérleti próba valódi sebességparancsokat küld, és nem foglal útvonalat. Csak fizikailag elkülönített, szabad, felügyelt tesztpályán használd, elérhető vészleállítással. Mentsd a mozdony beállításait. A Select Route ablakban ellenőrizd a kezdőblokkot, a Via útvonalat, az irányt és a visszautat. A célblokk foglaltságérzékelője a viszonyítási pont. Reed üzemmódban a próba nem indítható.

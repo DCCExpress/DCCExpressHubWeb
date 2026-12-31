@@ -4,7 +4,25 @@ First get one locomotive moving slowly and stop it. A command station and locomo
 
 ## 1. Connect the command station
 
-Start the Desktop app. For networked DCC-EX choose TCP and enter the station’s IP address and port. For USB choose Serial and its COM port. For Z21 select Z21 + R-BUS. For LocoNet select TCP or Serial to match the interface. Start the Hub server.
+In the launcher, choose your model and connection under Command station. For LAN, enter the station’s own IP address. DCC-EX normally uses TCP 2560. Roco Z21 and the white z21 use UDP 21105. For USB select the matching serial port. The Android launcher offers network connections only.
+
+![This example uses a YaMoRC YD7010 over LAN and TT scale. Replace 192.0.2.81 with your station’s address.](images/station-scale.png)
+
+## One model scale for the layout
+
+In the launcher, set Model scale to match your layout, then start the Hub. The default is H0 (1:87). Choose TT (1:120) or N (1:160) as appropriate. The setting applies to every locomotive on the layout and every connected browser.
+
+## YaMoRC YD7010 · LAN
+
+If you used generic LocoNet TCP, select YaMoRC YD7010 · LocoNet TCP + Z21 to see station readings. Keep the existing IP and LocoNet port (usually 1234). The Hub automatically requests measurements from that same IP over Z21 UDP 21105. Control and feedback stay on LocoNet.
+
+![On the layout, open the gear tab on the right. Check the station name at the top of the card. Track voltage is 16.9 V and supply voltage is 18.1 V.](images/station-info.png)
+
+## What does the lightning bolt show?
+
+Track voltage, total main track current and station temperature describe the whole station. Hover over the lightning bolt for supply voltage. The Hub displays the main track current reported by the YD7010. In our test the station sometimes reported 0 mA while a train was running. This reading cannot tell you how much current one locomotive draws or whether the track is de-energized. If fresh readings stop for several seconds, the badge disappears. LocoNet control can continue independently.
+
+![The 9 mA reading covers the main output. It cannot tell you how much one locomotive draws.](images/station-bar.png)
 
 ## Warning · Check both connections
 

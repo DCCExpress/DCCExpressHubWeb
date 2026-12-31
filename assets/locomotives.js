@@ -113,6 +113,16 @@ const locomotivesGuide = [
       "CV4 (Deceleration) bestimmt, wie sanft die Lok abbremst. Bei gleicher Ausgangsgeschwindigkeit bremst sie mit einem größeren Wert meist sanfter und braucht mehr Strecke. Bei einem kleineren Wert bremst sie stärker und der Bremsweg wird kürzer. Fährt der Zug über den Haltepunkt hinaus, obwohl der Hub schon bei der Einfahrt in den Block Fahrstufe null sendet, senke die Reisegeschwindigkeit oder verringere CV4. Notiere zuerst den ursprünglichen Wert. Ändere jeweils nur eine Einstellung und wiederhole anschließend den Bremsversuch für jede genutzte Fahrtrichtung."
     ],
     [
+      "Hol állítható be a méretarány?",
+      "Where do I set the model scale?",
+      "Wo stelle ich den Maßstab ein?"
+    ],
+    [
+      "A Hub indítójában állítsd be a pálya méretarányát. A fékpróba ezt használja a mért sebesség átszámításához. TT-ben például 100 mm/s a modellen 43,2 km/h-nak felel meg. A távolságokat továbbra is a terepasztalon mért milliméterben add meg. A méretarány átállítása megőrzi a fékprofilokat, és nem módosítja a mozdony kalibrált végsebességét.",
+      "Set the layout scale in the Hub launcher. The braking trial uses it to convert measured speed. At TT scale, 100 mm/s on the layout corresponds to 43.2 km/h. Enter distances in millimetres measured on the layout. Changing scale preserves braking profiles and leaves the locomotive’s calibrated maximum speed unchanged.",
+      "Stelle den Maßstab der Anlage im Startfenster des Hubs ein. Der Bremsversuch rechnet damit die gemessene Geschwindigkeit um. Bei TT entsprechen 100 mm/s auf der Anlage 43,2 km/h. Gib Entfernungen weiterhin in Millimetern auf der Anlage an. Beim Wechsel des Maßstabs bleiben Bremsprofile und kalibrierte Höchstgeschwindigkeit der Lok erhalten."
+    ],
+    [
       "Útvonalválasztás a fékpróbához",
       "Choose a route for the braking trial",
       "Fahrstraße für den Bremsversuch wählen"
@@ -551,6 +561,7 @@ const locomotivesGuide = [
     },
     null,
     null,
+    null,
     [
       "docs/images/dlg-route.png",
       [
@@ -578,8 +589,8 @@ const locomotivesGuide = [
               "The middle arrow represents the 2110 mm of travel between sensor events. After stopping, follow the outer red arrows. Measure from the dashed entry boundary to the leading end of the locomotive, leftwards in A and rightwards in C. Enter positive millimetres in both directions.",
               "Der mittlere Pfeil zeigt die 2110 mm lange Messstrecke zwischen den Meldungen. Folge nach dem Halt den äußeren roten Pfeilen. Miss von der gestrichelten Einfahrgrenze bis zum vorausfahrenden Ende der Lok, in A nach links und in C nach rechts. Gib in beiden Richtungen positive Millimeterwerte ein."
             ],
-            1434,
-            522
+            2040,
+            835
           ]
         }
       ]

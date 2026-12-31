@@ -82,7 +82,7 @@ Ez a nézetválasztás a böngészőben marad meg. A funkció nevét és ikonjá
 
 ## 9. LocoPanel beállítások
 
-Kattints a fogaskerékre. A Sebességkijelzés alatt válaszd a becsült sebességet (km/h, alapértelmezett) vagy az aktuális DCC-fokozatot. A beállítás azonnal érvényes a fő panelen és az összes mozdonykártyán. A böngésző megjegyzi a választást. A sebességegység váltása csak a kijelzést módosítja.
+Kattints a fogaskerékre. A Sebességkijelzés alatt válaszd a becsült sebességet (km/h, alapértelmezett) vagy az aktuális DCC-fokozatot. A beállítás azonnal érvényes a fő panelen és az összes mozdonykártyán. A böngésző megjegyzi a választást. A sebességegység váltása csak a kijelzést módosítja. A RailCom adatok kapcsoló alaphelyzetben ki van kapcsolva. Ha bekapcsolod, a fő LocoPanel számlálói alatt megjelennek a kiválasztott mozdony jelentései. A kapcsolót minden böngészőben külön állíthatod be.
 
 ![A megtett távolságot és az üzemórát külön kapcsolhatod be. A napi értékek a Hub legutóbbi indítása óta gyűlnek. Kapcsold ki ezt az opciót az összesített értékekhez. Beállíthatod a számjegyek számát és magasságát, számlálónként a tizedesjegyek számát, valamint a piros kiemelést.](images/loco-settings.png)
 
@@ -91,3 +91,17 @@ Kattints a fogaskerékre. A Sebességkijelzés alatt válaszd a becsült sebess�
 A Locomotives → Mechanical counters fülön találod a kiválasztott mozdony számlálóit. A Calibrated maximum speed a km/h-ban megadott becsléshez kell. Ha 100 a legnagyobb DCC-fokozat és 120 km/h a kalibrált végsebesség, a 20-as fokozat kijelzése 24 km/h vagy 20 DCC.
 
 ![Ha a számláló hiányzik, először a panel fogaskerekénél ellenőrizd a láthatóságát.](images/loco-values.png)
+
+## 11. Miért mutat kétféle sebességet a LocoPanel?
+
+A példában a Szergej legnagyobb DCC-fokozata 100, a kalibrált végsebessége 100 km/h. Az 55-ös fokozatból a Hub így 55 km/h-t becsül. Alatta a Dekódersebesség a dekóder legutóbbi saját jelentése, itt 50 km/h. A két érték gyorsítás, fékezés vagy eltérő kalibráció miatt is különbözhet. Az indítóban beállított méretarány csak a fékpróba km/h-kijelzésére hat. A LocoPanel mindkét értéke változatlan marad. A RailCom kijelzése nem módosítja a sebességparancsot vagy a fékprofilt.
+
+![A #4 a mozdony DCC-címe. A 2-es érzékelő R tájolást jelez, miközben az Előre gomb aktív.](images/railcom-panel.png)
+
+## 12. Mit jelent a hibaarány és a tájolás?
+
+A dekóder DCC-hibaaránya hibásan vett DCC-csomagok százaléka az adott mozdonyon. A 0% érvényes érték. Az érzékelő száma mellett az F és az R a mozdony két lehetséges tájolása a vevőhöz képest. Irányváltáskor a betű maradhat. A ? hiányzó tájolást jelez. Több érzékelő külön sorban jelenhet meg.
+
+## 13. Ha csak a cím látszik
+
+Ellenőrizd a címet a Debug → RailCom live sensors fülön. A sebességhez és a hibaarányhoz a dekódernek és a vevőnek dinamikus RailCom-adatokat is kell továbbítania LocoNeten (D0/E0). A gondolatjel hiányzó adatot jelöl. Tíz másodperc után a régi érték halványabb. A dekódertől függően terhelés, sebességfokozat vagy hőmérséklet is megjelenhet.

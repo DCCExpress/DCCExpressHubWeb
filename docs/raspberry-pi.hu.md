@@ -1,6 +1,6 @@
 # Linux & Raspberry Pi – Hub Manager
 
-A Manager telepíti és felügyeli a Hubot. A Manager a 8080-as porton fut, a pályát a Hubban kezeled, alaphelyzetben az 5174-es porton. A példában a Manager 1.0.5 és a Hub Alpha 15 szerepel. Az angol képernyőképek mintaadatokat mutatnak.
+A Manager telepíti és felügyeli a Hubot. A Manager a 8080-as porton fut, a pályát a Hubban kezeled, alaphelyzetben az 5174-es porton. A példában a Manager 1.0.5 és a Hub Alpha 15 szerepel. Az angol képernyőképek mintaadatokat mutatnak. A kapcsolat és a méretarány képein már az Alpha 17-hez készült fejlesztői Manager látható.
 
 ## 1. Előkészítés Linuxon vagy Raspberry Pi-n
 
@@ -50,6 +50,8 @@ Az Updates fülön az alsó Hub updates kártyán kattints a Check for Hub updat
 A Hub settings alatt válaszd ki a parancsközpontot. DCC-EX TCP esetén a Host or IP address mezőbe a parancsközpont saját címét írd. A példában ez 192.0.2.20, a Port értéke 2560. A 127.0.0.1 csak ugyanazon a gépen futó szolgáltatást ér el.
 
 ![DCC-EX TCP és a Hub külön portja](images/manager-config.png)
+
+Az Alpha 17 beállításakor válaszd ki a parancsközpontot és a pálya méretarányát (H0, TT vagy N). Ha hiányzik a méretarány mező, ellenőrizd a Manager verzióját. A YaMoRC YD7010 hálózati profiljánál elég a központ IP-címe és a LocoNet portja. A Hub ugyanonnan automatikusan lekéri a mért adatokat.
 
 A Hub HTTP port maradhat 5174. Telefonos vagy tabletes vezérléshez hagyd kikapcsolva a Local access only kapcsolót. Kattints a Save gombra. A beállítások a Hub következő indításakor lépnek életbe.
 
@@ -137,6 +139,6 @@ A Hub Alpha 16 és a Manager 1.0.6 használatakor a támogatott Raspberry Pi-n m
 
 ![A Csak a Pi leállítása gomb a sínáramot bekapcsolva hagyhatja.](images/guide-pi.png)
 
-## 14. Kézi indítás Manager nélkül · Alpha 16
+## 14. Kézi indítás Manager nélkül
 
-Ha az Alpha 16 Linux-csomagot kézzel bontottad ki, a csomag könyvtárában saját felhasználóként futtasd a bash start-hub.sh --config parancsot. Válaszd ki a központot, a kapcsolatot és a munkamappát, majd dönts az automatikus indításról. Szolgáltatás nélkül a bash start-hub.sh indítja a Hubot. Hiányzó munkamappánál előbb ellenőrizd, hogy elérhető-e a meghajtó. Szolgáltatásnál ugyanazzal a felhasználóval, sudo nélkül használd a hub status, hub stop, hub start, hub restart és hub config parancsokat. A Managerrel telepített példány mellett ne indíts másodikat.
+Ha az Alpha 17 Linux-csomagot kézzel bontottad ki, a csomag könyvtárában saját felhasználóként futtasd a bash start-hub.sh --config parancsot. Válaszd ki a központot, a kapcsolatot, a méretarányt és a munkamappát, majd dönts az automatikus indításról. Szolgáltatás nélkül a bash start-hub.sh indítja a Hubot. Hiányzó munkamappánál előbb ellenőrizd, hogy elérhető-e a meghajtó. Szolgáltatásnál ugyanazzal a felhasználóval, sudo nélkül használd a hub status, hub stop, hub start, hub restart és hub config parancsokat. A Managerrel telepített példány mellett ne indíts másodikat.
