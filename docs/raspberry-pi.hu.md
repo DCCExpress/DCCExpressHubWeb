@@ -1,6 +1,6 @@
 # Linux & Raspberry Pi – Hub Manager
 
-A Manager telepíti és felügyeli a Hubot. A Manager a 8080-as porton fut, a pályát a Hubban kezeled, alaphelyzetben az 5174-es porton. A példában a Manager 1.0.5 és a Hub Alpha 15 szerepel. Az angol képernyőképek mintaadatokat mutatnak. A kapcsolat és a méretarány képein már az Alpha 17-hez készült fejlesztői Manager látható.
+A Manager telepíti és felügyeli a Hubot. A Manager a 8080-as porton fut, a pályát a Hubban kezeled, alaphelyzetben az 5174-es porton. A parancsközpont és a méretarány kiválasztásához használd a Manager 1.0.9-et és a Hub Alpha 17-et. Egyes képeken korábbi verziók és mintaadatok láthatók.
 
 ## 1. Előkészítés Linuxon vagy Raspberry Pi-n
 
@@ -21,7 +21,7 @@ dpkg --print-architecture
 Azzal a normál felhasználóval dolgozz, aki a Hubot futtatni fogja. Ha már van Hubod, állítsd meg a vonatokat, kapcsold le a sínáramot, állítsd le a régi Hubot és mentsd el a munkaterület másolatát. A telepítéshez internet kell.
 
 ```bash
-wget -O install-manager.sh https://raw.githubusercontent.com/DCCExpress/DCCExpressHub/manager-v1.0.5/install-manager.sh
+wget -O install-manager.sh https://raw.githubusercontent.com/DCCExpress/DCCExpressHub/manager-v1.0.9/install-manager.sh
 sudo bash install-manager.sh
 ```
 
@@ -135,7 +135,7 @@ journalctl --user -u dccexpresshub.service -n 50 --no-pager
 
 ## 13. A Raspberry Pi leállítása a Hub kezdőlapjáról
 
-A Hub Alpha 16 és a Manager 1.0.6 használatakor a támogatott Raspberry Pi-n megjelenhet a Pi leállítása gomb. Mentsd a módosításokat és állítsd meg a vonatokat. A Sínáram ki és leállítás a központnak is küld kikapcsolási parancsot. A Csak a Pi leállítása változatlanul hagyja a sínáramot, így a mozdonyok tovább mozoghatnak. A tápot csak a rendszer leállása után húzd ki. Ha nincs gomb, használd a Manager Linux system kártyáját a Hub leállítása után.
+A Hub Alpha 17 és a Manager 1.0.9 használatakor a támogatott Raspberry Pi-n megjelenhet a Pi leállítása gomb. Mentsd a módosításokat és állítsd meg a vonatokat. A Sínáram ki és leállítás a központnak is küld kikapcsolási parancsot. A Csak a Pi leállítása változatlanul hagyja a sínáramot, így a mozdonyok tovább mozoghatnak. A tápot csak a rendszer leállása után húzd ki. Ha nincs gomb, használd a Manager Linux system kártyáját a Hub leállítása után.
 
 ![A Csak a Pi leállítása gomb a sínáramot bekapcsolva hagyhatja.](images/guide-pi.png)
 

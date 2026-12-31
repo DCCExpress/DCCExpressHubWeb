@@ -34,9 +34,9 @@ Publish the two assets referenced by studio/index.html together with that file. 
 
 After editing a chapter in all three languages, run `node docs/build-guide.cjs` to refresh the offline chapters in `guide.html`.
 
-## User guide · v0.1.0-alpha.15
+## User guide · v0.1.0-alpha.17
 
-[Alpha 15 downloads](https://github.com/DCCExpress/DCCExpressHub/releases/tag/alpha15) · [Installation](https://github.com/DCCExpress/DCCExpressHub#installation) · [Raspberry Pi (64-bit)](https://dccexpress.github.io/DCCExpressHubWeb/guide.html?lang=en#raspberry-pi)
+[Alpha 17 downloads](https://github.com/DCCExpress/DCCExpressHub/releases/tag/alpha17) · [Installation](https://github.com/DCCExpress/DCCExpressHub#installation) · [Raspberry Pi (64-bit)](https://dccexpress.github.io/DCCExpressHubWeb/guide.html?lang=en#raspberry-pi)
 
 - Your first train — [HU](docs/start.hu.md) · [EN](docs/start.en.md) · [DE](docs/start.de.md)
 - Manual driving with one turnout — [HU](docs/demo.hu.md) · [EN](docs/demo.en.md) · [DE](docs/demo.de.md)

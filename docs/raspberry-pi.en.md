@@ -1,6 +1,6 @@
 # Linux & Raspberry Pi – Hub Manager
 
-The Manager installs and supervises the Hub. Open the Manager on port 8080 to administer the software and the Hub on port 5174 by default to operate the layout. The example uses Manager 1.0.5 and Hub Alpha 15. The screenshots show sample data.The connection and scale screenshots show the development version of Manager for Alpha 17.
+The Manager installs and supervises the Hub. Open the Manager on port 8080 to administer the software and the Hub on port 5174 by default to operate the layout. Use Manager 1.0.9 and Hub Alpha 17 for station profiles and layout scale. Some screenshots show older versions and sample data.
 
 ## 1. Prepare Linux or Raspberry Pi
 
@@ -21,7 +21,7 @@ dpkg --print-architecture
 Use the regular account that will run the Hub. If you already have a Hub, stop all trains, turn off track power, stop the old Hub and back up the workspace. Installation requires internet access.
 
 ```bash
-wget -O install-manager.sh https://raw.githubusercontent.com/DCCExpress/DCCExpressHub/manager-v1.0.5/install-manager.sh
+wget -O install-manager.sh https://raw.githubusercontent.com/DCCExpress/DCCExpressHub/manager-v1.0.9/install-manager.sh
 sudo bash install-manager.sh
 ```
 
@@ -135,7 +135,7 @@ journalctl --user -u dccexpresshub.service -n 50 --no-pager
 
 ## 13. Shut down the Raspberry Pi from the Hub home page
 
-With Hub Alpha 16 and Manager 1.0.6, supported Raspberry Pi installations can show Shut down Pi. Save your changes and stop all trains. Power OFF + shut down also sends a track power off command to the station. Shut down Pi only leaves track power unchanged, so trains may keep moving. Wait for shutdown to finish before unplugging the Pi. If the button is absent, stop the Hub and use the Linux system card in the Manager.
+With Hub Alpha 17 and Manager 1.0.9, supported Raspberry Pi installations can show Shut down Pi. Save your changes and stop all trains. Power OFF + shut down also sends a track power off command to the station. Shut down Pi only leaves track power unchanged, so trains may keep moving. Wait for shutdown to finish before unplugging the Pi. If the button is absent, stop the Hub and use the Linux system card in the Manager.
 
 ![Shut down Pi only can leave the track powered.](images/guide-pi.png)
 

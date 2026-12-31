@@ -1,6 +1,6 @@
 # Linux & Raspberry Pi – Hub Manager
 
-Der Manager installiert und verwaltet den Hub. Die Verwaltung läuft auf Port 8080, die Anlagensteuerung im Hub standardmäßig auf Port 5174. Das Beispiel zeigt Manager 1.0.5 und Hub Alpha 15. Die englischen Bildschirmbilder enthalten Beispieldaten.Die Bilder zu Verbindung und Maßstab zeigen den Entwicklungsstand des Managers für Alpha 17.
+Der Manager installiert und verwaltet den Hub. Die Verwaltung läuft auf Port 8080, die Anlagensteuerung im Hub standardmäßig auf Port 5174. Verwende Manager 1.0.9 und Hub Alpha 17 zur Auswahl von Zentrale und Maßstab. Einige Bildschirmbilder zeigen frühere Versionen und Beispieldaten.
 
 ## 1. Linux oder Raspberry Pi vorbereiten
 
@@ -21,7 +21,7 @@ dpkg --print-architecture
 Verwende das normale Benutzerkonto, unter dem der Hub laufen soll. Bei einer vorhandenen Installation alle Züge anhalten, den Gleisstrom abschalten, den bisherigen Hub stoppen und den Arbeitsbereich sichern. Die Installation benötigt Internetzugang.
 
 ```bash
-wget -O install-manager.sh https://raw.githubusercontent.com/DCCExpress/DCCExpressHub/manager-v1.0.5/install-manager.sh
+wget -O install-manager.sh https://raw.githubusercontent.com/DCCExpress/DCCExpressHub/manager-v1.0.9/install-manager.sh
 sudo bash install-manager.sh
 ```
 
@@ -135,7 +135,7 @@ journalctl --user -u dccexpresshub.service -n 50 --no-pager
 
 ## 13. Raspberry Pi über die Hub-Startseite herunterfahren
 
-Mit Hub Alpha 16 und Manager 1.0.6 kann auf unterstützten Raspberry Pi die Taste Pi herunterfahren erscheinen. Speichere Änderungen und halte alle Züge an. Gleisstrom und Pi aus sendet auch einen Abschaltbefehl an die Zentrale. Nur Pi herunterfahren lässt den Gleisstrom unverändert. Züge können daher weiterfahren. Trenne die Stromversorgung erst nach dem Herunterfahren. Fehlt die Taste, beende den Hub und nutze die Karte Linux system im Manager.
+Mit Hub Alpha 17 und Manager 1.0.9 kann auf unterstützten Raspberry Pi die Taste Pi herunterfahren erscheinen. Speichere Änderungen und halte alle Züge an. Gleisstrom und Pi aus sendet auch einen Abschaltbefehl an die Zentrale. Nur Pi herunterfahren lässt den Gleisstrom unverändert. Züge können daher weiterfahren. Trenne die Stromversorgung erst nach dem Herunterfahren. Fehlt die Taste, beende den Hub und nutze die Karte Linux system im Manager.
 
 ![Bei Nur Pi herunterfahren kann der Gleisstrom eingeschaltet bleiben.](images/guide-pi.png)
 
